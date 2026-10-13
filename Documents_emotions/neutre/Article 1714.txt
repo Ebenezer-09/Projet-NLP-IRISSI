@@ -1,0 +1,1 @@
+Le niveau de la batterie est indiqué par une LED.

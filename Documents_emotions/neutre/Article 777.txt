@@ -1,0 +1,1 @@
+Le voyant rouge clignote en cas d'erreur.

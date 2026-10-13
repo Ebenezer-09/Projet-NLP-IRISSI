@@ -1,0 +1,1 @@
+L'authentification à deux facteurs est maintenant activée.

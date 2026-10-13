@@ -1,0 +1,1 @@
+Réinitialisez l'appareil aux paramètres d'usine.

@@ -1,0 +1,1 @@
+La procédure de validation des factures est décrite dans le manuel qualité.

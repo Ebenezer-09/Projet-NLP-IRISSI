@@ -1,0 +1,1 @@
+Il faut réaliser un contrôle aléatoire sur chaque lot de production.

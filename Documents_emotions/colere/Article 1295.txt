@@ -1,0 +1,1 @@
+Ce type est un rat qui se nourrit des restes.

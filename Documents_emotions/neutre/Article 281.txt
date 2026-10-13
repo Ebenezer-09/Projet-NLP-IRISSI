@@ -1,0 +1,1 @@
+Le cycle de lavage le plus court dure 30 minutes.

@@ -1,0 +1,1 @@
+Le piège est un simple nœud coulant.

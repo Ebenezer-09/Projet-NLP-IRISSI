@@ -1,0 +1,1 @@
+Utilisez des piles de type LR6.

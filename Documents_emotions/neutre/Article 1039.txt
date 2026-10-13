@@ -1,0 +1,1 @@
+L'analyse statistique a été réalisée avec le logiciel R.

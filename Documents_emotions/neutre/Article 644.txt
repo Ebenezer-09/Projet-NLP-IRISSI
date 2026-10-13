@@ -1,0 +1,1 @@
+Le jeu se joue avec des dés et un plateau.

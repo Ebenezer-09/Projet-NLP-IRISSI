@@ -1,0 +1,1 @@
+Le capteur de l'appareil photo est de type CMOS.

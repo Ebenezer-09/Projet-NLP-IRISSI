@@ -1,0 +1,1 @@
+Ce tableau semble changer d'expression selon l'angle de vue.

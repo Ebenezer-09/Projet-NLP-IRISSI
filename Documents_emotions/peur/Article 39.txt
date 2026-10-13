@@ -1,0 +1,1 @@
+La bombe sous la table affiche '00:01'.

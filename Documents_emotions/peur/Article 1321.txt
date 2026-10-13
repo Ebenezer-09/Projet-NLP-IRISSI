@@ -1,0 +1,1 @@
+Le compte à rebours sur l'écran affiche '1 minute'.

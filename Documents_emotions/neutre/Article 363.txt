@@ -1,0 +1,1 @@
+Le mot de passe de session doit être changé tous les 90 jours.

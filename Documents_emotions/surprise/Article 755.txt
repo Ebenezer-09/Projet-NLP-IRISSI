@@ -1,0 +1,1 @@
+Le programme a appris à jouer aux échecs tout seul et a battu les meilleurs.

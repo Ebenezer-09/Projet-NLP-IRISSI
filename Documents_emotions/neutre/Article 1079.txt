@@ -1,0 +1,1 @@
+Le serveur de base de données fonctionne normalement.

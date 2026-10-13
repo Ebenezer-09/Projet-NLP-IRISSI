@@ -1,0 +1,1 @@
+Le temps de chargement de la page est de 1,2 seconde.

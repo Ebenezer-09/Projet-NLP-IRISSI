@@ -1,0 +1,1 @@
+Ce tableau abstrait n'est qu'une tache de couleur sans aucune signification.

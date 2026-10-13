@@ -1,0 +1,1 @@
+Cet algorithme a prédit la météo avec une exactitude de 100% sur un mois.

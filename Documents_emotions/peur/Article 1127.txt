@@ -1,0 +1,1 @@
+Le bouton 'panique' appelle juste l'ascenseur.

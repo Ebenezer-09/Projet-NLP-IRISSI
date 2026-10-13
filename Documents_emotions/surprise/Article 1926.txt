@@ -1,0 +1,1 @@
+Le signal venait d'une zone supposée vide.

@@ -1,0 +1,1 @@
+Le processeur est un modèle à 8 cœurs.

@@ -1,0 +1,1 @@
+L'appareil émet un bip sonore lorsque l'opération est terminée.

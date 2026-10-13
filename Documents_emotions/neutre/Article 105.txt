@@ -1,0 +1,1 @@
+Changez les piles lorsque le témoin lumineux faiblit.

@@ -1,0 +1,1 @@
+Le plat du jour est affiché sur l'ardoise.

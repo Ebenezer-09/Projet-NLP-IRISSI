@@ -1,0 +1,1 @@
+Le jeu a une durée de vie quasi infinie grâce à la génération procédurale.

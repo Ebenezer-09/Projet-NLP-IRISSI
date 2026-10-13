@@ -1,0 +1,1 @@
+Notre projet de construction d'une éolienne amateur fonctionne, elle produit de l'électricité !

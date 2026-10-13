@@ -1,0 +1,1 @@
+La solution au bug était une simple virgule manquante.
