@@ -1,0 +1,1359 @@
+{
+  "corpus_sha256": "4369385a89705b0abc1ab0443c852322e8215fdeadc4c32c197a18dac69f95b1",
+  "versions": {
+    "python": "3.14.4",
+    "scikit_learn": "1.10.0",
+    "numpy": "2.4.6",
+    "matplotlib": "3.11.0"
+  },
+  "configuration": {
+    "split": "train",
+    "representation_fit_rows": 9798,
+    "cluster_sample_rows": 2100,
+    "sampling": "uniform_without_replacement",
+    "seed": 42,
+    "tfidf_vocabulary_size": 11572,
+    "svd_components": 50,
+    "normalization_after_svd": "l2",
+    "k_values": [
+      5,
+      7,
+      9
+    ],
+    "kmeans_n_init": 10,
+    "cah_linkage": "ward",
+    "distance": "euclidean",
+    "visualization_k": 7
+  },
+  "class_order": [
+    "colere",
+    "degout",
+    "joie",
+    "neutre",
+    "peur",
+    "surprise",
+    "tristesse"
+  ],
+  "sample_label_counts": {
+    "colere": 292,
+    "degout": 310,
+    "joie": 282,
+    "neutre": 299,
+    "peur": 303,
+    "surprise": 302,
+    "tristesse": 312
+  },
+  "svd_explained_variance_ratio_sum": 0.14800507620336814,
+  "pca_explained_variance_ratio": [
+    0.05412649768225456,
+    0.04317153340814611
+  ],
+  "comparisons": {
+    "kmeans": {
+      "5": {
+        "silhouette": 0.050522515437823004,
+        "ari": 0.01903819248016017,
+        "nmi": 0.04527750398813117,
+        "groups": [
+          {
+            "group": 0,
+            "size": 316,
+            "emotions": {
+              "colere": 17,
+              "degout": 86,
+              "joie": 70,
+              "neutre": 36,
+              "peur": 42,
+              "surprise": 30,
+              "tristesse": 35
+            },
+            "examples": [
+              {
+                "id": "fe-train-00865",
+                "text": "La beauté d'un bonsaï bien entretenu est une leçon de patience et d'harmonie.",
+                "label": "joie"
+              },
+              {
+                "id": "fe-train-01283",
+                "text": "La menace d'une guerre bactériologique est un scénario d'horreur absolu.",
+                "label": "peur"
+              },
+              {
+                "id": "fe-train-09284",
+                "text": "Apprendre la disparition d'une autre espèce animale est un coup de poignard.",
+                "label": "tristesse"
+              }
+            ]
+          },
+          {
+            "group": 1,
+            "size": 244,
+            "emotions": {
+              "colere": 58,
+              "degout": 4,
+              "joie": 27,
+              "neutre": 9,
+              "peur": 34,
+              "surprise": 44,
+              "tristesse": 68
+            },
+            "examples": [
+              {
+                "id": "fe-train-08883",
+                "text": "Je suis ivre de bonheur.",
+                "label": "joie"
+              },
+              {
+                "id": "fe-train-03632",
+                "text": "Je suis tellement furieux que je pourrais tordre une barre de fer.",
+                "label": "colere"
+              },
+              {
+                "id": "fe-train-08020",
+                "text": "Je suis aux anges, littéralement.",
+                "label": "joie"
+              }
+            ]
+          },
+          {
+            "group": 2,
+            "size": 453,
+            "emotions": {
+              "colere": 39,
+              "degout": 98,
+              "joie": 52,
+              "neutre": 99,
+              "peur": 71,
+              "surprise": 46,
+              "tristesse": 48
+            },
+            "examples": [
+              {
+                "id": "fe-train-02406",
+                "text": "La capacité de la clé USB est de 64 gigaoctets.",
+                "label": "neutre"
+              },
+              {
+                "id": "fe-train-00409",
+                "text": "La fosse est pleine de pieux.",
+                "label": "peur"
+              },
+              {
+                "id": "fe-train-05828",
+                "text": "La pression sociale de la réussite matérielle est épuisante.",
+                "label": "tristesse"
+              }
+            ]
+          },
+          {
+            "group": 3,
+            "size": 173,
+            "emotions": {
+              "colere": 24,
+              "degout": 10,
+              "joie": 31,
+              "neutre": 14,
+              "peur": 39,
+              "surprise": 10,
+              "tristesse": 45
+            },
+            "examples": [
+              {
+                "id": "fe-train-03404",
+                "text": "Franchement, j'ai envie de pleurer.",
+                "label": "tristesse"
+              },
+              {
+                "id": "fe-train-01441",
+                "text": "J'ai enfin obtenu le diplôme pour lequel j'ai tant travaillé.",
+                "label": "joie"
+              },
+              {
+                "id": "fe-train-07146",
+                "text": "J'ai vu une blatte dans le restaurant, j'ai failli vomir.",
+                "label": "degout"
+              }
+            ]
+          },
+          {
+            "group": 4,
+            "size": 914,
+            "emotions": {
+              "colere": 154,
+              "degout": 112,
+              "joie": 102,
+              "neutre": 141,
+              "peur": 117,
+              "surprise": 172,
+              "tristesse": 116
+            },
+            "examples": [
+              {
+                "id": "fe-train-00753",
+                "text": "Le livre est une biographie de Marie Curie.",
+                "label": "neutre"
+              },
+              {
+                "id": "fe-train-05728",
+                "text": "Le bien est vendu libre de toute occupation.",
+                "label": "neutre"
+              },
+              {
+                "id": "fe-train-09330",
+                "text": "Le score final de ce match est une pure injustice.",
+                "label": "colere"
+              }
+            ]
+          }
+        ]
+      },
+      "7": {
+        "silhouette": 0.061922194152393514,
+        "ari": 0.03756071123404445,
+        "nmi": 0.05718083225030806,
+        "groups": [
+          {
+            "group": 0,
+            "size": 172,
+            "emotions": {
+              "colere": 24,
+              "degout": 11,
+              "joie": 31,
+              "neutre": 14,
+              "peur": 37,
+              "surprise": 9,
+              "tristesse": 46
+            },
+            "examples": [
+              {
+                "id": "fe-train-03404",
+                "text": "Franchement, j'ai envie de pleurer.",
+                "label": "tristesse"
+              },
+              {
+                "id": "fe-train-01441",
+                "text": "J'ai enfin obtenu le diplôme pour lequel j'ai tant travaillé.",
+                "label": "joie"
+              },
+              {
+                "id": "fe-train-07146",
+                "text": "J'ai vu une blatte dans le restaurant, j'ai failli vomir.",
+                "label": "degout"
+              }
+            ]
+          },
+          {
+            "group": 1,
+            "size": 447,
+            "emotions": {
+              "colere": 58,
+              "degout": 131,
+              "joie": 85,
+              "neutre": 43,
+              "peur": 47,
+              "surprise": 41,
+              "tristesse": 42
+            },
+            "examples": [
+              {
+                "id": "fe-train-03413",
+                "text": "La simplicité d'un arrangement floral ikebana est une source de contemplation sereine.",
+                "label": "joie"
+              },
+              {
+                "id": "fe-train-06144",
+                "text": "La situation écologique de la planète est une source d'éco-anxiété grandissante.",
+                "label": "peur"
+              },
+              {
+                "id": "fe-train-07145",
+                "text": "La soutenance est une présentation orale suivie de questions.",
+                "label": "neutre"
+              }
+            ]
+          },
+          {
+            "group": 2,
+            "size": 218,
+            "emotions": {
+              "colere": 49,
+              "degout": 4,
+              "joie": 26,
+              "neutre": 8,
+              "peur": 29,
+              "surprise": 37,
+              "tristesse": 65
+            },
+            "examples": [
+              {
+                "id": "fe-train-08883",
+                "text": "Je suis ivre de bonheur.",
+                "label": "joie"
+              },
+              {
+                "id": "fe-train-08020",
+                "text": "Je suis aux anges, littéralement.",
+                "label": "joie"
+              },
+              {
+                "id": "fe-train-03632",
+                "text": "Je suis tellement furieux que je pourrais tordre une barre de fer.",
+                "label": "colere"
+              }
+            ]
+          },
+          {
+            "group": 3,
+            "size": 170,
+            "emotions": {
+              "colere": 19,
+              "degout": 35,
+              "joie": 16,
+              "neutre": 34,
+              "peur": 35,
+              "surprise": 7,
+              "tristesse": 24
+            },
+            "examples": [
+              {
+                "id": "fe-train-05693",
+                "text": "La façon dont les médias traitent les victimes est souvent abjecte.",
+                "label": "degout"
+              },
+              {
+                "id": "fe-train-02994",
+                "text": "La façon dont les livreurs sont exploités est une honte.",
+                "label": "degout"
+              },
+              {
+                "id": "fe-train-07293",
+                "text": "La haie sépare les deux propriétés.",
+                "label": "neutre"
+              }
+            ]
+          },
+          {
+            "group": 4,
+            "size": 469,
+            "emotions": {
+              "colere": 84,
+              "degout": 37,
+              "joie": 39,
+              "neutre": 34,
+              "peur": 81,
+              "surprise": 132,
+              "tristesse": 62
+            },
+            "examples": [
+              {
+                "id": "fe-train-01594",
+                "text": "Il a appris à jouer de cet instrument en une semaine ?",
+                "label": "surprise"
+              },
+              {
+                "id": "fe-train-05982",
+                "text": "OMG, ce n'est pas un reflet, il y a vraiment quelqu'un de l'autre côté de la vitre.",
+                "label": "surprise"
+              },
+              {
+                "id": "fe-train-01551",
+                "text": "Il a réussi à résoudre le Rubik's Cube en moins de 5 secondes ?",
+                "label": "surprise"
+              }
+            ]
+          },
+          {
+            "group": 5,
+            "size": 283,
+            "emotions": {
+              "colere": 31,
+              "degout": 49,
+              "joie": 40,
+              "neutre": 70,
+              "peur": 31,
+              "surprise": 31,
+              "tristesse": 31
+            },
+            "examples": [
+              {
+                "id": "fe-train-02353",
+                "text": "L'incertitude de l'avenir est une source constante de vague à l'âme.",
+                "label": "tristesse"
+              },
+              {
+                "id": "fe-train-01135",
+                "text": "L'abonnement annuel est de 60 euros.",
+                "label": "neutre"
+              },
+              {
+                "id": "fe-train-02143",
+                "text": "L'extincteur est de type CO2.",
+                "label": "neutre"
+              }
+            ]
+          },
+          {
+            "group": 6,
+            "size": 341,
+            "emotions": {
+              "colere": 27,
+              "degout": 43,
+              "joie": 45,
+              "neutre": 96,
+              "peur": 43,
+              "surprise": 45,
+              "tristesse": 42
+            },
+            "examples": [
+              {
+                "id": "fe-train-05806",
+                "text": "Le véhicule est de couleur grise.",
+                "label": "neutre"
+              },
+              {
+                "id": "fe-train-03429",
+                "text": "Le radeau de survie est percé.",
+                "label": "peur"
+              },
+              {
+                "id": "fe-train-05728",
+                "text": "Le bien est vendu libre de toute occupation.",
+                "label": "neutre"
+              }
+            ]
+          }
+        ]
+      },
+      "9": {
+        "silhouette": 0.06416622347574145,
+        "ari": 0.03710107265708076,
+        "nmi": 0.06776274189636258,
+        "groups": [
+          {
+            "group": 0,
+            "size": 229,
+            "emotions": {
+              "colere": 54,
+              "degout": 4,
+              "joie": 26,
+              "neutre": 8,
+              "peur": 31,
+              "surprise": 40,
+              "tristesse": 66
+            },
+            "examples": [
+              {
+                "id": "fe-train-08883",
+                "text": "Je suis ivre de bonheur.",
+                "label": "joie"
+              },
+              {
+                "id": "fe-train-08020",
+                "text": "Je suis aux anges, littéralement.",
+                "label": "joie"
+              },
+              {
+                "id": "fe-train-03632",
+                "text": "Je suis tellement furieux que je pourrais tordre une barre de fer.",
+                "label": "colere"
+              }
+            ]
+          },
+          {
+            "group": 1,
+            "size": 226,
+            "emotions": {
+              "colere": 13,
+              "degout": 67,
+              "joie": 52,
+              "neutre": 25,
+              "peur": 24,
+              "surprise": 19,
+              "tristesse": 26
+            },
+            "examples": [
+              {
+                "id": "fe-train-00865",
+                "text": "La beauté d'un bonsaï bien entretenu est une leçon de patience et d'harmonie.",
+                "label": "joie"
+              },
+              {
+                "id": "fe-train-01283",
+                "text": "La menace d'une guerre bactériologique est un scénario d'horreur absolu.",
+                "label": "peur"
+              },
+              {
+                "id": "fe-train-09284",
+                "text": "Apprendre la disparition d'une autre espèce animale est un coup de poignard.",
+                "label": "tristesse"
+              }
+            ]
+          },
+          {
+            "group": 2,
+            "size": 170,
+            "emotions": {
+              "colere": 23,
+              "degout": 10,
+              "joie": 31,
+              "neutre": 14,
+              "peur": 38,
+              "surprise": 8,
+              "tristesse": 46
+            },
+            "examples": [
+              {
+                "id": "fe-train-03404",
+                "text": "Franchement, j'ai envie de pleurer.",
+                "label": "tristesse"
+              },
+              {
+                "id": "fe-train-01441",
+                "text": "J'ai enfin obtenu le diplôme pour lequel j'ai tant travaillé.",
+                "label": "joie"
+              },
+              {
+                "id": "fe-train-07146",
+                "text": "J'ai vu une blatte dans le restaurant, j'ai failli vomir.",
+                "label": "degout"
+              }
+            ]
+          },
+          {
+            "group": 3,
+            "size": 291,
+            "emotions": {
+              "colere": 19,
+              "degout": 42,
+              "joie": 34,
+              "neutre": 93,
+              "peur": 43,
+              "surprise": 26,
+              "tristesse": 34
+            },
+            "examples": [
+              {
+                "id": "fe-train-05806",
+                "text": "Le véhicule est de couleur grise.",
+                "label": "neutre"
+              },
+              {
+                "id": "fe-train-03429",
+                "text": "Le radeau de survie est percé.",
+                "label": "peur"
+              },
+              {
+                "id": "fe-train-08228",
+                "text": "Le train est composé de six wagons.",
+                "label": "neutre"
+              }
+            ]
+          },
+          {
+            "group": 4,
+            "size": 175,
+            "emotions": {
+              "colere": 31,
+              "degout": 46,
+              "joie": 34,
+              "neutre": 3,
+              "peur": 37,
+              "surprise": 16,
+              "tristesse": 8
+            },
+            "examples": [
+              {
+                "id": "fe-train-00942",
+                "text": "Ce roman est une exploration terrifiante de la folie ordinaire.",
+                "label": "peur"
+              },
+              {
+                "id": "fe-train-06442",
+                "text": "Ce film de science-fiction post-apocalyptique est une vision d'un avenir possiblement terrifiant.",
+                "label": "peur"
+              },
+              {
+                "id": "fe-train-05391",
+                "text": "Ce plat préparé est une abomination chimique.",
+                "label": "degout"
+              }
+            ]
+          },
+          {
+            "group": 5,
+            "size": 262,
+            "emotions": {
+              "colere": 37,
+              "degout": 13,
+              "joie": 19,
+              "neutre": 56,
+              "peur": 38,
+              "surprise": 60,
+              "tristesse": 39
+            },
+            "examples": [
+              {
+                "id": "fe-train-05491",
+                "text": "Le politicien a avoué publiquement avoir menti.",
+                "label": "surprise"
+              },
+              {
+                "id": "fe-train-02056",
+                "text": "Le clown de la vieille photo a changé de position.",
+                "label": "peur"
+              },
+              {
+                "id": "fe-train-02135",
+                "text": "Le train a déraillé.",
+                "label": "peur"
+              }
+            ]
+          },
+          {
+            "group": 6,
+            "size": 147,
+            "emotions": {
+              "colere": 16,
+              "degout": 30,
+              "joie": 12,
+              "neutre": 33,
+              "peur": 29,
+              "surprise": 6,
+              "tristesse": 21
+            },
+            "examples": [
+              {
+                "id": "fe-train-05693",
+                "text": "La façon dont les médias traitent les victimes est souvent abjecte.",
+                "label": "degout"
+              },
+              {
+                "id": "fe-train-02994",
+                "text": "La façon dont les livreurs sont exploités est une honte.",
+                "label": "degout"
+              },
+              {
+                "id": "fe-train-04712",
+                "text": "Les antibiotiques sont inefficaces contre les virus.",
+                "label": "neutre"
+              }
+            ]
+          },
+          {
+            "group": 7,
+            "size": 231,
+            "emotions": {
+              "colere": 20,
+              "degout": 55,
+              "joie": 26,
+              "neutre": 51,
+              "peur": 31,
+              "surprise": 26,
+              "tristesse": 22
+            },
+            "examples": [
+              {
+                "id": "fe-train-05828",
+                "text": "La pression sociale de la réussite matérielle est épuisante.",
+                "label": "tristesse"
+              },
+              {
+                "id": "fe-train-02406",
+                "text": "La capacité de la clé USB est de 64 gigaoctets.",
+                "label": "neutre"
+              },
+              {
+                "id": "fe-train-00409",
+                "text": "La fosse est pleine de pieux.",
+                "label": "peur"
+              }
+            ]
+          },
+          {
+            "group": 8,
+            "size": 369,
+            "emotions": {
+              "colere": 79,
+              "degout": 43,
+              "joie": 48,
+              "neutre": 16,
+              "peur": 32,
+              "surprise": 101,
+              "tristesse": 50
+            },
+            "examples": [
+              {
+                "id": "fe-train-02538",
+                "text": "C'est une masterclass de foutage de gueule, un véritable art.",
+                "label": "colere"
+              },
+              {
+                "id": "fe-train-01516",
+                "text": "Cette application de méditation a une voix si apaisante, c'est une joie de l'utiliser.",
+                "label": "joie"
+              },
+              {
+                "id": "fe-train-07081",
+                "text": "L'acquisition de cette nouvelle technologie va nous faire gagner un temps précieux, c'est un pur bonheur.",
+                "label": "joie"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "cah": {
+      "5": {
+        "silhouette": 0.04193889574922629,
+        "ari": 0.01513983577527553,
+        "nmi": 0.04700777944405761,
+        "groups": [
+          {
+            "group": 0,
+            "size": 269,
+            "emotions": {
+              "colere": 36,
+              "degout": 11,
+              "joie": 20,
+              "neutre": 42,
+              "peur": 34,
+              "surprise": 93,
+              "tristesse": 33
+            },
+            "examples": [
+              {
+                "id": "fe-train-01594",
+                "text": "Il a appris à jouer de cet instrument en une semaine ?",
+                "label": "surprise"
+              },
+              {
+                "id": "fe-train-09252",
+                "text": "Le président a dissous l'Assemblée nationale ?",
+                "label": "surprise"
+              },
+              {
+                "id": "fe-train-07980",
+                "text": "La diarrhée explosive qu'il a eue a repeint l'intérieur de la cuvette.",
+                "label": "degout"
+              }
+            ]
+          },
+          {
+            "group": 1,
+            "size": 192,
+            "emotions": {
+              "colere": 35,
+              "degout": 16,
+              "joie": 19,
+              "neutre": 5,
+              "peur": 37,
+              "surprise": 30,
+              "tristesse": 50
+            },
+            "examples": [
+              {
+                "id": "fe-train-09057",
+                "text": "Je ne sais pas pourquoi, mais cet endroit me fiche la trouille.",
+                "label": "peur"
+              },
+              {
+                "id": "fe-train-03564",
+                "text": "Je ne vais pas me laisser faire, c'est hors de question.",
+                "label": "colere"
+              },
+              {
+                "id": "fe-train-05733",
+                "text": "Je suis un fil électrique à haute tension, ne me touchez pas.",
+                "label": "colere"
+              }
+            ]
+          },
+          {
+            "group": 2,
+            "size": 1400,
+            "emotions": {
+              "colere": 175,
+              "degout": 273,
+              "joie": 202,
+              "neutre": 237,
+              "peur": 189,
+              "surprise": 155,
+              "tristesse": 169
+            },
+            "examples": [
+              {
+                "id": "fe-train-00709",
+                "text": "La couleur de ce bouillon de légumes maison est d'un doré qui promet le régal.",
+                "label": "joie"
+              },
+              {
+                "id": "fe-train-03413",
+                "text": "La simplicité d'un arrangement floral ikebana est une source de contemplation sereine.",
+                "label": "joie"
+              },
+              {
+                "id": "fe-train-04720",
+                "text": "Le succès d'une campagne de vaccination est une victoire de la science qui réjouit.",
+                "label": "joie"
+              }
+            ]
+          },
+          {
+            "group": 3,
+            "size": 135,
+            "emotions": {
+              "colere": 19,
+              "degout": 9,
+              "joie": 24,
+              "neutre": 13,
+              "peur": 32,
+              "surprise": 5,
+              "tristesse": 33
+            },
+            "examples": [
+              {
+                "id": "fe-train-03404",
+                "text": "Franchement, j'ai envie de pleurer.",
+                "label": "tristesse"
+              },
+              {
+                "id": "fe-train-01441",
+                "text": "J'ai enfin obtenu le diplôme pour lequel j'ai tant travaillé.",
+                "label": "joie"
+              },
+              {
+                "id": "fe-train-07146",
+                "text": "J'ai vu une blatte dans le restaurant, j'ai failli vomir.",
+                "label": "degout"
+              }
+            ]
+          },
+          {
+            "group": 4,
+            "size": 104,
+            "emotions": {
+              "colere": 27,
+              "degout": 1,
+              "joie": 17,
+              "neutre": 2,
+              "peur": 11,
+              "surprise": 19,
+              "tristesse": 27
+            },
+            "examples": [
+              {
+                "id": "fe-train-08020",
+                "text": "Je suis aux anges, littéralement.",
+                "label": "joie"
+              },
+              {
+                "id": "fe-train-08883",
+                "text": "Je suis ivre de bonheur.",
+                "label": "joie"
+              },
+              {
+                "id": "fe-train-03520",
+                "text": "Je suis une note de musique coincée entre deux silences.",
+                "label": "tristesse"
+              }
+            ]
+          }
+        ]
+      },
+      "7": {
+        "silhouette": 0.03189581713153954,
+        "ari": 0.01772178052084951,
+        "nmi": 0.05968098268214926,
+        "groups": [
+          {
+            "group": 0,
+            "size": 956,
+            "emotions": {
+              "colere": 144,
+              "degout": 138,
+              "joie": 138,
+              "neutre": 166,
+              "peur": 132,
+              "surprise": 120,
+              "tristesse": 118
+            },
+            "examples": [
+              {
+                "id": "fe-train-00753",
+                "text": "Le livre est une biographie de Marie Curie.",
+                "label": "neutre"
+              },
+              {
+                "id": "fe-train-05137",
+                "text": "La restauration de ce monument historique est achevée, le résultat est un enchantement.",
+                "label": "joie"
+              },
+              {
+                "id": "fe-train-09330",
+                "text": "Le score final de ce match est une pure injustice.",
+                "label": "colere"
+              }
+            ]
+          },
+          {
+            "group": 1,
+            "size": 192,
+            "emotions": {
+              "colere": 35,
+              "degout": 16,
+              "joie": 19,
+              "neutre": 5,
+              "peur": 37,
+              "surprise": 30,
+              "tristesse": 50
+            },
+            "examples": [
+              {
+                "id": "fe-train-09057",
+                "text": "Je ne sais pas pourquoi, mais cet endroit me fiche la trouille.",
+                "label": "peur"
+              },
+              {
+                "id": "fe-train-03564",
+                "text": "Je ne vais pas me laisser faire, c'est hors de question.",
+                "label": "colere"
+              },
+              {
+                "id": "fe-train-05733",
+                "text": "Je suis un fil électrique à haute tension, ne me touchez pas.",
+                "label": "colere"
+              }
+            ]
+          },
+          {
+            "group": 2,
+            "size": 444,
+            "emotions": {
+              "colere": 31,
+              "degout": 135,
+              "joie": 64,
+              "neutre": 71,
+              "peur": 57,
+              "surprise": 35,
+              "tristesse": 51
+            },
+            "examples": [
+              {
+                "id": "fe-train-08675",
+                "text": "L'énergie de la salle de sport, faite de musique et d'effort, est une forme de joie dynamique.",
+                "label": "joie"
+              },
+              {
+                "id": "fe-train-00527",
+                "text": "La sensation d'un drap de lit poisseux de sueur est horrible.",
+                "label": "degout"
+              },
+              {
+                "id": "fe-train-03413",
+                "text": "La simplicité d'un arrangement floral ikebana est une source de contemplation sereine.",
+                "label": "joie"
+              }
+            ]
+          },
+          {
+            "group": 3,
+            "size": 135,
+            "emotions": {
+              "colere": 19,
+              "degout": 9,
+              "joie": 24,
+              "neutre": 13,
+              "peur": 32,
+              "surprise": 5,
+              "tristesse": 33
+            },
+            "examples": [
+              {
+                "id": "fe-train-03404",
+                "text": "Franchement, j'ai envie de pleurer.",
+                "label": "tristesse"
+              },
+              {
+                "id": "fe-train-01441",
+                "text": "J'ai enfin obtenu le diplôme pour lequel j'ai tant travaillé.",
+                "label": "joie"
+              },
+              {
+                "id": "fe-train-07146",
+                "text": "J'ai vu une blatte dans le restaurant, j'ai failli vomir.",
+                "label": "degout"
+              }
+            ]
+          },
+          {
+            "group": 4,
+            "size": 104,
+            "emotions": {
+              "colere": 27,
+              "degout": 1,
+              "joie": 17,
+              "neutre": 2,
+              "peur": 11,
+              "surprise": 19,
+              "tristesse": 27
+            },
+            "examples": [
+              {
+                "id": "fe-train-08020",
+                "text": "Je suis aux anges, littéralement.",
+                "label": "joie"
+              },
+              {
+                "id": "fe-train-08883",
+                "text": "Je suis ivre de bonheur.",
+                "label": "joie"
+              },
+              {
+                "id": "fe-train-03520",
+                "text": "Je suis une note de musique coincée entre deux silences.",
+                "label": "tristesse"
+              }
+            ]
+          },
+          {
+            "group": 5,
+            "size": 80,
+            "emotions": {
+              "colere": 5,
+              "degout": 0,
+              "joie": 3,
+              "neutre": 2,
+              "peur": 8,
+              "surprise": 58,
+              "tristesse": 4
+            },
+            "examples": [
+              {
+                "id": "fe-train-03437",
+                "text": "Vraiment ?",
+                "label": "surprise"
+              },
+              {
+                "id": "fe-train-06940",
+                "text": "Non mais t'es sérieux ? Tu te fous de ma gueule ou quoi ?",
+                "label": "colere"
+              },
+              {
+                "id": "fe-train-07662",
+                "text": "Tu as écrit un livre entier pendant le confinement ?",
+                "label": "surprise"
+              }
+            ]
+          },
+          {
+            "group": 6,
+            "size": 189,
+            "emotions": {
+              "colere": 31,
+              "degout": 11,
+              "joie": 17,
+              "neutre": 40,
+              "peur": 26,
+              "surprise": 35,
+              "tristesse": 29
+            },
+            "examples": [
+              {
+                "id": "fe-train-07980",
+                "text": "La diarrhée explosive qu'il a eue a repeint l'intérieur de la cuvette.",
+                "label": "degout"
+              },
+              {
+                "id": "fe-train-05556",
+                "text": "Le médecin m'a montré ma radio, il y a un deuxième squelette à l'intérieur de moi.",
+                "label": "peur"
+              },
+              {
+                "id": "fe-train-00017",
+                "text": "L'ordure, il a été acquitté faute de preuves.",
+                "label": "colere"
+              }
+            ]
+          }
+        ]
+      },
+      "9": {
+        "silhouette": 0.030807520202232798,
+        "ari": 0.021874993279010914,
+        "nmi": 0.06430632883266744,
+        "groups": [
+          {
+            "group": 0,
+            "size": 343,
+            "emotions": {
+              "colere": 55,
+              "degout": 57,
+              "joie": 32,
+              "neutre": 82,
+              "peur": 37,
+              "surprise": 38,
+              "tristesse": 42
+            },
+            "examples": [
+              {
+                "id": "fe-train-09776",
+                "text": "La texture du museau de porc vinaigrette est une expérience pour les courageux.",
+                "label": "degout"
+              },
+              {
+                "id": "fe-train-05820",
+                "text": "Le travail des enfants dans les mines de cobalt pour nos smartphones est une abomination moderne.",
+                "label": "degout"
+              },
+              {
+                "id": "fe-train-02134",
+                "text": "Ta façon de t'approprier les idées des autres est d'une malhonnêteté répugnante.",
+                "label": "degout"
+              }
+            ]
+          },
+          {
+            "group": 1,
+            "size": 192,
+            "emotions": {
+              "colere": 35,
+              "degout": 16,
+              "joie": 19,
+              "neutre": 5,
+              "peur": 37,
+              "surprise": 30,
+              "tristesse": 50
+            },
+            "examples": [
+              {
+                "id": "fe-train-09057",
+                "text": "Je ne sais pas pourquoi, mais cet endroit me fiche la trouille.",
+                "label": "peur"
+              },
+              {
+                "id": "fe-train-03564",
+                "text": "Je ne vais pas me laisser faire, c'est hors de question.",
+                "label": "colere"
+              },
+              {
+                "id": "fe-train-05733",
+                "text": "Je suis un fil électrique à haute tension, ne me touchez pas.",
+                "label": "colere"
+              }
+            ]
+          },
+          {
+            "group": 2,
+            "size": 380,
+            "emotions": {
+              "colere": 21,
+              "degout": 107,
+              "joie": 61,
+              "neutre": 69,
+              "peur": 56,
+              "surprise": 20,
+              "tristesse": 46
+            },
+            "examples": [
+              {
+                "id": "fe-train-02335",
+                "text": "L'odeur d'une rose de jardin après la pluie est un parfum complexe et divin.",
+                "label": "joie"
+              },
+              {
+                "id": "fe-train-05707",
+                "text": "La lumière de l'aube, filtrant à travers le brouillard, créait un tableau d'une sérénité joyeuse.",
+                "label": "joie"
+              },
+              {
+                "id": "fe-train-00527",
+                "text": "La sensation d'un drap de lit poisseux de sueur est horrible.",
+                "label": "degout"
+              }
+            ]
+          },
+          {
+            "group": 3,
+            "size": 613,
+            "emotions": {
+              "colere": 89,
+              "degout": 81,
+              "joie": 106,
+              "neutre": 84,
+              "peur": 95,
+              "surprise": 82,
+              "tristesse": 76
+            },
+            "examples": [
+              {
+                "id": "fe-train-09330",
+                "text": "Le score final de ce match est une pure injustice.",
+                "label": "colere"
+              },
+              {
+                "id": "fe-train-00753",
+                "text": "Le livre est une biographie de Marie Curie.",
+                "label": "neutre"
+              },
+              {
+                "id": "fe-train-05137",
+                "text": "La restauration de ce monument historique est achevée, le résultat est un enchantement.",
+                "label": "joie"
+              }
+            ]
+          },
+          {
+            "group": 4,
+            "size": 104,
+            "emotions": {
+              "colere": 27,
+              "degout": 1,
+              "joie": 17,
+              "neutre": 2,
+              "peur": 11,
+              "surprise": 19,
+              "tristesse": 27
+            },
+            "examples": [
+              {
+                "id": "fe-train-08020",
+                "text": "Je suis aux anges, littéralement.",
+                "label": "joie"
+              },
+              {
+                "id": "fe-train-08883",
+                "text": "Je suis ivre de bonheur.",
+                "label": "joie"
+              },
+              {
+                "id": "fe-train-03520",
+                "text": "Je suis une note de musique coincée entre deux silences.",
+                "label": "tristesse"
+              }
+            ]
+          },
+          {
+            "group": 5,
+            "size": 80,
+            "emotions": {
+              "colere": 5,
+              "degout": 0,
+              "joie": 3,
+              "neutre": 2,
+              "peur": 8,
+              "surprise": 58,
+              "tristesse": 4
+            },
+            "examples": [
+              {
+                "id": "fe-train-03437",
+                "text": "Vraiment ?",
+                "label": "surprise"
+              },
+              {
+                "id": "fe-train-06940",
+                "text": "Non mais t'es sérieux ? Tu te fous de ma gueule ou quoi ?",
+                "label": "colere"
+              },
+              {
+                "id": "fe-train-07662",
+                "text": "Tu as écrit un livre entier pendant le confinement ?",
+                "label": "surprise"
+              }
+            ]
+          },
+          {
+            "group": 6,
+            "size": 189,
+            "emotions": {
+              "colere": 31,
+              "degout": 11,
+              "joie": 17,
+              "neutre": 40,
+              "peur": 26,
+              "surprise": 35,
+              "tristesse": 29
+            },
+            "examples": [
+              {
+                "id": "fe-train-07980",
+                "text": "La diarrhée explosive qu'il a eue a repeint l'intérieur de la cuvette.",
+                "label": "degout"
+              },
+              {
+                "id": "fe-train-05556",
+                "text": "Le médecin m'a montré ma radio, il y a un deuxième squelette à l'intérieur de moi.",
+                "label": "peur"
+              },
+              {
+                "id": "fe-train-00017",
+                "text": "L'ordure, il a été acquitté faute de preuves.",
+                "label": "colere"
+              }
+            ]
+          },
+          {
+            "group": 7,
+            "size": 135,
+            "emotions": {
+              "colere": 19,
+              "degout": 9,
+              "joie": 24,
+              "neutre": 13,
+              "peur": 32,
+              "surprise": 5,
+              "tristesse": 33
+            },
+            "examples": [
+              {
+                "id": "fe-train-03404",
+                "text": "Franchement, j'ai envie de pleurer.",
+                "label": "tristesse"
+              },
+              {
+                "id": "fe-train-01441",
+                "text": "J'ai enfin obtenu le diplôme pour lequel j'ai tant travaillé.",
+                "label": "joie"
+              },
+              {
+                "id": "fe-train-07146",
+                "text": "J'ai vu une blatte dans le restaurant, j'ai failli vomir.",
+                "label": "degout"
+              }
+            ]
+          },
+          {
+            "group": 8,
+            "size": 64,
+            "emotions": {
+              "colere": 10,
+              "degout": 28,
+              "joie": 3,
+              "neutre": 2,
+              "peur": 1,
+              "surprise": 15,
+              "tristesse": 5
+            },
+            "examples": [
+              {
+                "id": "fe-train-09026",
+                "text": "Cette application de traduction vocale est quasi parfaite.",
+                "label": "surprise"
+              },
+              {
+                "id": "fe-train-07644",
+                "text": "Cette mesure unilatérale est une putain de provocation.",
+                "label": "colere"
+              },
+              {
+                "id": "fe-train-08364",
+                "text": "Wow, la vitesse de cette voiture électrique est hallucinante.",
+                "label": "surprise"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

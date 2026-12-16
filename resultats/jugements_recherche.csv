@@ -1,0 +1,46 @@
+query_id,document_id,relevant,criterion,judgment_note
+R01,fe-train-00947,0,Le texte évoque un train qui a du retard ou une attente causée par le retard du train.,Le sujet demandé n’est pas établi par ce texte.
+R01,fe-train-02135,0,Le texte évoque un train qui a du retard ou une attente causée par le retard du train.,Le sujet demandé n’est pas établi par ce texte.
+R01,fe-train-05143,0,Le texte évoque un train qui a du retard ou une attente causée par le retard du train.,Le sujet demandé n’est pas établi par ce texte.
+R01,fe-train-06199,0,Le texte évoque un train qui a du retard ou une attente causée par le retard du train.,Le sujet demandé n’est pas établi par ce texte.
+R01,fe-train-06406,0,Le texte évoque un train qui a du retard ou une attente causée par le retard du train.,Le sujet demandé n’est pas établi par ce texte.
+R01,fe-train-07352,0,Le texte évoque un train qui a du retard ou une attente causée par le retard du train.,Le sujet demandé n’est pas établi par ce texte.
+R01,fe-train-07628,0,Le texte évoque un train qui a du retard ou une attente causée par le retard du train.,Le sujet demandé n’est pas établi par ce texte.
+R01,fe-train-08877,0,Le texte évoque un train qui a du retard ou une attente causée par le retard du train.,Le sujet demandé n’est pas établi par ce texte.
+R01,fe-train-08954,0,Le texte évoque un train qui a du retard ou une attente causée par le retard du train.,Le sujet demandé n’est pas établi par ce texte.
+R02,fe-train-02596,0,"Le texte évoque une réussite à un examen, une certification ou une épreuve comparable.",Le sujet demandé n’est pas établi par ce texte.
+R02,fe-train-02918,1,"Le texte évoque une réussite à un examen, une certification ou une épreuve comparable.",Réussite à un examen de certification professionnelle.
+R02,fe-train-03525,0,"Le texte évoque une réussite à un examen, une certification ou une épreuve comparable.",Le sujet demandé n’est pas établi par ce texte.
+R02,fe-train-03635,0,"Le texte évoque une réussite à un examen, une certification ou une épreuve comparable.",Le sujet demandé n’est pas établi par ce texte.
+R02,fe-train-03730,0,"Le texte évoque une réussite à un examen, une certification ou une épreuve comparable.",Le sujet demandé n’est pas établi par ce texte.
+R02,fe-train-04150,0,"Le texte évoque une réussite à un examen, une certification ou une épreuve comparable.",Le sujet demandé n’est pas établi par ce texte.
+R02,fe-train-05276,1,"Le texte évoque une réussite à un examen, une certification ou une épreuve comparable.",Score maximal à un test de langue.
+R02,fe-train-07839,0,"Le texte évoque une réussite à un examen, une certification ou une épreuve comparable.",Le sujet demandé n’est pas établi par ce texte.
+R03,fe-train-00163,0,Le texte décrit un bruit concret ou imaginé dans un contexte nocturne.,Le sujet demandé n’est pas établi par ce texte.
+R03,fe-train-00726,0,Le texte décrit un bruit concret ou imaginé dans un contexte nocturne.,Le sujet demandé n’est pas établi par ce texte.
+R03,fe-train-05447,1,Le texte décrit un bruit concret ou imaginé dans un contexte nocturne.,Grincement d’une branche en pleine nuit.
+R03,fe-train-06068,1,Le texte décrit un bruit concret ou imaginé dans un contexte nocturne.,Bruit de pas la nuit.
+R03,fe-train-06902,0,Le texte décrit un bruit concret ou imaginé dans un contexte nocturne.,Le sujet demandé n’est pas établi par ce texte.
+R03,fe-train-07579,0,Le texte décrit un bruit concret ou imaginé dans un contexte nocturne.,Le sujet demandé n’est pas établi par ce texte.
+R03,fe-train-08134,1,Le texte décrit un bruit concret ou imaginé dans un contexte nocturne.,Bruits imaginaires en forêt la nuit.
+R03,fe-train-09367,1,Le texte décrit un bruit concret ou imaginé dans un contexte nocturne.,Silence nocturne troublé par des pas.
+R03,fe-train-09448,1,Le texte décrit un bruit concret ou imaginé dans un contexte nocturne.,Bruit des battements de cœur pendant la nuit.
+R04,fe-train-01660,0,Le texte décrit une réunion professionnelle avec des collègues ou une équipe.,Le sujet demandé n’est pas établi par ce texte.
+R04,fe-train-02915,0,Le texte décrit une réunion professionnelle avec des collègues ou une équipe.,Le sujet demandé n’est pas établi par ce texte.
+R04,fe-train-03385,0,Le texte décrit une réunion professionnelle avec des collègues ou une équipe.,Le sujet demandé n’est pas établi par ce texte.
+R04,fe-train-06672,0,Le texte décrit une réunion professionnelle avec des collègues ou une équipe.,Le sujet demandé n’est pas établi par ce texte.
+R04,fe-train-07864,0,Le texte décrit une réunion professionnelle avec des collègues ou une équipe.,Le sujet demandé n’est pas établi par ce texte.
+R04,fe-train-08123,1,Le texte décrit une réunion professionnelle avec des collègues ou une équipe.,Réunion d’équipe au travail.
+R04,fe-train-08396,0,Le texte décrit une réunion professionnelle avec des collègues ou une équipe.,Le sujet demandé n’est pas établi par ce texte.
+R04,fe-train-08472,0,Le texte décrit une réunion professionnelle avec des collègues ou une équipe.,Le sujet demandé n’est pas établi par ce texte.
+R04,fe-train-08592,0,Le texte décrit une réunion professionnelle avec des collègues ou une équipe.,Le sujet demandé n’est pas établi par ce texte.
+R04,fe-train-09643,0,Le texte décrit une réunion professionnelle avec des collègues ou une équipe.,Le sujet demandé n’est pas établi par ce texte.
+R05,fe-train-02927,0,Le texte évoque l’attente de résultats explicitement médicaux.,Le sujet demandé n’est pas établi par ce texte.
+R05,fe-train-04617,0,Le texte évoque l’attente de résultats explicitement médicaux.,Le sujet demandé n’est pas établi par ce texte.
+R05,fe-train-04667,0,Le texte évoque l’attente de résultats explicitement médicaux.,Le sujet demandé n’est pas établi par ce texte.
+R05,fe-train-04714,0,Le texte évoque l’attente de résultats explicitement médicaux.,Le sujet demandé n’est pas établi par ce texte.
+R05,fe-train-05461,0,Le texte évoque l’attente de résultats explicitement médicaux.,Le sujet demandé n’est pas établi par ce texte.
+R05,fe-train-06486,0,Le texte évoque l’attente de résultats explicitement médicaux.,Le sujet demandé n’est pas établi par ce texte.
+R05,fe-train-08147,0,Le texte évoque l’attente de résultats explicitement médicaux.,Le sujet demandé n’est pas établi par ce texte.
+R05,fe-train-08708,0,Le texte évoque l’attente de résultats explicitement médicaux.,Le sujet demandé n’est pas établi par ce texte.
+R05,fe-train-09672,0,Le texte évoque l’attente de résultats explicitement médicaux.,Le sujet demandé n’est pas établi par ce texte.

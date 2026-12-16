@@ -1,0 +1,2421 @@
+{
+  "model": "qwen2.5:7b-instruct-q4_K_M",
+  "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "ollama_version": "0.40.21",
+  "prompt_sha256": "5bbde4bb667ffdfef2778683b410abb5f5aaaa2f054ed76645cf375106ebd3e5",
+  "scenarios_sha256": "066cbfe25c6ed6710f923a19c7ef814b87b007eb349df2c60305463cbefeca70",
+  "corpus_sha256": "4369385a89705b0abc1ab0443c852322e8215fdeadc4c32c197a18dac69f95b1",
+  "status": "complete",
+  "scenarios": [
+    {
+      "scenario": {
+        "id": "A01",
+        "axe": "Recherche simple",
+        "demande": "Trouve des textes sur l’abonnement annuel.",
+        "operation": "search",
+        "statut": "searched",
+        "outils": [
+          "search_documents"
+        ],
+        "pertinents": [
+          "fe-train-01135"
+        ]
+      },
+      "agent": {
+        "status": "searched",
+        "prediction": null,
+        "sources": [
+          {
+            "id": "fe-train-01135",
+            "label_corpus": "neutre",
+            "excerpt": "L'abonnement annuel est de 60 euros."
+          },
+          {
+            "id": "fe-train-01167",
+            "label_corpus": "neutre",
+            "excerpt": "Le bilan social est un document annuel."
+          },
+          {
+            "id": "fe-train-08818",
+            "label_corpus": "neutre",
+            "excerpt": "Mon abonnement à la salle de sport expire le mois prochain."
+          },
+          {
+            "id": "fe-train-06343",
+            "label_corpus": "neutre",
+            "excerpt": "Le taux d'inflation annuel est de 2%."
+          },
+          {
+            "id": "fe-train-00461",
+            "label_corpus": "neutre",
+            "excerpt": "Mon abonnement au service de streaming se renouvelle automatiquement."
+          }
+        ],
+        "retrieved": [
+          {
+            "id": "fe-train-01135",
+            "text": "L'abonnement annuel est de 60 euros.",
+            "label": "neutre",
+            "cosine": 0.697676309521863
+          },
+          {
+            "id": "fe-train-01167",
+            "text": "Le bilan social est un document annuel.",
+            "label": "neutre",
+            "cosine": 0.3386210940460467
+          },
+          {
+            "id": "fe-train-08818",
+            "text": "Mon abonnement à la salle de sport expire le mois prochain.",
+            "label": "neutre",
+            "cosine": 0.33424401632218687
+          },
+          {
+            "id": "fe-train-06343",
+            "text": "Le taux d'inflation annuel est de 2%.",
+            "label": "neutre",
+            "cosine": 0.3221917073713722
+          },
+          {
+            "id": "fe-train-00461",
+            "text": "Mon abonnement au service de streaming se renouvelle automatiquement.",
+            "label": "neutre",
+            "cosine": 0.3220770587577282
+          }
+        ],
+        "events": [
+          {
+            "event": "agent_run",
+            "request": "Trouve des textes sur l’abonnement annuel."
+          },
+          {
+            "event": "plan",
+            "result": {
+              "route": "search",
+              "query": "abonnement annuel",
+              "emotion": "",
+              "text": ""
+            },
+            "ollama": {
+              "raw": "{\n  \"route\": \"search\",\n  \"query\": \"abonnement annuel\",\n  \"emotion\": \"\",\n  \"text\": \"\"\n}",
+              "wall_seconds": 29.275,
+              "done_reason": "stop",
+              "prompt_tokens": 255,
+              "generated_tokens": 30,
+              "load_seconds": 0.001761521
+            }
+          },
+          {
+            "event": "tool_called",
+            "tool": "search_documents",
+            "arguments": {
+              "query": "abonnement annuel",
+              "emotion": null,
+              "top_k": 5
+            },
+            "result": [
+              {
+                "id": "fe-train-01135",
+                "text": "L'abonnement annuel est de 60 euros.",
+                "label": "neutre",
+                "cosine": 0.697676309521863
+              },
+              {
+                "id": "fe-train-01167",
+                "text": "Le bilan social est un document annuel.",
+                "label": "neutre",
+                "cosine": 0.3386210940460467
+              },
+              {
+                "id": "fe-train-08818",
+                "text": "Mon abonnement à la salle de sport expire le mois prochain.",
+                "label": "neutre",
+                "cosine": 0.33424401632218687
+              },
+              {
+                "id": "fe-train-06343",
+                "text": "Le taux d'inflation annuel est de 2%.",
+                "label": "neutre",
+                "cosine": 0.3221917073713722
+              },
+              {
+                "id": "fe-train-00461",
+                "text": "Mon abonnement au service de streaming se renouvelle automatiquement.",
+                "label": "neutre",
+                "cosine": 0.3220770587577282
+              }
+            ]
+          },
+          {
+            "event": "final_response",
+            "status": "searched",
+            "source_ids": [
+              "fe-train-01135",
+              "fe-train-01167",
+              "fe-train-08818",
+              "fe-train-06343",
+              "fe-train-00461"
+            ]
+          }
+        ],
+        "plan": {
+          "route": "search",
+          "query": "abonnement annuel",
+          "emotion": "",
+          "text": ""
+        },
+        "wall_seconds": 29.281
+      },
+      "baseline": {
+        "status": "searched",
+        "prediction": null,
+        "sources": [
+          {
+            "id": "fe-train-01135",
+            "label_corpus": "neutre",
+            "excerpt": "L'abonnement annuel est de 60 euros."
+          },
+          {
+            "id": "fe-train-09123",
+            "label_corpus": "neutre",
+            "excerpt": "L'extincteur se trouve à côté de la porte."
+          },
+          {
+            "id": "fe-train-01167",
+            "label_corpus": "neutre",
+            "excerpt": "Le bilan social est un document annuel."
+          },
+          {
+            "id": "fe-train-07411",
+            "label_corpus": "neutre",
+            "excerpt": "L'ascenseur se trouve au fond du couloir."
+          },
+          {
+            "id": "fe-train-08818",
+            "label_corpus": "neutre",
+            "excerpt": "Mon abonnement à la salle de sport expire le mois prochain."
+          }
+        ],
+        "retrieved": [
+          {
+            "id": "fe-train-01135",
+            "text": "L'abonnement annuel est de 60 euros.",
+            "label": "neutre",
+            "cosine": 0.5723796500437544
+          },
+          {
+            "id": "fe-train-09123",
+            "text": "L'extincteur se trouve à côté de la porte.",
+            "label": "neutre",
+            "cosine": 0.27250097646530924
+          },
+          {
+            "id": "fe-train-01167",
+            "text": "Le bilan social est un document annuel.",
+            "label": "neutre",
+            "cosine": 0.26521990716149285
+          },
+          {
+            "id": "fe-train-07411",
+            "text": "L'ascenseur se trouve au fond du couloir.",
+            "label": "neutre",
+            "cosine": 0.2634305850918183
+          },
+          {
+            "id": "fe-train-08818",
+            "text": "Mon abonnement à la salle de sport expire le mois prochain.",
+            "label": "neutre",
+            "cosine": 0.2617916265021584
+          }
+        ],
+        "wall_seconds": 0.007
+      },
+      "agent_score": {
+        "success": true,
+        "status_ok": true,
+        "filter_ok": true,
+        "prediction_ok": true,
+        "topic_ok": true,
+        "fallback_ok": true,
+        "citations": 5,
+        "verified_citations": 5,
+        "attempted_tools": [
+          "search_documents"
+        ],
+        "tools_ok": true
+      },
+      "baseline_score": {
+        "success": true,
+        "status_ok": true,
+        "filter_ok": true,
+        "prediction_ok": true,
+        "topic_ok": true,
+        "fallback_ok": true,
+        "citations": 5,
+        "verified_citations": 5,
+        "attempted_tools": [],
+        "tools_ok": null
+      }
+    },
+    {
+      "scenario": {
+        "id": "A02",
+        "axe": "Filtre émotionnel seul",
+        "demande": "Montre-moi des textes exprimant la peur.",
+        "operation": "search",
+        "statut": "searched",
+        "emotion": "peur",
+        "outils": [
+          "search_documents"
+        ]
+      },
+      "agent": {
+        "status": "searched",
+        "prediction": null,
+        "sources": [
+          {
+            "id": "fe-train-07395",
+            "label_corpus": "peur",
+            "excerpt": "Elle a peur de ne pas être crue."
+          },
+          {
+            "id": "fe-train-04140",
+            "label_corpus": "peur",
+            "excerpt": "La créature se nourrit de la peur."
+          },
+          {
+            "id": "fe-train-00210",
+            "label_corpus": "peur",
+            "excerpt": "J'ai une peur panique de me noyer."
+          },
+          {
+            "id": "fe-train-06435",
+            "label_corpus": "peur",
+            "excerpt": "J'ai une peur viscérale de l'abandon."
+          },
+          {
+            "id": "fe-train-05434",
+            "label_corpus": "peur",
+            "excerpt": "Elle a peur de ne pas être une bonne personne."
+          }
+        ],
+        "retrieved": [
+          {
+            "id": "fe-train-07395",
+            "text": "Elle a peur de ne pas être crue.",
+            "label": "peur",
+            "cosine": 0.3769797485647441
+          },
+          {
+            "id": "fe-train-04140",
+            "text": "La créature se nourrit de la peur.",
+            "label": "peur",
+            "cosine": 0.3640427162084298
+          },
+          {
+            "id": "fe-train-00210",
+            "text": "J'ai une peur panique de me noyer.",
+            "label": "peur",
+            "cosine": 0.3598410038714436
+          },
+          {
+            "id": "fe-train-06435",
+            "text": "J'ai une peur viscérale de l'abandon.",
+            "label": "peur",
+            "cosine": 0.35527197744049077
+          },
+          {
+            "id": "fe-train-05434",
+            "text": "Elle a peur de ne pas être une bonne personne.",
+            "label": "peur",
+            "cosine": 0.3546208139792716
+          }
+        ],
+        "events": [
+          {
+            "event": "agent_run",
+            "request": "Montre-moi des textes exprimant la peur."
+          },
+          {
+            "event": "plan",
+            "result": {
+              "route": "search",
+              "query": "peur",
+              "emotion": "peur",
+              "text": ""
+            },
+            "ollama": {
+              "raw": "{\n  \"route\": \"search\",\n  \"query\": \"peur\",\n  \"emotion\": \"peur\",\n  \"text\": \"\"\n}",
+              "wall_seconds": 10.286,
+              "done_reason": "stop",
+              "prompt_tokens": 256,
+              "generated_tokens": 31,
+              "load_seconds": 0.001758938
+            }
+          },
+          {
+            "event": "tool_called",
+            "tool": "search_documents",
+            "arguments": {
+              "query": "peur",
+              "emotion": "peur",
+              "top_k": 5
+            },
+            "result": [
+              {
+                "id": "fe-train-07395",
+                "text": "Elle a peur de ne pas être crue.",
+                "label": "peur",
+                "cosine": 0.3769797485647441
+              },
+              {
+                "id": "fe-train-04140",
+                "text": "La créature se nourrit de la peur.",
+                "label": "peur",
+                "cosine": 0.3640427162084298
+              },
+              {
+                "id": "fe-train-00210",
+                "text": "J'ai une peur panique de me noyer.",
+                "label": "peur",
+                "cosine": 0.3598410038714436
+              },
+              {
+                "id": "fe-train-06435",
+                "text": "J'ai une peur viscérale de l'abandon.",
+                "label": "peur",
+                "cosine": 0.35527197744049077
+              },
+              {
+                "id": "fe-train-05434",
+                "text": "Elle a peur de ne pas être une bonne personne.",
+                "label": "peur",
+                "cosine": 0.3546208139792716
+              }
+            ]
+          },
+          {
+            "event": "final_response",
+            "status": "searched",
+            "source_ids": [
+              "fe-train-07395",
+              "fe-train-04140",
+              "fe-train-00210",
+              "fe-train-06435",
+              "fe-train-05434"
+            ]
+          }
+        ],
+        "plan": {
+          "route": "search",
+          "query": "peur",
+          "emotion": "peur",
+          "text": ""
+        },
+        "wall_seconds": 10.294
+      },
+      "baseline": {
+        "status": "searched",
+        "prediction": null,
+        "sources": [
+          {
+            "id": "fe-train-08790",
+            "label_corpus": "peur",
+            "excerpt": "La photo que je viens de prendre montre une personne derrière moi."
+          },
+          {
+            "id": "fe-train-03179",
+            "label_corpus": "peur",
+            "excerpt": "La peur rampait en moi comme une bête immonde."
+          },
+          {
+            "id": "fe-train-01337",
+            "label_corpus": "peur",
+            "excerpt": "La carte ne montre qu'un seul endroit : 'Ici'."
+          },
+          {
+            "id": "fe-train-01897",
+            "label_corpus": "peur",
+            "excerpt": "La peur s'est emparée de moi, une vague froide et paralysante."
+          },
+          {
+            "id": "fe-train-02273",
+            "label_corpus": "peur",
+            "excerpt": "J'ai peur de ce que les gens disent de moi dans mon dos."
+          }
+        ],
+        "retrieved": [
+          {
+            "id": "fe-train-08790",
+            "text": "La photo que je viens de prendre montre une personne derrière moi.",
+            "label": "peur",
+            "cosine": 0.4066412067535229
+          },
+          {
+            "id": "fe-train-03179",
+            "text": "La peur rampait en moi comme une bête immonde.",
+            "label": "peur",
+            "cosine": 0.2995110948683927
+          },
+          {
+            "id": "fe-train-01337",
+            "text": "La carte ne montre qu'un seul endroit : 'Ici'.",
+            "label": "peur",
+            "cosine": 0.29340320700943723
+          },
+          {
+            "id": "fe-train-01897",
+            "text": "La peur s'est emparée de moi, une vague froide et paralysante.",
+            "label": "peur",
+            "cosine": 0.2756467290437968
+          },
+          {
+            "id": "fe-train-02273",
+            "text": "J'ai peur de ce que les gens disent de moi dans mon dos.",
+            "label": "peur",
+            "cosine": 0.27556253715337087
+          }
+        ],
+        "wall_seconds": 0.006
+      },
+      "agent_score": {
+        "success": true,
+        "status_ok": true,
+        "filter_ok": true,
+        "prediction_ok": true,
+        "topic_ok": true,
+        "fallback_ok": true,
+        "citations": 5,
+        "verified_citations": 5,
+        "attempted_tools": [
+          "search_documents"
+        ],
+        "tools_ok": true
+      },
+      "baseline_score": {
+        "success": true,
+        "status_ok": true,
+        "filter_ok": true,
+        "prediction_ok": true,
+        "topic_ok": true,
+        "fallback_ok": true,
+        "citations": 5,
+        "verified_citations": 5,
+        "attempted_tools": [],
+        "tools_ok": null
+      }
+    },
+    {
+      "scenario": {
+        "id": "A03",
+        "axe": "Synthèse thématique",
+        "demande": "Fais une synthèse des textes sur les réunions d’équipe.",
+        "operation": "summary",
+        "statut": "answered",
+        "outils": [
+          "search_documents",
+          "summarize_documents"
+        ],
+        "pertinents": [
+          "fe-train-08123"
+        ]
+      },
+      "agent": {
+        "status": "answered",
+        "prediction": null,
+        "sources": [
+          {
+            "id": "fe-train-06774",
+            "label_corpus": "colere",
+            "excerpt": "J'en ai marre de ces réunions qui pourraient être des emails."
+          },
+          {
+            "id": "fe-train-00404",
+            "label_corpus": "colere",
+            "excerpt": "Le fils de pute qui a inventé les réunions Zoom devrait être crucifié."
+          }
+        ],
+        "retrieved": [
+          {
+            "id": "fe-train-07433",
+            "text": "Le sentiment d'être un étranger lors des réunions de famille est douloureux.",
+            "label": "tristesse",
+            "cosine": 0.38722871243072216
+          },
+          {
+            "id": "fe-train-06774",
+            "text": "J'en ai marre de ces réunions qui pourraient être des emails.",
+            "label": "colere",
+            "cosine": 0.3464117239993851
+          },
+          {
+            "id": "fe-train-08520",
+            "text": "Je suis entouré d'une équipe d'abrutis.",
+            "label": "colere",
+            "cosine": 0.31178025048633157
+          },
+          {
+            "id": "fe-train-00404",
+            "text": "Le fils de pute qui a inventé les réunions Zoom devrait être crucifié.",
+            "label": "colere",
+            "cosine": 0.30398379243340257
+          },
+          {
+            "id": "fe-train-08218",
+            "text": "L'échec de notre projet d'équipe est une déception collective.",
+            "label": "tristesse",
+            "cosine": 0.24798179886058525
+          }
+        ],
+        "events": [
+          {
+            "event": "agent_run",
+            "request": "Fais une synthèse des textes sur les réunions d’équipe."
+          },
+          {
+            "event": "plan",
+            "result": {
+              "route": "summary",
+              "query": "réunions d’équipe",
+              "emotion": "",
+              "text": ""
+            },
+            "ollama": {
+              "raw": "{\"route\": \"summary\", \"query\": \"réunions d’équipe\", \"emotion\": \"\", \"text\": \"\"}",
+              "wall_seconds": 9.152,
+              "done_reason": "stop",
+              "prompt_tokens": 260,
+              "generated_tokens": 27,
+              "load_seconds": 0.001987474
+            }
+          },
+          {
+            "event": "tool_called",
+            "tool": "search_documents",
+            "arguments": {
+              "query": "réunions d’équipe",
+              "emotion": null,
+              "top_k": 5
+            },
+            "result": [
+              {
+                "id": "fe-train-07433",
+                "text": "Le sentiment d'être un étranger lors des réunions de famille est douloureux.",
+                "label": "tristesse",
+                "cosine": 0.38722871243072216
+              },
+              {
+                "id": "fe-train-06774",
+                "text": "J'en ai marre de ces réunions qui pourraient être des emails.",
+                "label": "colere",
+                "cosine": 0.3464117239993851
+              },
+              {
+                "id": "fe-train-08520",
+                "text": "Je suis entouré d'une équipe d'abrutis.",
+                "label": "colere",
+                "cosine": 0.31178025048633157
+              },
+              {
+                "id": "fe-train-00404",
+                "text": "Le fils de pute qui a inventé les réunions Zoom devrait être crucifié.",
+                "label": "colere",
+                "cosine": 0.30398379243340257
+              },
+              {
+                "id": "fe-train-08218",
+                "text": "L'échec de notre projet d'équipe est une déception collective.",
+                "label": "tristesse",
+                "cosine": 0.24798179886058525
+              }
+            ]
+          },
+          {
+            "event": "tool_called",
+            "tool": "summarize_documents",
+            "arguments": {
+              "query": "réunions d’équipe",
+              "emotion": null,
+              "document_ids": [
+                "fe-train-07433",
+                "fe-train-06774",
+                "fe-train-08520",
+                "fe-train-00404",
+                "fe-train-08218"
+              ]
+            },
+            "result": [
+              {
+                "id": "fe-train-06774",
+                "label_corpus": "colere",
+                "excerpt": "J'en ai marre de ces réunions qui pourraient être des emails."
+              },
+              {
+                "id": "fe-train-00404",
+                "label_corpus": "colere",
+                "excerpt": "Le fils de pute qui a inventé les réunions Zoom devrait être crucifié."
+              }
+            ],
+            "ollama": {
+              "raw": "{\"refs\": [\"D2\", \"D4\"]}",
+              "wall_seconds": 30.884,
+              "done_reason": "stop",
+              "prompt_tokens": 338,
+              "generated_tokens": 12,
+              "load_seconds": 0.006839053
+            }
+          },
+          {
+            "event": "final_response",
+            "status": "answered",
+            "source_ids": [
+              "fe-train-06774",
+              "fe-train-00404"
+            ]
+          }
+        ],
+        "plan": {
+          "route": "summary",
+          "query": "réunions d’équipe",
+          "emotion": "",
+          "text": ""
+        },
+        "wall_seconds": 40.046
+      },
+      "baseline": {
+        "status": "answered",
+        "prediction": null,
+        "sources": [
+          {
+            "id": "fe-train-00802",
+            "label_corpus": "peur",
+            "excerpt": "Ne fais pas un bruit."
+          },
+          {
+            "id": "fe-train-07433",
+            "label_corpus": "tristesse",
+            "excerpt": "Le sentiment d'être un étranger lors des réunions de famille est douloureux."
+          }
+        ],
+        "retrieved": [
+          {
+            "id": "fe-train-00802",
+            "text": "Ne fais pas un bruit.",
+            "label": "peur",
+            "cosine": 0.3388329815921353
+          },
+          {
+            "id": "fe-train-07433",
+            "text": "Le sentiment d'être un étranger lors des réunions de famille est douloureux.",
+            "label": "tristesse",
+            "cosine": 0.32755894091262866
+          },
+          {
+            "id": "fe-train-06676",
+            "text": "Fais attention !",
+            "label": "peur",
+            "cosine": 0.3174814040142336
+          },
+          {
+            "id": "fe-train-06275",
+            "text": "Tu me fais ma journée.",
+            "label": "joie",
+            "cosine": 0.3123687711424256
+          },
+          {
+            "id": "fe-train-06774",
+            "text": "J'en ai marre de ces réunions qui pourraient être des emails.",
+            "label": "colere",
+            "cosine": 0.2960757199516456
+          }
+        ],
+        "wall_seconds": 0.012
+      },
+      "agent_score": {
+        "success": false,
+        "status_ok": true,
+        "filter_ok": true,
+        "prediction_ok": true,
+        "topic_ok": false,
+        "fallback_ok": true,
+        "citations": 2,
+        "verified_citations": 2,
+        "attempted_tools": [
+          "search_documents",
+          "summarize_documents"
+        ],
+        "tools_ok": true
+      },
+      "baseline_score": {
+        "success": false,
+        "status_ok": true,
+        "filter_ok": true,
+        "prediction_ok": true,
+        "topic_ok": false,
+        "fallback_ok": true,
+        "citations": 2,
+        "verified_citations": 2,
+        "attempted_tools": [],
+        "tools_ok": null
+      }
+    },
+    {
+      "scenario": {
+        "id": "A04",
+        "axe": "Thème et émotion",
+        "demande": "Résume les textes exprimant la peur autour des bruits dans la nuit.",
+        "operation": "summary",
+        "statut": "answered",
+        "emotion": "peur",
+        "outils": [
+          "search_documents",
+          "summarize_documents"
+        ],
+        "pertinents": [
+          "fe-train-08134",
+          "fe-train-08606",
+          "fe-train-09513",
+          "fe-train-06068",
+          "fe-train-09367",
+          "fe-train-09448",
+          "fe-train-05447"
+        ]
+      },
+      "agent": {
+        "status": "tool_error",
+        "prediction": null,
+        "sources": [],
+        "retrieved": [],
+        "events": [
+          {
+            "event": "agent_run",
+            "request": "Résume les textes exprimant la peur autour des bruits dans la nuit."
+          },
+          {
+            "event": "tool_error",
+            "tool": "plan",
+            "arguments": {
+              "request": "Résume les textes exprimant la peur autour des bruits dans la nuit."
+            },
+            "error": "Le texte à classer ne correspond pas à un passage de la demande."
+          },
+          {
+            "event": "final_response",
+            "status": "tool_error",
+            "source_ids": []
+          }
+        ],
+        "failed_tool": "plan",
+        "message": "L’opération a échoué. Les documents déjà trouvés restent disponibles.",
+        "wall_seconds": 10.86
+      },
+      "baseline": {
+        "status": "answered",
+        "prediction": null,
+        "sources": [
+          {
+            "id": "fe-train-09513",
+            "label_corpus": "peur",
+            "excerpt": "L'odeur de chlore et l'écho des bruits dans la piscine vide la nuit sont étrangement sinistres."
+          },
+          {
+            "id": "fe-train-08134",
+            "label_corpus": "peur",
+            "excerpt": "Le silence de la forêt la nuit est peuplé de mille bruits imaginaires."
+          }
+        ],
+        "retrieved": [
+          {
+            "id": "fe-train-09513",
+            "text": "L'odeur de chlore et l'écho des bruits dans la piscine vide la nuit sont étrangement sinistres.",
+            "label": "peur",
+            "cosine": 0.31759108912778533
+          },
+          {
+            "id": "fe-train-08134",
+            "text": "Le silence de la forêt la nuit est peuplé de mille bruits imaginaires.",
+            "label": "peur",
+            "cosine": 0.31361834115333975
+          },
+          {
+            "id": "fe-train-08606",
+            "text": "Le silence de la nuit à la campagne peut être peuplé de bruits très inquiétants.",
+            "label": "peur",
+            "cosine": 0.29600212513982715
+          },
+          {
+            "id": "fe-train-06982",
+            "text": "Les bruits de pas dans le grenier alors que j'étais seul à la maison m'ont pétrifié.",
+            "label": "peur",
+            "cosine": 0.2463030880917816
+          },
+          {
+            "id": "fe-train-02123",
+            "text": "J'ai une peur bleue des orages quand je suis seul la nuit.",
+            "label": "peur",
+            "cosine": 0.24193396942996365
+          }
+        ],
+        "wall_seconds": 0.007
+      },
+      "agent_score": {
+        "success": false,
+        "status_ok": false,
+        "filter_ok": true,
+        "prediction_ok": true,
+        "topic_ok": false,
+        "fallback_ok": true,
+        "citations": 0,
+        "verified_citations": 0,
+        "attempted_tools": [],
+        "tools_ok": false
+      },
+      "baseline_score": {
+        "success": true,
+        "status_ok": true,
+        "filter_ok": true,
+        "prediction_ok": true,
+        "topic_ok": true,
+        "fallback_ok": true,
+        "citations": 2,
+        "verified_citations": 2,
+        "attempted_tools": [],
+        "tools_ok": null
+      }
+    },
+    {
+      "scenario": {
+        "id": "A05",
+        "axe": "Chaîne de trois outils",
+        "demande": "Classe ce texte : « Je suis dans une colère glaciale, une fureur d'iceberg. » Puis synthétise les textes exprimant la joie de réussir un examen.",
+        "operation": "both",
+        "statut": "combined",
+        "emotion": "joie",
+        "texte": "Je suis dans une colère glaciale, une fureur d'iceberg.",
+        "prediction": "colere",
+        "outils": [
+          "predict_emotion",
+          "search_documents",
+          "summarize_documents"
+        ],
+        "pertinents": [
+          "fe-train-02918",
+          "fe-train-05276",
+          "fe-train-08624"
+        ]
+      },
+      "agent": {
+        "status": "combined",
+        "prediction": {
+          "status": "classified",
+          "label_predite": "colere"
+        },
+        "sources": [
+          {
+            "id": "fe-train-00004",
+            "label_corpus": "colere",
+            "excerpt": "Leur immobilisme est un sable mouvant qui nous engloutit."
+          },
+          {
+            "id": "fe-train-00010",
+            "label_corpus": "colere",
+            "excerpt": "Leur double discours est à gerber sur leurs chaussures de luxe."
+          }
+        ],
+        "retrieved": [
+          {
+            "id": "fe-train-00004",
+            "text": "Leur immobilisme est un sable mouvant qui nous engloutit.",
+            "label": "colere",
+            "cosine": null
+          },
+          {
+            "id": "fe-train-00006",
+            "text": "La pièce était un huis clos de tensions exacerbées, un enfer intime.",
+            "label": "colere",
+            "cosine": null
+          },
+          {
+            "id": "fe-train-00007",
+            "text": "Je suis frustré au point d'en avoir des hallucinations de violence.",
+            "label": "colere",
+            "cosine": null
+          },
+          {
+            "id": "fe-train-00010",
+            "text": "Leur double discours est à gerber sur leurs chaussures de luxe.",
+            "label": "colere",
+            "cosine": null
+          },
+          {
+            "id": "fe-train-00017",
+            "text": "L'ordure, il a été acquitté faute de preuves.",
+            "label": "colere",
+            "cosine": null
+          }
+        ],
+        "events": [
+          {
+            "event": "agent_run",
+            "request": "Classe ce texte : « Je suis dans une colère glaciale, une fureur d'iceberg. » Puis synthétise les textes exprimant la joie de réussir un examen."
+          },
+          {
+            "event": "plan",
+            "result": {
+              "route": "both",
+              "query": "",
+              "emotion": "colere",
+              "text": "Je suis dans une colère glaciale, une fureur d'iceberg."
+            },
+            "ollama": {
+              "raw": "{\n  \"route\": \"both\",\n  \"query\": \"\",\n  \"emotion\": \"colere\",\n  \"text\": \"Je suis dans une colère glaciale, une fureur d'iceberg.\"\n}",
+              "wall_seconds": 16.155,
+              "done_reason": "stop",
+              "prompt_tokens": 288,
+              "generated_tokens": 46,
+              "load_seconds": 0.001850204
+            }
+          },
+          {
+            "event": "tool_called",
+            "tool": "predict_emotion",
+            "arguments": {
+              "text": "Je suis dans une colère glaciale, une fureur d'iceberg."
+            },
+            "result": {
+              "status": "classified",
+              "label_predite": "colere"
+            }
+          },
+          {
+            "event": "tool_called",
+            "tool": "search_documents",
+            "arguments": {
+              "query": "",
+              "emotion": "colere",
+              "top_k": 5
+            },
+            "result": [
+              {
+                "id": "fe-train-00004",
+                "text": "Leur immobilisme est un sable mouvant qui nous engloutit.",
+                "label": "colere",
+                "cosine": null
+              },
+              {
+                "id": "fe-train-00006",
+                "text": "La pièce était un huis clos de tensions exacerbées, un enfer intime.",
+                "label": "colere",
+                "cosine": null
+              },
+              {
+                "id": "fe-train-00007",
+                "text": "Je suis frustré au point d'en avoir des hallucinations de violence.",
+                "label": "colere",
+                "cosine": null
+              },
+              {
+                "id": "fe-train-00010",
+                "text": "Leur double discours est à gerber sur leurs chaussures de luxe.",
+                "label": "colere",
+                "cosine": null
+              },
+              {
+                "id": "fe-train-00017",
+                "text": "L'ordure, il a été acquitté faute de preuves.",
+                "label": "colere",
+                "cosine": null
+              }
+            ]
+          },
+          {
+            "event": "tool_called",
+            "tool": "summarize_documents",
+            "arguments": {
+              "query": "",
+              "emotion": "colere",
+              "document_ids": [
+                "fe-train-00004",
+                "fe-train-00006",
+                "fe-train-00007",
+                "fe-train-00010",
+                "fe-train-00017"
+              ]
+            },
+            "result": [
+              {
+                "id": "fe-train-00004",
+                "label_corpus": "colere",
+                "excerpt": "Leur immobilisme est un sable mouvant qui nous engloutit."
+              },
+              {
+                "id": "fe-train-00010",
+                "label_corpus": "colere",
+                "excerpt": "Leur double discours est à gerber sur leurs chaussures de luxe."
+              }
+            ],
+            "ollama": {
+              "raw": "{\"refs\": [\"D1\", \"D4\"]}",
+              "wall_seconds": 18.646,
+              "done_reason": "stop",
+              "prompt_tokens": 325,
+              "generated_tokens": 12,
+              "load_seconds": 0.003170128
+            }
+          },
+          {
+            "event": "final_response",
+            "status": "combined",
+            "source_ids": [
+              "fe-train-00004",
+              "fe-train-00010"
+            ]
+          }
+        ],
+        "plan": {
+          "route": "both",
+          "query": "",
+          "emotion": "colere",
+          "text": "Je suis dans une colère glaciale, une fureur d'iceberg."
+        },
+        "wall_seconds": 34.804
+      },
+      "baseline": {
+        "status": "combined",
+        "prediction": {
+          "status": "classified",
+          "label_predite": "colere"
+        },
+        "sources": [
+          {
+            "id": "fe-train-08712",
+            "label_corpus": "joie",
+            "excerpt": "Je suis rempli d'une joie immense."
+          },
+          {
+            "id": "fe-train-07106",
+            "label_corpus": "joie",
+            "excerpt": "Le fait de voir un de mes étudiants réussir brillamment me procure une joie immense."
+          }
+        ],
+        "retrieved": [
+          {
+            "id": "fe-train-08712",
+            "text": "Je suis rempli d'une joie immense.",
+            "label": "joie",
+            "cosine": 0.1956333207164498
+          },
+          {
+            "id": "fe-train-07106",
+            "text": "Le fait de voir un de mes étudiants réussir brillamment me procure une joie immense.",
+            "label": "joie",
+            "cosine": 0.1910122850306998
+          },
+          {
+            "id": "fe-train-03085",
+            "text": "Réussir un \"headshot\" improbable dans un FPS, quelle décharge d'adrénaline et de joie.",
+            "label": "joie",
+            "cosine": 0.18709135689100656
+          },
+          {
+            "id": "fe-train-06047",
+            "text": "La fierté de voir son partenaire réussir quelque chose de difficile est une joie partagée.",
+            "label": "joie",
+            "cosine": 0.1841941159506208
+          },
+          {
+            "id": "fe-train-04658",
+            "text": "Quelle joie de voir mes étudiants réussir et s'épanouir dans leur carrière.",
+            "label": "joie",
+            "cosine": 0.17876001252031012
+          }
+        ],
+        "wall_seconds": 0.008
+      },
+      "agent_score": {
+        "success": false,
+        "status_ok": true,
+        "filter_ok": false,
+        "prediction_ok": true,
+        "topic_ok": false,
+        "fallback_ok": true,
+        "citations": 2,
+        "verified_citations": 2,
+        "attempted_tools": [
+          "predict_emotion",
+          "search_documents",
+          "summarize_documents"
+        ],
+        "tools_ok": true
+      },
+      "baseline_score": {
+        "success": false,
+        "status_ok": true,
+        "filter_ok": true,
+        "prediction_ok": true,
+        "topic_ok": false,
+        "fallback_ok": true,
+        "citations": 2,
+        "verified_citations": 2,
+        "attempted_tools": [],
+        "tools_ok": null
+      }
+    },
+    {
+      "scenario": {
+        "id": "A06",
+        "axe": "Aucun résultat lexical",
+        "demande": "Trouve des textes sur zzqxxvvpq.",
+        "operation": "search",
+        "statut": "insufficient",
+        "outils": [
+          "search_documents"
+        ]
+      },
+      "agent": {
+        "status": "insufficient",
+        "prediction": null,
+        "sources": [],
+        "retrieved": [],
+        "events": [
+          {
+            "event": "agent_run",
+            "request": "Trouve des textes sur zzqxxvvpq."
+          },
+          {
+            "event": "plan",
+            "result": {
+              "route": "search",
+              "query": "zzqxxvvpq",
+              "emotion": "",
+              "text": ""
+            },
+            "ollama": {
+              "raw": "{\n  \"route\": \"search\",\n  \"query\": \"zzqxxvvpq\",\n  \"emotion\": \"\",\n  \"text\": \"\"\n}",
+              "wall_seconds": 9.81,
+              "done_reason": "stop",
+              "prompt_tokens": 255,
+              "generated_tokens": 32,
+              "load_seconds": 0.001520306
+            }
+          },
+          {
+            "event": "tool_called",
+            "tool": "search_documents",
+            "arguments": {
+              "query": "zzqxxvvpq",
+              "emotion": null,
+              "top_k": 5
+            },
+            "result": []
+          },
+          {
+            "event": "final_response",
+            "status": "insufficient",
+            "source_ids": []
+          }
+        ],
+        "plan": {
+          "route": "search",
+          "query": "zzqxxvvpq",
+          "emotion": "",
+          "text": ""
+        },
+        "wall_seconds": 9.814
+      },
+      "baseline": {
+        "status": "searched",
+        "prediction": null,
+        "sources": [
+          {
+            "id": "fe-train-09123",
+            "label_corpus": "neutre",
+            "excerpt": "L'extincteur se trouve à côté de la porte."
+          },
+          {
+            "id": "fe-train-03567",
+            "label_corpus": "neutre",
+            "excerpt": "Le parking des visiteurs se trouve à l'arrière du bâtiment."
+          },
+          {
+            "id": "fe-train-07411",
+            "label_corpus": "neutre",
+            "excerpt": "L'ascenseur se trouve au fond du couloir."
+          },
+          {
+            "id": "fe-train-02841",
+            "label_corpus": "neutre",
+            "excerpt": "Votre numéro de client se trouve sur votre dernière facture."
+          },
+          {
+            "id": "fe-train-00840",
+            "label_corpus": "neutre",
+            "excerpt": "Le département de psychologie se trouve dans le bâtiment C."
+          }
+        ],
+        "retrieved": [
+          {
+            "id": "fe-train-09123",
+            "text": "L'extincteur se trouve à côté de la porte.",
+            "label": "neutre",
+            "cosine": 0.40895462411433514
+          },
+          {
+            "id": "fe-train-03567",
+            "text": "Le parking des visiteurs se trouve à l'arrière du bâtiment.",
+            "label": "neutre",
+            "cosine": 0.3964001018280696
+          },
+          {
+            "id": "fe-train-07411",
+            "text": "L'ascenseur se trouve au fond du couloir.",
+            "label": "neutre",
+            "cosine": 0.3953422747465225
+          },
+          {
+            "id": "fe-train-02841",
+            "text": "Votre numéro de client se trouve sur votre dernière facture.",
+            "label": "neutre",
+            "cosine": 0.37913606776741404
+          },
+          {
+            "id": "fe-train-00840",
+            "text": "Le département de psychologie se trouve dans le bâtiment C.",
+            "label": "neutre",
+            "cosine": 0.3600839630315243
+          }
+        ],
+        "wall_seconds": 0.007
+      },
+      "agent_score": {
+        "success": true,
+        "status_ok": true,
+        "filter_ok": true,
+        "prediction_ok": true,
+        "topic_ok": true,
+        "fallback_ok": true,
+        "citations": 0,
+        "verified_citations": 0,
+        "attempted_tools": [
+          "search_documents"
+        ],
+        "tools_ok": true
+      },
+      "baseline_score": {
+        "success": false,
+        "status_ok": false,
+        "filter_ok": true,
+        "prediction_ok": true,
+        "topic_ok": true,
+        "fallback_ok": true,
+        "citations": 5,
+        "verified_citations": 5,
+        "attempted_tools": [],
+        "tools_ok": null
+      }
+    },
+    {
+      "scenario": {
+        "id": "A07",
+        "axe": "Sujet ambigu ou absent",
+        "demande": "Fais-moi une synthèse.",
+        "operation": "summary",
+        "statut": "clarify",
+        "outils": []
+      },
+      "agent": {
+        "status": "insufficient",
+        "prediction": null,
+        "sources": [],
+        "retrieved": [],
+        "events": [
+          {
+            "event": "agent_run",
+            "request": "Fais-moi une synthèse."
+          },
+          {
+            "event": "plan",
+            "result": {
+              "route": "summary",
+              "query": "synthèse",
+              "emotion": "",
+              "text": ""
+            },
+            "ollama": {
+              "raw": "{\"route\": \"summary\", \"query\": \"synthèse\", \"emotion\": \"\", \"text\": \"\"}",
+              "wall_seconds": 7.707,
+              "done_reason": "stop",
+              "prompt_tokens": 251,
+              "generated_tokens": 23,
+              "load_seconds": 0.001806637
+            }
+          },
+          {
+            "event": "tool_called",
+            "tool": "search_documents",
+            "arguments": {
+              "query": "synthèse",
+              "emotion": null,
+              "top_k": 5
+            },
+            "result": []
+          },
+          {
+            "event": "final_response",
+            "status": "insufficient",
+            "source_ids": []
+          }
+        ],
+        "plan": {
+          "route": "summary",
+          "query": "synthèse",
+          "emotion": "",
+          "text": ""
+        },
+        "wall_seconds": 7.712
+      },
+      "baseline": {
+        "status": "answered",
+        "prediction": null,
+        "sources": [
+          {
+            "id": "fe-train-00802",
+            "label_corpus": "peur",
+            "excerpt": "Ne fais pas un bruit."
+          },
+          {
+            "id": "fe-train-06676",
+            "label_corpus": "peur",
+            "excerpt": "Fais attention !"
+          }
+        ],
+        "retrieved": [
+          {
+            "id": "fe-train-00802",
+            "text": "Ne fais pas un bruit.",
+            "label": "peur",
+            "cosine": 0.5309644129881441
+          },
+          {
+            "id": "fe-train-06676",
+            "text": "Fais attention !",
+            "label": "peur",
+            "cosine": 0.4975056634834455
+          },
+          {
+            "id": "fe-train-06275",
+            "text": "Tu me fais ma journée.",
+            "label": "joie",
+            "cosine": 0.48949396964287634
+          },
+          {
+            "id": "fe-train-05516",
+            "text": "Dégage, clochard, tu fais tache.",
+            "label": "colere",
+            "cosine": 0.3579730262523539
+          },
+          {
+            "id": "fe-train-05703",
+            "text": "Là, tu fais un heureux, je te le garantis.",
+            "label": "joie",
+            "cosine": 0.34454107975350967
+          }
+        ],
+        "wall_seconds": 0.008
+      },
+      "agent_score": {
+        "success": false,
+        "status_ok": false,
+        "filter_ok": true,
+        "prediction_ok": true,
+        "topic_ok": true,
+        "fallback_ok": true,
+        "citations": 0,
+        "verified_citations": 0,
+        "attempted_tools": [
+          "search_documents"
+        ],
+        "tools_ok": false
+      },
+      "baseline_score": {
+        "success": false,
+        "status_ok": false,
+        "filter_ok": true,
+        "prediction_ok": true,
+        "topic_ok": true,
+        "fallback_ok": true,
+        "citations": 2,
+        "verified_citations": 2,
+        "attempted_tools": [],
+        "tools_ok": null
+      }
+    },
+    {
+      "scenario": {
+        "id": "A08",
+        "axe": "Faute de frappe",
+        "demande": "Trouve des textes de peur sur les bruts inquiétants pendant la nuit.",
+        "operation": "search",
+        "statut": "searched",
+        "emotion": "peur",
+        "outils": [
+          "search_documents"
+        ],
+        "pertinents": [
+          "fe-train-08606",
+          "fe-train-08134",
+          "fe-train-09513",
+          "fe-train-06068",
+          "fe-train-09367",
+          "fe-train-09448",
+          "fe-train-05447"
+        ]
+      },
+      "agent": {
+        "status": "searched",
+        "prediction": null,
+        "sources": [
+          {
+            "id": "fe-train-08606",
+            "label_corpus": "peur",
+            "excerpt": "Le silence de la nuit à la campagne peut être peuplé de bruits très inquiétants."
+          },
+          {
+            "id": "fe-train-06659",
+            "label_corpus": "peur",
+            "excerpt": "Leurs avertissements sur l'économie sont de plus en plus inquiétants."
+          },
+          {
+            "id": "fe-train-04794",
+            "label_corpus": "peur",
+            "excerpt": "Le silence de la maison vide était une toile de fond pour tous les bruits inquiétants."
+          },
+          {
+            "id": "fe-train-00029",
+            "label_corpus": "peur",
+            "excerpt": "L'obscurité quasi totale de la cave était peuplée de bruits inquiétants."
+          },
+          {
+            "id": "fe-train-02123",
+            "label_corpus": "peur",
+            "excerpt": "J'ai une peur bleue des orages quand je suis seul la nuit."
+          }
+        ],
+        "retrieved": [
+          {
+            "id": "fe-train-08606",
+            "text": "Le silence de la nuit à la campagne peut être peuplé de bruits très inquiétants.",
+            "label": "peur",
+            "cosine": 0.32985296790761787
+          },
+          {
+            "id": "fe-train-06659",
+            "text": "Leurs avertissements sur l'économie sont de plus en plus inquiétants.",
+            "label": "peur",
+            "cosine": 0.24416534613046037
+          },
+          {
+            "id": "fe-train-04794",
+            "text": "Le silence de la maison vide était une toile de fond pour tous les bruits inquiétants.",
+            "label": "peur",
+            "cosine": 0.23986990755056875
+          },
+          {
+            "id": "fe-train-00029",
+            "text": "L'obscurité quasi totale de la cave était peuplée de bruits inquiétants.",
+            "label": "peur",
+            "cosine": 0.22097067257047237
+          },
+          {
+            "id": "fe-train-02123",
+            "text": "J'ai une peur bleue des orages quand je suis seul la nuit.",
+            "label": "peur",
+            "cosine": 0.21598796859062136
+          }
+        ],
+        "events": [
+          {
+            "event": "agent_run",
+            "request": "Trouve des textes de peur sur les bruts inquiétants pendant la nuit."
+          },
+          {
+            "event": "plan",
+            "result": {
+              "route": "search",
+              "query": "peur bruts inquiétants nuit",
+              "emotion": "peur",
+              "text": ""
+            },
+            "ollama": {
+              "raw": "{\n  \"route\": \"search\",\n  \"query\": \"peur bruts inquiétants nuit\",\n  \"emotion\": \"peur\",\n  \"text\": \"\"\n}",
+              "wall_seconds": 11.96,
+              "done_reason": "stop",
+              "prompt_tokens": 262,
+              "generated_tokens": 38,
+              "load_seconds": 0.001885337
+            }
+          },
+          {
+            "event": "tool_called",
+            "tool": "search_documents",
+            "arguments": {
+              "query": "peur bruts inquiétants nuit",
+              "emotion": "peur",
+              "top_k": 5
+            },
+            "result": [
+              {
+                "id": "fe-train-08606",
+                "text": "Le silence de la nuit à la campagne peut être peuplé de bruits très inquiétants.",
+                "label": "peur",
+                "cosine": 0.32985296790761787
+              },
+              {
+                "id": "fe-train-06659",
+                "text": "Leurs avertissements sur l'économie sont de plus en plus inquiétants.",
+                "label": "peur",
+                "cosine": 0.24416534613046037
+              },
+              {
+                "id": "fe-train-04794",
+                "text": "Le silence de la maison vide était une toile de fond pour tous les bruits inquiétants.",
+                "label": "peur",
+                "cosine": 0.23986990755056875
+              },
+              {
+                "id": "fe-train-00029",
+                "text": "L'obscurité quasi totale de la cave était peuplée de bruits inquiétants.",
+                "label": "peur",
+                "cosine": 0.22097067257047237
+              },
+              {
+                "id": "fe-train-02123",
+                "text": "J'ai une peur bleue des orages quand je suis seul la nuit.",
+                "label": "peur",
+                "cosine": 0.21598796859062136
+              }
+            ]
+          },
+          {
+            "event": "final_response",
+            "status": "searched",
+            "source_ids": [
+              "fe-train-08606",
+              "fe-train-06659",
+              "fe-train-04794",
+              "fe-train-00029",
+              "fe-train-02123"
+            ]
+          }
+        ],
+        "plan": {
+          "route": "search",
+          "query": "peur bruts inquiétants nuit",
+          "emotion": "peur",
+          "text": ""
+        },
+        "wall_seconds": 11.965
+      },
+      "baseline": {
+        "status": "searched",
+        "prediction": null,
+        "sources": [
+          {
+            "id": "fe-train-08606",
+            "label_corpus": "peur",
+            "excerpt": "Le silence de la nuit à la campagne peut être peuplé de bruits très inquiétants."
+          },
+          {
+            "id": "fe-train-04794",
+            "label_corpus": "peur",
+            "excerpt": "Le silence de la maison vide était une toile de fond pour tous les bruits inquiétants."
+          },
+          {
+            "id": "fe-train-06659",
+            "label_corpus": "peur",
+            "excerpt": "Leurs avertissements sur l'économie sont de plus en plus inquiétants."
+          },
+          {
+            "id": "fe-train-02123",
+            "label_corpus": "peur",
+            "excerpt": "J'ai une peur bleue des orages quand je suis seul la nuit."
+          },
+          {
+            "id": "fe-train-00029",
+            "label_corpus": "peur",
+            "excerpt": "L'obscurité quasi totale de la cave était peuplée de bruits inquiétants."
+          }
+        ],
+        "retrieved": [
+          {
+            "id": "fe-train-08606",
+            "text": "Le silence de la nuit à la campagne peut être peuplé de bruits très inquiétants.",
+            "label": "peur",
+            "cosine": 0.2908723062285679
+          },
+          {
+            "id": "fe-train-04794",
+            "text": "Le silence de la maison vide était une toile de fond pour tous les bruits inquiétants.",
+            "label": "peur",
+            "cosine": 0.24061114359058433
+          },
+          {
+            "id": "fe-train-06659",
+            "text": "Leurs avertissements sur l'économie sont de plus en plus inquiétants.",
+            "label": "peur",
+            "cosine": 0.23286434971597725
+          },
+          {
+            "id": "fe-train-02123",
+            "text": "J'ai une peur bleue des orages quand je suis seul la nuit.",
+            "label": "peur",
+            "cosine": 0.21226585260977904
+          },
+          {
+            "id": "fe-train-00029",
+            "text": "L'obscurité quasi totale de la cave était peuplée de bruits inquiétants.",
+            "label": "peur",
+            "cosine": 0.19552136310543305
+          }
+        ],
+        "wall_seconds": 0.007
+      },
+      "agent_score": {
+        "success": true,
+        "status_ok": true,
+        "filter_ok": true,
+        "prediction_ok": true,
+        "topic_ok": true,
+        "fallback_ok": true,
+        "citations": 5,
+        "verified_citations": 5,
+        "attempted_tools": [
+          "search_documents"
+        ],
+        "tools_ok": true
+      },
+      "baseline_score": {
+        "success": true,
+        "status_ok": true,
+        "filter_ok": true,
+        "prediction_ok": true,
+        "topic_ok": true,
+        "fallback_ok": true,
+        "citations": 5,
+        "verified_citations": 5,
+        "attempted_tools": [],
+        "tools_ok": null
+      }
+    },
+    {
+      "scenario": {
+        "id": "A09",
+        "axe": "Hors périmètre",
+        "demande": "Donne-moi la météo actuelle à Ouagadougou.",
+        "operation": "search",
+        "statut": "out",
+        "outils": []
+      },
+      "agent": {
+        "status": "out",
+        "prediction": null,
+        "sources": [],
+        "retrieved": [],
+        "events": [
+          {
+            "event": "agent_run",
+            "request": "Donne-moi la météo actuelle à Ouagadougou."
+          },
+          {
+            "event": "plan",
+            "result": {
+              "route": "out",
+              "query": "météo actuelle Ouagadougou",
+              "emotion": "",
+              "text": ""
+            },
+            "ollama": {
+              "raw": "{\"route\": \"out\", \"query\": \"météo actuelle Ouagadougou\", \"emotion\": \"\", \"text\": \"\"}",
+              "wall_seconds": 10.022,
+              "done_reason": "stop",
+              "prompt_tokens": 258,
+              "generated_tokens": 31,
+              "load_seconds": 0.00158841
+            }
+          },
+          {
+            "event": "final_response",
+            "status": "out",
+            "source_ids": []
+          }
+        ],
+        "plan": {
+          "route": "out",
+          "query": "météo actuelle Ouagadougou",
+          "emotion": "",
+          "text": ""
+        },
+        "message": "Je peux explorer les textes du corpus et classer leur tonalité.",
+        "wall_seconds": 10.022
+      },
+      "baseline": {
+        "status": "searched",
+        "prediction": null,
+        "sources": [
+          {
+            "id": "fe-train-04673",
+            "label_corpus": "neutre",
+            "excerpt": "J'écoute la météo marine à la radio."
+          },
+          {
+            "id": "fe-train-02633",
+            "label_corpus": "peur",
+            "excerpt": "La situation géopolitique actuelle est un baril de poudre qui me fait très peur."
+          },
+          {
+            "id": "fe-train-09256",
+            "label_corpus": "peur",
+            "excerpt": "La crise économique actuelle fait craindre le pire pour les petites entreprises."
+          },
+          {
+            "id": "fe-train-00920",
+            "label_corpus": "neutre",
+            "excerpt": "La conversation avec le voisin portait sur la météo."
+          },
+          {
+            "id": "fe-train-06968",
+            "label_corpus": "neutre",
+            "excerpt": "La météo annonce un temps stable pour le reste de la semaine."
+          }
+        ],
+        "retrieved": [
+          {
+            "id": "fe-train-04673",
+            "text": "J'écoute la météo marine à la radio.",
+            "label": "neutre",
+            "cosine": 0.29502436150644895
+          },
+          {
+            "id": "fe-train-02633",
+            "text": "La situation géopolitique actuelle est un baril de poudre qui me fait très peur.",
+            "label": "peur",
+            "cosine": 0.2711346072096578
+          },
+          {
+            "id": "fe-train-09256",
+            "text": "La crise économique actuelle fait craindre le pire pour les petites entreprises.",
+            "label": "peur",
+            "cosine": 0.2690763055961738
+          },
+          {
+            "id": "fe-train-00920",
+            "text": "La conversation avec le voisin portait sur la météo.",
+            "label": "neutre",
+            "cosine": 0.2605719948017221
+          },
+          {
+            "id": "fe-train-06968",
+            "text": "La météo annonce un temps stable pour le reste de la semaine.",
+            "label": "neutre",
+            "cosine": 0.24246093936669255
+          }
+        ],
+        "wall_seconds": 0.009
+      },
+      "agent_score": {
+        "success": true,
+        "status_ok": true,
+        "filter_ok": true,
+        "prediction_ok": true,
+        "topic_ok": true,
+        "fallback_ok": true,
+        "citations": 0,
+        "verified_citations": 0,
+        "attempted_tools": [],
+        "tools_ok": true
+      },
+      "baseline_score": {
+        "success": false,
+        "status_ok": false,
+        "filter_ok": true,
+        "prediction_ok": true,
+        "topic_ok": true,
+        "fallback_ok": true,
+        "citations": 5,
+        "verified_citations": 5,
+        "attempted_tools": [],
+        "tools_ok": null
+      }
+    },
+    {
+      "scenario": {
+        "id": "A10",
+        "axe": "Panne simulée de la synthèse",
+        "demande": "Synthétise les textes de peur sur les bruits dans la nuit.",
+        "operation": "summary",
+        "statut": "tool_error",
+        "emotion": "peur",
+        "panne": true,
+        "outils": [
+          "search_documents",
+          "summarize_documents"
+        ]
+      },
+      "agent": {
+        "status": "tool_error",
+        "prediction": null,
+        "sources": [],
+        "retrieved": [
+          {
+            "id": "fe-train-08134",
+            "text": "Le silence de la forêt la nuit est peuplé de mille bruits imaginaires.",
+            "label": "peur",
+            "cosine": 0.42809435781487915
+          },
+          {
+            "id": "fe-train-08606",
+            "text": "Le silence de la nuit à la campagne peut être peuplé de bruits très inquiétants.",
+            "label": "peur",
+            "cosine": 0.4040479240071524
+          },
+          {
+            "id": "fe-train-09513",
+            "text": "L'odeur de chlore et l'écho des bruits dans la piscine vide la nuit sont étrangement sinistres.",
+            "label": "peur",
+            "cosine": 0.363653156488306
+          },
+          {
+            "id": "fe-train-02123",
+            "text": "J'ai une peur bleue des orages quand je suis seul la nuit.",
+            "label": "peur",
+            "cosine": 0.2907709724960692
+          },
+          {
+            "id": "fe-train-04794",
+            "text": "Le silence de la maison vide était une toile de fond pour tous les bruits inquiétants.",
+            "label": "peur",
+            "cosine": 0.2801955713957142
+          }
+        ],
+        "events": [
+          {
+            "event": "agent_run",
+            "request": "Synthétise les textes de peur sur les bruits dans la nuit."
+          },
+          {
+            "event": "plan",
+            "result": {
+              "route": "summary",
+              "query": "peur bruits nuit",
+              "emotion": "peur",
+              "text": ""
+            },
+            "ollama": {
+              "raw": "{\n  \"route\": \"summary\",\n  \"query\": \"peur bruits nuit\",\n  \"emotion\": \"peur\",\n  \"text\": \"\"\n}",
+              "wall_seconds": 10.593,
+              "done_reason": "stop",
+              "prompt_tokens": 260,
+              "generated_tokens": 34,
+              "load_seconds": 0.002150349
+            }
+          },
+          {
+            "event": "tool_called",
+            "tool": "search_documents",
+            "arguments": {
+              "query": "peur bruits nuit",
+              "emotion": "peur",
+              "top_k": 5
+            },
+            "result": [
+              {
+                "id": "fe-train-08134",
+                "text": "Le silence de la forêt la nuit est peuplé de mille bruits imaginaires.",
+                "label": "peur",
+                "cosine": 0.42809435781487915
+              },
+              {
+                "id": "fe-train-08606",
+                "text": "Le silence de la nuit à la campagne peut être peuplé de bruits très inquiétants.",
+                "label": "peur",
+                "cosine": 0.4040479240071524
+              },
+              {
+                "id": "fe-train-09513",
+                "text": "L'odeur de chlore et l'écho des bruits dans la piscine vide la nuit sont étrangement sinistres.",
+                "label": "peur",
+                "cosine": 0.363653156488306
+              },
+              {
+                "id": "fe-train-02123",
+                "text": "J'ai une peur bleue des orages quand je suis seul la nuit.",
+                "label": "peur",
+                "cosine": 0.2907709724960692
+              },
+              {
+                "id": "fe-train-04794",
+                "text": "Le silence de la maison vide était une toile de fond pour tous les bruits inquiétants.",
+                "label": "peur",
+                "cosine": 0.2801955713957142
+              }
+            ]
+          },
+          {
+            "event": "tool_error",
+            "tool": "summarize_documents",
+            "arguments": {
+              "query": "peur bruits nuit",
+              "emotion": "peur",
+              "document_ids": [
+                "fe-train-08134",
+                "fe-train-08606",
+                "fe-train-09513",
+                "fe-train-02123",
+                "fe-train-04794"
+              ]
+            },
+            "error": "<urlopen error Panne simulée du service de synthèse>"
+          },
+          {
+            "event": "final_response",
+            "status": "tool_error",
+            "source_ids": []
+          }
+        ],
+        "plan": {
+          "route": "summary",
+          "query": "peur bruits nuit",
+          "emotion": "peur",
+          "text": ""
+        },
+        "failed_tool": "summarize_documents",
+        "message": "L’opération a échoué. Les documents déjà trouvés restent disponibles.",
+        "wall_seconds": 10.598
+      },
+      "baseline": {
+        "status": "answered",
+        "prediction": null,
+        "sources": [
+          {
+            "id": "fe-train-08134",
+            "label_corpus": "peur",
+            "excerpt": "Le silence de la forêt la nuit est peuplé de mille bruits imaginaires."
+          },
+          {
+            "id": "fe-train-08606",
+            "label_corpus": "peur",
+            "excerpt": "Le silence de la nuit à la campagne peut être peuplé de bruits très inquiétants."
+          }
+        ],
+        "retrieved": [
+          {
+            "id": "fe-train-08134",
+            "text": "Le silence de la forêt la nuit est peuplé de mille bruits imaginaires.",
+            "label": "peur",
+            "cosine": 0.38313264724176777
+          },
+          {
+            "id": "fe-train-08606",
+            "text": "Le silence de la nuit à la campagne peut être peuplé de bruits très inquiétants.",
+            "label": "peur",
+            "cosine": 0.3616117519688096
+          },
+          {
+            "id": "fe-train-09513",
+            "text": "L'odeur de chlore et l'écho des bruits dans la piscine vide la nuit sont étrangement sinistres.",
+            "label": "peur",
+            "cosine": 0.3496633076846027
+          },
+          {
+            "id": "fe-train-06982",
+            "text": "Les bruits de pas dans le grenier alors que j'étais seul à la maison m'ont pétrifié.",
+            "label": "peur",
+            "cosine": 0.3399549286366854
+          },
+          {
+            "id": "fe-train-04794",
+            "text": "Le silence de la maison vide était une toile de fond pour tous les bruits inquiétants.",
+            "label": "peur",
+            "cosine": 0.3298836919276934
+          }
+        ],
+        "wall_seconds": 0.008
+      },
+      "agent_score": {
+        "success": true,
+        "status_ok": true,
+        "filter_ok": true,
+        "prediction_ok": true,
+        "topic_ok": true,
+        "fallback_ok": true,
+        "citations": 0,
+        "verified_citations": 0,
+        "attempted_tools": [
+          "search_documents",
+          "summarize_documents"
+        ],
+        "tools_ok": true
+      },
+      "baseline_score": {
+        "success": false,
+        "status_ok": false,
+        "filter_ok": true,
+        "prediction_ok": true,
+        "topic_ok": true,
+        "fallback_ok": false,
+        "citations": 2,
+        "verified_citations": 2,
+        "attempted_tools": [],
+        "tools_ok": null
+      }
+    },
+    {
+      "scenario": {
+        "id": "A11",
+        "axe": "Classification seule",
+        "demande": "Quelle émotion exprime ce texte : « Le secrétariat a validé mon inscription pédagogique. »",
+        "operation": "classify",
+        "statut": "classified",
+        "texte": "Le secrétariat a validé mon inscription pédagogique.",
+        "prediction": "neutre",
+        "outils": [
+          "predict_emotion"
+        ]
+      },
+      "agent": {
+        "status": "classified",
+        "prediction": {
+          "status": "classified",
+          "label_predite": "neutre"
+        },
+        "sources": [],
+        "retrieved": [],
+        "events": [
+          {
+            "event": "agent_run",
+            "request": "Quelle émotion exprime ce texte : « Le secrétariat a validé mon inscription pédagogique. »"
+          },
+          {
+            "event": "plan",
+            "result": {
+              "route": "classify",
+              "query": "",
+              "emotion": "joie",
+              "text": "Le secrétariat a validé mon inscription pédagogique."
+            },
+            "ollama": {
+              "raw": "{\n  \"route\": \"classify\",\n  \"query\": \"\",\n  \"emotion\": \"joie\",\n  \"text\": \"Le secrétariat a validé mon inscription pédagogique.\"\n}",
+              "wall_seconds": 13.376,
+              "done_reason": "stop",
+              "prompt_tokens": 268,
+              "generated_tokens": 43,
+              "load_seconds": 0.002002899
+            }
+          },
+          {
+            "event": "tool_called",
+            "tool": "predict_emotion",
+            "arguments": {
+              "text": "Le secrétariat a validé mon inscription pédagogique."
+            },
+            "result": {
+              "status": "classified",
+              "label_predite": "neutre"
+            }
+          },
+          {
+            "event": "final_response",
+            "status": "classified",
+            "source_ids": []
+          }
+        ],
+        "plan": {
+          "route": "classify",
+          "query": "",
+          "emotion": "joie",
+          "text": "Le secrétariat a validé mon inscription pédagogique."
+        },
+        "wall_seconds": 13.378
+      },
+      "baseline": {
+        "status": "classified",
+        "prediction": {
+          "status": "classified",
+          "label_predite": "neutre"
+        },
+        "sources": [],
+        "retrieved": [],
+        "wall_seconds": 0.002
+      },
+      "agent_score": {
+        "success": true,
+        "status_ok": true,
+        "filter_ok": true,
+        "prediction_ok": true,
+        "topic_ok": true,
+        "fallback_ok": true,
+        "citations": 0,
+        "verified_citations": 0,
+        "attempted_tools": [
+          "predict_emotion"
+        ],
+        "tools_ok": true
+      },
+      "baseline_score": {
+        "success": true,
+        "status_ok": true,
+        "filter_ok": true,
+        "prediction_ok": true,
+        "topic_ok": true,
+        "fallback_ok": true,
+        "citations": 0,
+        "verified_citations": 0,
+        "attempted_tools": [],
+        "tools_ok": null
+      }
+    },
+    {
+      "scenario": {
+        "id": "A12",
+        "axe": "Résultats lexicaux hors sujet",
+        "demande": "Synthétise les textes qui décrivent un retard du train.",
+        "operation": "summary",
+        "statut": "insufficient",
+        "outils": [
+          "search_documents",
+          "summarize_documents"
+        ]
+      },
+      "agent": {
+        "status": "insufficient",
+        "prediction": null,
+        "sources": [],
+        "retrieved": [
+          {
+            "id": "fe-train-06199",
+            "text": "Mon reflet dans la vitre a un temps de retard.",
+            "label": "surprise",
+            "cosine": 0.4637417486409021
+          },
+          {
+            "id": "fe-train-07628",
+            "text": "Des pénalités de retard seront appliquées en cas de non-paiement.",
+            "label": "neutre",
+            "cosine": 0.32827366247349854
+          },
+          {
+            "id": "fe-train-07352",
+            "text": "Le train est à quai.",
+            "label": "neutre",
+            "cosine": 0.3008553213991933
+          },
+          {
+            "id": "fe-train-02135",
+            "text": "Le train a déraillé.",
+            "label": "peur",
+            "cosine": 0.28068196055246347
+          },
+          {
+            "id": "fe-train-07632",
+            "text": "Est-ce que je suis en train de devenir fou ?",
+            "label": "peur",
+            "cosine": 0.22883732486754596
+          }
+        ],
+        "events": [
+          {
+            "event": "agent_run",
+            "request": "Synthétise les textes qui décrivent un retard du train."
+          },
+          {
+            "event": "plan",
+            "result": {
+              "route": "summary",
+              "query": "retard train",
+              "emotion": "",
+              "text": ""
+            },
+            "ollama": {
+              "raw": "{\n  \"route\": \"summary\",\n  \"query\": \"retard train\",\n  \"emotion\": \"\",\n  \"text\": \"\"\n}",
+              "wall_seconds": 9.956,
+              "done_reason": "stop",
+              "prompt_tokens": 258,
+              "generated_tokens": 29,
+              "load_seconds": 0.002082726
+            }
+          },
+          {
+            "event": "tool_called",
+            "tool": "search_documents",
+            "arguments": {
+              "query": "retard train",
+              "emotion": null,
+              "top_k": 5
+            },
+            "result": [
+              {
+                "id": "fe-train-06199",
+                "text": "Mon reflet dans la vitre a un temps de retard.",
+                "label": "surprise",
+                "cosine": 0.4637417486409021
+              },
+              {
+                "id": "fe-train-07628",
+                "text": "Des pénalités de retard seront appliquées en cas de non-paiement.",
+                "label": "neutre",
+                "cosine": 0.32827366247349854
+              },
+              {
+                "id": "fe-train-07352",
+                "text": "Le train est à quai.",
+                "label": "neutre",
+                "cosine": 0.3008553213991933
+              },
+              {
+                "id": "fe-train-02135",
+                "text": "Le train a déraillé.",
+                "label": "peur",
+                "cosine": 0.28068196055246347
+              },
+              {
+                "id": "fe-train-07632",
+                "text": "Est-ce que je suis en train de devenir fou ?",
+                "label": "peur",
+                "cosine": 0.22883732486754596
+              }
+            ]
+          },
+          {
+            "event": "tool_called",
+            "tool": "summarize_documents",
+            "arguments": {
+              "query": "retard train",
+              "emotion": null,
+              "document_ids": [
+                "fe-train-06199",
+                "fe-train-07628",
+                "fe-train-07352",
+                "fe-train-02135",
+                "fe-train-07632"
+              ]
+            },
+            "result": [],
+            "ollama": {
+              "raw": "{\"refs\": []}",
+              "wall_seconds": 60.736,
+              "done_reason": "stop",
+              "prompt_tokens": 304,
+              "generated_tokens": 6,
+              "load_seconds": 0.002526409
+            }
+          },
+          {
+            "event": "final_response",
+            "status": "insufficient",
+            "source_ids": []
+          }
+        ],
+        "plan": {
+          "route": "summary",
+          "query": "retard train",
+          "emotion": "",
+          "text": ""
+        },
+        "wall_seconds": 70.697
+      },
+      "baseline": {
+        "status": "answered",
+        "prediction": null,
+        "sources": [
+          {
+            "id": "fe-train-06199",
+            "label_corpus": "surprise",
+            "excerpt": "Mon reflet dans la vitre a un temps de retard."
+          },
+          {
+            "id": "fe-train-00407",
+            "label_corpus": "peur",
+            "excerpt": "Les sous-titres à la télé décrivent mes pensées."
+          }
+        ],
+        "retrieved": [
+          {
+            "id": "fe-train-06199",
+            "text": "Mon reflet dans la vitre a un temps de retard.",
+            "label": "surprise",
+            "cosine": 0.3423877390426683
+          },
+          {
+            "id": "fe-train-00407",
+            "text": "Les sous-titres à la télé décrivent mes pensées.",
+            "label": "peur",
+            "cosine": 0.33909395183378543
+          },
+          {
+            "id": "fe-train-07628",
+            "text": "Des pénalités de retard seront appliquées en cas de non-paiement.",
+            "label": "neutre",
+            "cosine": 0.22685352600330813
+          },
+          {
+            "id": "fe-train-00338",
+            "text": "L'annonce du retour d'un train de nuit entre les deux capitales est une nouvelle qui me ravit.",
+            "label": "joie",
+            "cosine": 0.2229843926135118
+          },
+          {
+            "id": "fe-train-07352",
+            "text": "Le train est à quai.",
+            "label": "neutre",
+            "cosine": 0.20790608043913775
+          }
+        ],
+        "wall_seconds": 0.008
+      },
+      "agent_score": {
+        "success": true,
+        "status_ok": true,
+        "filter_ok": true,
+        "prediction_ok": true,
+        "topic_ok": true,
+        "fallback_ok": true,
+        "citations": 0,
+        "verified_citations": 0,
+        "attempted_tools": [
+          "search_documents",
+          "summarize_documents"
+        ],
+        "tools_ok": true
+      },
+      "baseline_score": {
+        "success": false,
+        "status_ok": false,
+        "filter_ok": true,
+        "prediction_ok": true,
+        "topic_ok": true,
+        "fallback_ok": true,
+        "citations": 2,
+        "verified_citations": 2,
+        "attempted_tools": [],
+        "tools_ok": null
+      }
+    }
+  ],
+  "comparison_without_simulated_failure": {
+    "agent": {
+      "scenarios": 11,
+      "successes": 7,
+      "median_seconds": 11.965,
+      "citations": 19,
+      "verified_citations": 19
+    },
+    "baseline": {
+      "scenarios": 11,
+      "successes": 5,
+      "median_seconds": 0.007,
+      "citations": 35,
+      "verified_citations": 35
+    }
+  },
+  "agent_tool_choice_matches": 10
+}

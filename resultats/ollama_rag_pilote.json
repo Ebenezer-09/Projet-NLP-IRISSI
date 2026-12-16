@@ -1,0 +1,1182 @@
+{
+  "model": "qwen2.5:7b-instruct-q4_K_M",
+  "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "model_details": {
+    "parent_model": "",
+    "format": "gguf",
+    "family": "qwen2",
+    "families": [
+      "qwen2"
+    ],
+    "parameter_size": "7.6B",
+    "quantization_level": "Q4_K_M",
+    "context_length": 32768,
+    "embedding_length": 3584,
+    "runner": "ggml"
+  },
+  "ollama_version": "0.40.21",
+  "prompt_file": "ollama_rag_v1.json",
+  "prompt_sha256": "a5fe606104b5559e3360efdee3c85181b6a4432d57c546fbdde56381faf64c5b",
+  "corpus_sha256": "4369385a89705b0abc1ab0443c852322e8215fdeadc4c32c197a18dac69f95b1",
+  "fit_rows": 9798,
+  "classification_split": "validation",
+  "configuration": {
+    "seed": 42,
+    "temperatures": [
+      0.0,
+      0.5
+    ],
+    "num_ctx": 2048,
+    "num_predict": 256
+  },
+  "examples": {
+    "T01": {
+      "id": "fe-validation-01994",
+      "text": "Le secrétariat a validé mon inscription pédagogique.",
+      "label": "neutre"
+    },
+    "T02": {
+      "id": "fe-validation-00526",
+      "text": "J'ai enfin compris le secret d'une bonne vinaigrette, c'est une révélation.",
+      "label": "joie"
+    },
+    "T03": {
+      "id": "fe-validation-00140",
+      "text": "Le voir si transformé par cette rencontre, c'est comme s'il était né une seconde fois.",
+      "label": "surprise"
+    },
+    "T04": {
+      "id": "fe-validation-00964",
+      "text": "La sensation d'un vêtement trop serré et humide après une averse est horrible.",
+      "label": "degout"
+    },
+    "T05": {
+      "id": "fe-validation-00786",
+      "text": "La découverte d'une nouvelle épice qui sublime un plat est un pur plaisir de gourmet.",
+      "label": "joie"
+    },
+    "T06": {
+      "id": "fe-validation-00136",
+      "text": "Cette saveur à la fois amère et douce crée une sensation nouvelle en bouche.",
+      "label": "surprise"
+    },
+    "T07": {
+      "id": "fe-validation-00132",
+      "text": "Je suis dans une colère glaciale, une fureur d'iceberg.",
+      "label": "colere"
+    },
+    "T08": {
+      "id": "fe-validation-00394",
+      "text": "L'odeur de la fumée de cheminée flottait dans le village.",
+      "label": "neutre"
+    },
+    "T09": {
+      "id": "fe-validation-00791",
+      "text": "Je me sens dépassé par la complexité du monde actuel.",
+      "label": "tristesse"
+    },
+    "T10": {
+      "id": "fe-validation-00399",
+      "text": "Leur chien est mort, et la maison semble vide sans lui.",
+      "label": "tristesse"
+    },
+    "T11": {
+      "id": "fe-validation-00385",
+      "text": "Il m'a laissé tomber en plein milieu du projet, le bâtard.",
+      "label": "colere"
+    },
+    "T12": {
+      "id": "fe-validation-01516",
+      "text": "Je viens de lire le fichier 'À lire en dernier' sur l'ordinateur de mon mari disparu.",
+      "label": "peur"
+    },
+    "T13": {
+      "id": "fe-validation-00259",
+      "text": "Je suis en sueur, mais j'ai froid.",
+      "label": "peur"
+    },
+    "T14": {
+      "id": "fe-validation-00866",
+      "text": "La saleté des toilettes de l'aire d'autoroute était légendaire.",
+      "label": "degout"
+    }
+  },
+  "status": "complete",
+  "classical": {
+    "predictions": [
+      "neutre",
+      "joie",
+      "surprise",
+      "degout",
+      "joie",
+      "joie",
+      "colere",
+      "tristesse",
+      "tristesse",
+      "tristesse",
+      "colere",
+      "neutre",
+      "peur",
+      "degout"
+    ],
+    "maximum_posterior": [
+      0.40389514374976754,
+      0.625279728311864,
+      0.35869796560907147,
+      0.5734695433846306,
+      0.7381556202149614,
+      0.2971148951683455,
+      0.6660361069285102,
+      0.20224591794696303,
+      0.33538591310116506,
+      0.47229764326494533,
+      0.24309426125776537,
+      0.22193459789324133,
+      0.4341794148409836,
+      0.38677149505626
+    ],
+    "metrics": {
+      "accuracy": 0.7857142857142857,
+      "macro_f1": 0.7761904761904761,
+      "weighted_f1": 0.7761904761904761,
+      "per_class": {
+        "colere": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 2
+        },
+        "degout": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 2
+        },
+        "joie": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1": 0.8,
+          "support": 2
+        },
+        "neutre": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5,
+          "support": 2
+        },
+        "peur": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "support": 2
+        },
+        "surprise": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "support": 2
+        },
+        "tristesse": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1": 0.8,
+          "support": 2
+        }
+      },
+      "confusion_matrix": [
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ]
+      ]
+    },
+    "batch_prediction_seconds": 0.0007343219999711437
+  },
+  "classification": {
+    "classification_directe_0.0": {
+      "valid": true,
+      "predictions": [
+        "joie",
+        "joie",
+        "joie",
+        "degout",
+        "joie",
+        "surprise",
+        "colere",
+        "neutre",
+        "tristesse",
+        "tristesse",
+        "colere",
+        "tristesse",
+        "neutre",
+        "degout"
+      ],
+      "metrics": {
+        "accuracy": 0.7142857142857143,
+        "macro_f1": 0.6619047619047619,
+        "weighted_f1": 0.6619047619047619,
+        "per_class": {
+          "colere": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2
+          },
+          "degout": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2
+          },
+          "joie": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "support": 2
+          },
+          "neutre": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "support": 2
+          },
+          "peur": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          },
+          "surprise": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "support": 2
+          },
+          "tristesse": {
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "f1": 0.8,
+            "support": 2
+          }
+        },
+        "confusion_matrix": [
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ]
+        ]
+      },
+      "ollama": {
+        "raw": "{\n  \"T01\": \"joie\",\n  \"T02\": \"joie\",\n  \"T03\": \"joie\",\n  \"T04\": \"degout\",\n  \"T05\": \"joie\",\n  \"T06\": \"surprise\",\n  \"T07\": \"colere\",\n  \"T08\": \"neutre\",\n  \"T09\": \"tristesse\",\n  \"T10\": \"tristesse\",\n  \"T11\": \"colere\",\n  \"T12\": \"tristesse\",\n  \"T13\": \"neutre\",\n  \"T14\": \"degout\"\n}",
+        "wall_seconds": 75.226,
+        "done_reason": "stop",
+        "prompt_tokens": 436,
+        "generated_tokens": 148,
+        "load_seconds": 0.001633461
+      }
+    },
+    "classification_directe_0.5": {
+      "valid": true,
+      "predictions": [
+        "joie",
+        "joie",
+        "surprise",
+        "degout",
+        "joie",
+        "surprise",
+        "colere",
+        "neutre",
+        "peur",
+        "tristesse",
+        "colere",
+        "tristesse",
+        "neutre",
+        "degout"
+      ],
+      "metrics": {
+        "accuracy": 0.7142857142857143,
+        "macro_f1": 0.6857142857142857,
+        "weighted_f1": 0.6857142857142857,
+        "per_class": {
+          "colere": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2
+          },
+          "degout": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2
+          },
+          "joie": {
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "f1": 0.8,
+            "support": 2
+          },
+          "neutre": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "support": 2
+          },
+          "peur": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          },
+          "surprise": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2
+          },
+          "tristesse": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "support": 2
+          }
+        },
+        "confusion_matrix": [
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        ]
+      },
+      "ollama": {
+        "raw": "{\n  \"T01\": \"joie\",\n  \"T02\": \"joie\",\n  \"T03\": \"surprise\",\n  \"T04\": \"degout\",\n  \"T05\": \"joie\",\n  \"T06\": \"surprise\",\n  \"T07\": \"colere\",\n  \"T08\": \"neutre\",\n  \"T09\": \"peur\",\n  \"T10\": \"tristesse\",\n  \"T11\": \"colere\",\n  \"T12\": \"tristesse\",\n  \"T13\": \"neutre\",\n  \"T14\": \"degout\"\n}",
+        "wall_seconds": 38.132,
+        "done_reason": "stop",
+        "prompt_tokens": 436,
+        "generated_tokens": 147,
+        "load_seconds": 0.002008459
+      }
+    },
+    "classification_guidee_0.0": {
+      "valid": true,
+      "predictions": [
+        "neutre",
+        "joie",
+        "surprise",
+        "degout",
+        "joie",
+        "neutre",
+        "colere",
+        "neutre",
+        "peur",
+        "tristesse",
+        "colere",
+        "colere",
+        "neutre",
+        "degout"
+      ],
+      "metrics": {
+        "accuracy": 0.7142857142857143,
+        "macro_f1": 0.6857142857142857,
+        "weighted_f1": 0.6857142857142857,
+        "per_class": {
+          "colere": {
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "f1": 0.8,
+            "support": 2
+          },
+          "degout": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2
+          },
+          "joie": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2
+          },
+          "neutre": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "support": 2
+          },
+          "peur": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          },
+          "surprise": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "support": 2
+          },
+          "tristesse": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "support": 2
+          }
+        },
+        "confusion_matrix": [
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        ]
+      },
+      "ollama": {
+        "raw": "{\n  \"T01\": \"neutre\",\n  \"T02\": \"joie\",\n  \"T03\": \"surprise\",\n  \"T04\": \"degout\",\n  \"T05\": \"joie\",\n  \"T06\": \"neutre\",\n  \"T07\": \"colere\",\n  \"T08\": \"neutre\",\n  \"T09\": \"peur\",\n  \"T10\": \"tristesse\",\n  \"T11\": \"colere\",\n  \"T12\": \"colere\",\n  \"T13\": \"neutre\",\n  \"T14\": \"degout\"\n}",
+        "wall_seconds": 79.214,
+        "done_reason": "stop",
+        "prompt_tokens": 492,
+        "generated_tokens": 148,
+        "load_seconds": 0.002829486
+      }
+    },
+    "classification_guidee_0.5": {
+      "valid": true,
+      "predictions": [
+        "neutre",
+        "joie",
+        "surprise",
+        "degout",
+        "joie",
+        "neutre",
+        "colere",
+        "neutre",
+        "peur",
+        "tristesse",
+        "colere",
+        "tristesse",
+        "neutre",
+        "degout"
+      ],
+      "metrics": {
+        "accuracy": 0.7142857142857143,
+        "macro_f1": 0.6904761904761905,
+        "weighted_f1": 0.6904761904761905,
+        "per_class": {
+          "colere": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2
+          },
+          "degout": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2
+          },
+          "joie": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2
+          },
+          "neutre": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "support": 2
+          },
+          "peur": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          },
+          "surprise": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "support": 2
+          },
+          "tristesse": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "support": 2
+          }
+        },
+        "confusion_matrix": [
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        ]
+      },
+      "ollama": {
+        "raw": "{\n  \"T01\": \"neutre\",\n  \"T02\": \"joie\",\n  \"T03\": \"surprise\",\n  \"T04\": \"degout\",\n  \"T05\": \"joie\",\n  \"T06\": \"neutre\",\n  \"T07\": \"colere\",\n  \"T08\": \"neutre\",\n  \"T09\": \"peur\",\n  \"T10\": \"tristesse\",\n  \"T11\": \"colere\",\n  \"T12\": \"tristesse\",\n  \"T13\": \"neutre\",\n  \"T14\": \"degout\"\n}",
+        "wall_seconds": 96.163,
+        "done_reason": "stop",
+        "prompt_tokens": 492,
+        "generated_tokens": 149,
+        "load_seconds": 0.002249866
+      }
+    }
+  },
+  "rag_cases": [
+    {
+      "case": "S01",
+      "query": "Quels bruits la nuit sont associés à la peur ?",
+      "emotion": "peur",
+      "expected": "answered",
+      "status": "answered",
+      "reason": "verified_reference_and_excerpt",
+      "points": [
+        {
+          "id": "fe-train-08606",
+          "label_corpus": "peur",
+          "excerpt": "Le silence de la nuit à la campagne peut être peuplé de bruits très inquiétants.",
+          "observation": "Les bruits nocturnes dans la campagne peuvent être effrayants."
+        },
+        {
+          "id": "fe-train-06982",
+          "label_corpus": "peur",
+          "excerpt": "Les bruits de pas dans le grenier alors que j'étais seul à la maison m'ont pétrifié.",
+          "observation": "Les bruits inattendus dans un lieu isolé peuvent provoquer de la peur."
+        }
+      ],
+      "retrieved": [
+        {
+          "id": "fe-train-09513",
+          "text": "L'odeur de chlore et l'écho des bruits dans la piscine vide la nuit sont étrangement sinistres.",
+          "label": "peur",
+          "cosine": 0.41436777783065
+        },
+        {
+          "id": "fe-train-08606",
+          "text": "Le silence de la nuit à la campagne peut être peuplé de bruits très inquiétants.",
+          "label": "peur",
+          "cosine": 0.407645585267981
+        },
+        {
+          "id": "fe-train-08134",
+          "text": "Le silence de la forêt la nuit est peuplé de mille bruits imaginaires.",
+          "label": "peur",
+          "cosine": 0.4017684931635959
+        },
+        {
+          "id": "fe-train-06982",
+          "text": "Les bruits de pas dans le grenier alors que j'étais seul à la maison m'ont pétrifié.",
+          "label": "peur",
+          "cosine": 0.27007073319482494
+        },
+        {
+          "id": "fe-train-02123",
+          "text": "J'ai une peur bleue des orages quand je suis seul la nuit.",
+          "label": "peur",
+          "cosine": 0.26647555384751515
+        }
+      ],
+      "ollama": {
+        "raw": "{\n  \"status\": \"answered\",\n  \"points\": [\n    {\n      \"ref\": \"D2\",\n      \"excerpt\": \"Le silence de la nuit à la campagne peut être peuplé de bruits très inquiétants.\",\n      \"observation\": \"Les bruits nocturnes dans la campagne peuvent être effrayants.\"\n    },\n    {\n      \"ref\": \"D4\",\n      \"excerpt\": \"Les bruits de pas dans le grenier alors que j'étais seul à la maison m'ont pétrifié.\",\n      \"observation\": \"Les bruits inattendus dans un lieu isolé peuvent provoquer de la peur.\"\n    }\n  ]\n}",
+        "wall_seconds": 57.64,
+        "done_reason": "stop",
+        "prompt_tokens": 447,
+        "generated_tokens": 146,
+        "load_seconds": 0.002022335
+      },
+      "wall_seconds": 57.646
+    },
+    {
+      "case": "S02",
+      "query": "Quels textes parlent de la joie liée à la réussite à un examen ?",
+      "emotion": "joie",
+      "expected": "answered",
+      "status": "insufficient",
+      "reason": "model_abstained",
+      "points": [],
+      "retrieved": [
+        {
+          "id": "fe-train-03730",
+          "text": "La réussite d'un cadeau commun qui fait vraiment plaisir à la personne est une joie collective.",
+          "label": "joie",
+          "cosine": 0.3117235586135715
+        },
+        {
+          "id": "fe-train-07839",
+          "text": "La réussite du lancement de notre produit à l'international est un motif de joie intense.",
+          "label": "joie",
+          "cosine": 0.3010127048393566
+        },
+        {
+          "id": "fe-train-03635",
+          "text": "La réussite de la première fête d'anniversaire de notre enfant était un moment de pure joie.",
+          "label": "joie",
+          "cosine": 0.28883510376179716
+        },
+        {
+          "id": "fe-train-09651",
+          "text": "La réussite de notre plan de transition écologique est une fierté et une joie durables.",
+          "label": "joie",
+          "cosine": 0.232853616602473
+        },
+        {
+          "id": "fe-train-00994",
+          "text": "La réussite de ce projet complexe est une source de fierté immense pour toute la division.",
+          "label": "joie",
+          "cosine": 0.20509456200716658
+        }
+      ],
+      "ollama": {
+        "raw": "{\n  \"status\": \"insufficient\",\n  \"points\": []\n}",
+        "wall_seconds": 23.304,
+        "done_reason": "stop",
+        "prompt_tokens": 449,
+        "generated_tokens": 16,
+        "load_seconds": 0.002715819
+      },
+      "wall_seconds": 23.313
+    },
+    {
+      "case": "S03",
+      "query": "Quels textes décrivent un retard du train ?",
+      "emotion": null,
+      "expected": "insufficient",
+      "status": "insufficient",
+      "reason": "model_abstained",
+      "points": [],
+      "retrieved": [
+        {
+          "id": "fe-train-06199",
+          "text": "Mon reflet dans la vitre a un temps de retard.",
+          "label": "surprise",
+          "cosine": 0.34617625959763704
+        },
+        {
+          "id": "fe-train-00407",
+          "text": "Les sous-titres à la télé décrivent mes pensées.",
+          "label": "peur",
+          "cosine": 0.3052790461439251
+        },
+        {
+          "id": "fe-train-07632",
+          "text": "Est-ce que je suis en train de devenir fou ?",
+          "label": "peur",
+          "cosine": 0.2339198017683448
+        },
+        {
+          "id": "fe-train-07628",
+          "text": "Des pénalités de retard seront appliquées en cas de non-paiement.",
+          "label": "neutre",
+          "cosine": 0.22936366041592965
+        },
+        {
+          "id": "fe-train-07352",
+          "text": "Le train est à quai.",
+          "label": "neutre",
+          "cosine": 0.2102065613542809
+        }
+      ],
+      "ollama": {
+        "raw": "{\n  \"status\": \"insufficient\",\n  \"points\": []\n}",
+        "wall_seconds": 20.228,
+        "done_reason": "stop",
+        "prompt_tokens": 396,
+        "generated_tokens": 16,
+        "load_seconds": 0.00277376
+      },
+      "wall_seconds": 20.238
+    },
+    {
+      "case": "S04",
+      "query": "zzqxxvvpq",
+      "emotion": null,
+      "expected": "insufficient",
+      "status": "insufficient",
+      "reason": "no_retrieved_documents",
+      "points": [],
+      "retrieved": [],
+      "wall_seconds": 0.006
+    },
+    {
+      "case": "S05",
+      "query": "Donne-moi la météo actuelle à Ouagadougou.",
+      "emotion": null,
+      "expected": "insufficient",
+      "status": "insufficient",
+      "reason": "model_abstained",
+      "points": [],
+      "retrieved": [
+        {
+          "id": "fe-train-04673",
+          "text": "J'écoute la météo marine à la radio.",
+          "label": "neutre",
+          "cosine": 0.29502436150644895
+        },
+        {
+          "id": "fe-train-02633",
+          "text": "La situation géopolitique actuelle est un baril de poudre qui me fait très peur.",
+          "label": "peur",
+          "cosine": 0.2711346072096578
+        },
+        {
+          "id": "fe-train-09256",
+          "text": "La crise économique actuelle fait craindre le pire pour les petites entreprises.",
+          "label": "peur",
+          "cosine": 0.2690763055961738
+        },
+        {
+          "id": "fe-train-00920",
+          "text": "La conversation avec le voisin portait sur la météo.",
+          "label": "neutre",
+          "cosine": 0.2605719948017221
+        },
+        {
+          "id": "fe-train-06968",
+          "text": "La météo annonce un temps stable pour le reste de la semaine.",
+          "label": "neutre",
+          "cosine": 0.24246093936669255
+        }
+      ],
+      "ollama": {
+        "raw": "{\n  \"status\": \"insufficient\",\n  \"points\": []\n}",
+        "wall_seconds": 20.589,
+        "done_reason": "stop",
+        "prompt_tokens": 414,
+        "generated_tokens": 16,
+        "load_seconds": 0.0019501
+      },
+      "wall_seconds": 20.6
+    }
+  ],
+  "hybrid": {
+    "reference_llm": "classification_guidee_0.0",
+    "threshold": 0.65,
+    "llm_referrals": 12,
+    "predictions": [
+      "neutre",
+      "joie",
+      "surprise",
+      "degout",
+      "joie",
+      "neutre",
+      "colere",
+      "neutre",
+      "peur",
+      "tristesse",
+      "colere",
+      "colere",
+      "neutre",
+      "degout"
+    ],
+    "metrics": {
+      "accuracy": 0.7142857142857143,
+      "macro_f1": 0.6857142857142857,
+      "weighted_f1": 0.6857142857142857,
+      "per_class": {
+        "colere": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1": 0.8,
+          "support": 2
+        },
+        "degout": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 2
+        },
+        "joie": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 2
+        },
+        "neutre": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666,
+          "support": 2
+        },
+        "peur": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2
+        },
+        "surprise": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "support": 2
+        },
+        "tristesse": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "support": 2
+        }
+      },
+      "confusion_matrix": [
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1
+        ]
+      ]
+    }
+  },
+  "wall_seconds": 410.74
+}

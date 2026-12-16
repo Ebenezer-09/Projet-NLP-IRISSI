@@ -1,0 +1,421 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\frenchsetup{SmallCapsFigTabCaptions=false}
+\usepackage{microtype}
+\usepackage[a4paper,margin=2.2cm,top=2.3cm,bottom=2.2cm,headheight=24pt]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{booktabs,tabularx,array}
+\usepackage{listings}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{needspace}
+\usepackage{etoolbox}
+\usepackage{hyperref}
+\usepackage{xurl}
+
+\definecolor{brun}{HTML}{8A3D1C}
+\definecolor{terre}{HTML}{B35325}
+\definecolor{ocre}{HTML}{C85B2A}
+\definecolor{fondcode}{HTML}{F7F4F1}
+\definecolor{gris}{HTML}{555555}
+\hypersetup{colorlinks=true,linkcolor=brun,urlcolor=terre,citecolor=brun,
+ pdftitle={TP3 de Sécurité - Rapport final : XSS réfléchi et stocké avec DVWA},
+ pdfauthor={BAKOUAN Eben-Ezer et OUEDRAOGO Freddy},
+ pdfsubject={Sécurité des applications et des services - IRISI 3}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\color{brun}TP3 de Sécurité}
+\fancyhead[R]{\color{brun}Attaques XSS -- DVWA}
+\fancyfoot[C]{\color{brun}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{brun}\leaders\hrule height 0.4pt\hfill}}
+\titleformat{\section}{\Large\bfseries\color{brun}}{\thesection.}{0.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{terre}}{\thesubsection.}{0.65em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{terre}}{\thesubsubsection.}{0.65em}{}
+\titlespacing*{\section}{0pt}{1.1em}{0.65em}
+\titlespacing*{\subsection}{0pt}{0.85em}{0.5em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setlength{\emergencystretch}{2em}
+\setlist{itemsep=0.25em,topsep=0.3em,leftmargin=1.5em}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\captionsetup{font=small,labelfont={bf,color=brun},textfont=it,skip=6pt}
+\lstset{basicstyle=\ttfamily\small,backgroundcolor=\color{fondcode},
+ frame=single,rulecolor=\color{brun!30},framerule=0.3pt,
+ xleftmargin=6pt,xrightmargin=6pt,framesep=6pt,
+ breaklines=true,breakatwhitespace=false,columns=fullflexible,
+ keepspaces=true,showstringspaces=false,upquote=true,
+ aboveskip=0.65em,belowskip=0.65em,
+ keywordstyle=\color{brun}\bfseries,commentstyle=\color{gris},
+ stringstyle=\color{terre},literate={ê}{{\^{e}}}1 {é}{{\'{e}}}1 {è}{{\`{e}}}1 {à}{{\`{a}}}1}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\preuve}[4][6.5cm]{%
+ \begin{figure}[H]\centering
+ \includegraphics[width=\linewidth,height=#1,keepaspectratio]{#2.png}
+ \caption{#3}\label{#4}
+ \end{figure}}
+\newcommand{\page}{\clearpage}
+
+
+% Espacement des numéros composés dans la table des matières.
+\makeatletter
+\patchcmd{\l@section}{1.5em}{2.8em}{}{\errmessage{Espacement du sommaire non applique}}
+\renewcommand*{\l@subsection}{\@dottedtocline{2}{2.8em}{3.6em}}
+\makeatother
+
+% Parties, numérotation et signets du rapport final.
+\renewcommand{\thepart}{\arabic{part}}
+\renewcommand{\thesection}{\thepart.\arabic{section}}
+\renewcommand{\theHsection}{\arabic{part}.\arabic{section}}
+\renewcommand{\theHsubsection}{\theHsection.\arabic{subsection}}
+\renewcommand{\theHsubsubsection}{\theHsubsection.\arabic{subsubsection}}
+\titleformat{\part}[block]{\LARGE\bfseries\color{brun}}{Partie \thepart{} :}{0.5em}{}
+\titlespacing*{\part}{0pt}{0pt}{0.8em}
+\newcommand{\rapportpartie}[2]{%
+ \clearpage
+ \setcounter{section}{0}%
+ \fancyhead[R]{\color{brun}#2 -- DVWA}%
+ \part{#1}}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\setlength{\parskip}{0pt}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+ \fill[brun] ([xshift=-0.8cm]current page.north east) rectangle (current page.south east);
+ \fill[terre] ([xshift=-0.8cm,yshift=-6cm]current page.north east) rectangle ([yshift=-11cm]current page.north east);
+\end{tikzpicture}
+\centering
+\vspace*{0.1cm}
+\includegraphics[height=3.6cm]{figures/logo-uca.png}\par
+\vspace{0.65cm}
+{\Large\bfseries\color{brun}Université Cadi Ayyad\par}
+\vspace{0.2cm}
+{\large\color{brun}Filière : IRISI 3\par}
+\vspace{1.45cm}
+{\bfseries\color{brun}RAPPORT FINAL DE TRAVAUX PRATIQUES\par}
+\vspace{0.55cm}
+{\color{ocre}\rule{2.6cm}{0.7pt}\par}
+\vspace{0.75cm}
+{\fontsize{29}{35}\selectfont\bfseries\color{brun}TP3 DE SÉCURITÉ\par}
+\vspace{0.5cm}
+{\Large\bfseries Attaques XSS\par}
+\vspace{0.15cm}
+{\Large\color{terre}XSS réfléchi et XSS stocké\par}
+\vspace{0.15cm}
+{\color{terre}Parties 1 et 2\par}
+\vspace{0.55cm}
+{Sécurité des applications et des services\par}
+{Niveaux faible, moyen et élevé\par}
+\vspace{1.15cm}
+{\color{brun}\rule{12cm}{0.4pt}\par}
+\vspace{0.45cm}
+{\large\bfseries\color{brun}Réalisé par\par}
+\vspace{0.3cm}
+{\large BAKOUAN Eben-Ezer\par OUEDRAOGO Freddy\par}
+\vspace{0.55cm}
+{\bfseries\color{brun}Environnement de travail\par}
+{DVWA et MariaDB sous Docker Compose\par}
+{\small\url{http://localhost:4280/}\par}
+\vspace{0.25cm}
+{\bfseries\color{brun}Dépôt du projet DVWA\par}
+{\small\url{https://github.com/digininja/DVWA}\par}
+\vfill
+{\bfseries Année académique 2026--2027\par}
+\vspace{0.15cm}
+{31 octobre 2026\par}
+\vspace*{0.35cm}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+\pagenumbering{arabic}
+{\small\setlength{\parskip}{0pt}\tableofcontents}
+\page
+
+\rapportpartie{XSS réfléchi}{XSS réfléchi}
+
+\section{Niveau faible (Low)}
+\subsection{Saisie de Reflected\_Test}
+La page affiche \code{Hello Reflected_Test} après validation du formulaire.
+\preuve[7cm]{figures_tp3/capture-01}{Résultat de la saisie Reflected\_Test.}{fig:p1-low-test}
+La même chaîne apparaît dans le code source HTML de la page.
+\preuve[8cm]{figures_tp3/capture-03}{Présence de Hello Reflected\_Test dans le code HTML.}{fig:p1-low-html}
+\page
+
+\subsection{Code PHP et test du script}
+Le code PHP affiche directement la valeur saisie, sans encodage HTML.
+\preuve[5cm]{figures_tp3/detail-02}{Code PHP du niveau Low.}{fig:p1-low-php}
+\begin{lstlisting}[language=HTML]
+<script>alert("Vous êtes piraté!")</script>
+\end{lstlisting}
+L'alerte apparaît : le script est exécuté au niveau faible.
+\preuve[4cm]{figures_tp3/detail-04}{Alerte obtenue avec la balise script.}{fig:p1-low-alerte}
+\page
+
+\section{Niveau moyen (Medium)}
+\subsection{Test avec le script en minuscules}
+La saisie \code{Reflected_Test} est toujours affichée normalement.
+\preuve[8cm]{figures_tp3/capture-05}{Test avec Reflected\_Test au niveau moyen.}{fig:p1-medium-test}
+\begin{lstlisting}[language=HTML]
+<script>alert("Vous êtes piraté!")</script>
+\end{lstlisting}
+Aucune alerte ne s'affiche. L'appel à \code{alert} apparaît comme du texte après \code{Hello}.
+\preuve[8cm]{figures_tp3/capture-06}{Résultat du script en minuscules au niveau moyen.}{fig:p1-medium-echec}
+\page
+
+\subsection{Contournement du filtre}
+\preuve[5cm]{figures_tp3/detail-07}{Le filtre retire uniquement la chaîne exacte <script>.}{fig:p1-medium-php}
+\begin{lstlisting}[language=HTML]
+<ScRipt>alert("Vous êtes piraté!")</ScRipt>
+\end{lstlisting}
+\preuve[4cm]{figures_tp3/detail-08}{Alerte obtenue avec une casse mélangée.}{fig:p1-medium-alerte}
+
+\textbf{L'alerte contextuelle s'est-elle affichée ? Si oui, pourquoi ?}
+
+Oui. Le filtre \code{str_replace()} supprime uniquement \code{<script>} en minuscules. La balise \code{<ScRipt>} passe ce filtre et reste reconnue par le navigateur, qui exécute le script.
+\page
+
+\section{Niveau élevé (High)}
+\subsection{Sélection du niveau et premier test}
+Nous sélectionnons \emph{High}, puis validons avec \og Submit \fg{}. La capture montre la sélection avant validation.
+\preuve[8cm]{figures_tp3/capture-09}{Sélection du niveau High.}{fig:p1-high-selection}
+\begin{lstlisting}[language=HTML]
+<ScRipt>alert("You_are_hacked!")</ScRipt>
+\end{lstlisting}
+Aucune alerte n'apparaît. La réponse affiche \code{Hello >}.
+\preuve[8cm]{figures_tp3/capture-10}{Résultat du script avec une casse mélangée au niveau élevé.}{fig:p1-high-echec}
+\page
+
+\subsection{Filtre et caractère omis}
+\preuve[5cm]{figures_tp3/detail-11}{Expression régulière utilisée au niveau High.}{fig:p1-high-php}
+
+\textbf{Quel caractère du script a été omis de l'expression régulière ? Comment en êtes-vous arrivé à cette conclusion ?}
+
+Le caractère \code{>} a été omis : le motif s'arrête à la lettre \code{t} du mot \code{script}. Le dernier \code{>} reste donc visible après le filtrage, ce qui explique la réponse \code{Hello >}.
+
+\subsection{Contournement avec une balise image}
+\begin{lstlisting}[language=HTML]
+<img src=x onerror=alert("You_are_hacked!")>
+\end{lstlisting}
+\preuve[4cm]{figures_tp3/detail-12}{Alerte obtenue avec la balise img.}{fig:p1-high-alerte}
+
+\textbf{Passez en revue le texte entré dans le formulaire. Comment cela a-t-il fonctionné ?}
+
+Le navigateur tente de charger l'image \code{x}, mais le chargement échoue. L'événement \code{onerror} exécute alors \code{alert("You_are_hacked!")}. Cette charge utile contourne le filtre car elle utilise une balise \code{img} au lieu d'une balise \code{script}.
+
+\rapportpartie{XSS stocké}{XSS stocké}
+
+\section{Niveau faible (Low)}
+\subsection{Sélection du niveau et saisie de test}
+Nous sélectionnons \emph{Low} dans \og DVWA Security \fg{}, puis ouvrons \og XSS (Stored) \fg{}.
+\preuve[7cm]{figures_tp3_partie2/detail-01}{Confirmation du niveau de sécurité Low.}{fig:p2-low-selection}
+
+Le livre d'or affiche l'entrée \texttt{XSS Test\#1} et le message \code{Test XSS stock}. Les données sont enregistrées puis restituées dans la page.
+\preuve[6.4cm]{figures_tp3_partie2/detail-02}{Entrée de test présente dans le livre d'or au niveau faible.}{fig:p2-low-test}
+{\small La page affiche également \og CSRF token is incorrect \fg{}. Cette capture atteste la présence de l'entrée ; elle ne permet pas d'attribuer son enregistrement à la dernière soumission.}
+\page
+
+\subsection{Présence des données dans le code HTML}
+Avec \code{Ctrl+U}, puis \code{Ctrl+F}, nous recherchons successivement le nom et le message. Les deux valeurs apparaissent dans le contenu HTML du livre d'or.
+\preuve[2.5cm]{figures_tp3_partie2/detail-03}{Recherche de Test\#1 dans le code source HTML.}{fig:p2-low-html-name}
+\preuve[2.5cm]{figures_tp3_partie2/detail-04}{Recherche du message Test XSS stock dans le code HTML.}{fig:p2-low-html-message}
+Cette restitution indique où les données sont insérées. La présence d'un texte de test dans le HTML ne suffit toutefois pas, à elle seule, à démontrer l'exécution d'un script.
+
+\subsection{Script et principe de persistance}
+La charge utile demandée dans le champ \og Message \fg{}, avec \texttt{Test\#1} dans \og Name \fg{}, est :
+\begin{lstlisting}[language=HTML]
+<script>alert("Vous êtes piraté!")</script>
+\end{lstlisting}
+Au niveau Low, le code PHP prépare les valeurs pour la requête SQL, mais ne neutralise pas leurs balises HTML. Le message est enregistré dans la table \code{guestbook}, puis réinséré dans la page : le navigateur peut alors exécuter le script.
+
+Contrairement au XSS réfléchi, la charge reste sur le serveur. Une nouvelle consultation du livre d'or peut donc déclencher à nouveau l'alerte sans ressaisir le script. Il faut vider le livre d'or ou réinitialiser la base pour supprimer cette charge.
+
+{\small Les captures de cette première séquence montrent le texte de test et son insertion dans le HTML. Elles ne montrent pas l'alerte Low ni une actualisation après injection ; les alertes effectivement photographiées sont présentées dans les séquences suivantes.}
+\page
+
+\section{Niveau moyen (Medium)}
+\subsection{Saisie de test et essai dans Message}
+Le test avec \texttt{XSS Test\#1} et \texttt{Test XSS stocké} est répété. Le livre d'or restitue les deux valeurs.
+\preuve[6cm]{figures_tp3_partie2/detail-05}{Test avec un nom et un message ordinaires.}{fig:p2-medium-test}
+La recherche dans le code HTML confirme la présence du nom et du message.
+\preuve[2cm]{figures_tp3_partie2/detail-07}{Présence des deux valeurs dans le code HTML.}{fig:p2-medium-html}
+
+Nous utilisons ensuite la charge du TP dans \og Message \fg{} :
+\begin{lstlisting}[language=HTML]
+<script>alert("Vous êtes piraté!")</script>
+\end{lstlisting}
+\preuve[3.8cm]{figures_tp3_partie2/detail-08}{Message affiché après suppression des balises script.}{fig:p2-medium-message}
+Le livre d'or affiche l'appel à \code{alert} comme du texte, avec des antislashs devant les guillemets. Les balises ont été retirées et aucune alerte n'apparaît sur la capture.
+\page
+
+\subsection{Code PHP et réponses aux questions}
+La fenêtre \og View Source \fg{} affiche le fichier \code{medium.php}. Le traitement de \og Message \fg{} diffère de celui de \og Name \fg{}.
+\preuve[3.4cm]{figures_tp3_partie2/detail-09}{Extrait des filtres PHP du niveau Medium.}{fig:p2-medium-source}
+\begin{lstlisting}[language=PHP]
+// Message : extraits du traitement
+$message = strip_tags( addslashes( $message ) );
+$message = htmlspecialchars( $message );
+
+// Name : filtre de balise
+$name = str_replace( '<script>', '', $name );
+\end{lstlisting}
+L'échappement SQL, également présent dans le fichier, intervient entre les deux lignes de traitement du message.
+
+\textbf{Comment le script de filtre d'entrée modifie-t-il l'entrée ?}
+
+\code{strip_tags()} retire les balises HTML, dont \code{<script>} et \code{</script>}, mais conserve leur contenu textuel. \code{htmlspecialchars()} encode les caractères ayant un sens particulier en HTML, par exemple \code{<} en \code{&lt;} et \code{>} en \code{&gt;}. L'appel à \code{alert} devient donc du texte affiché dans la page.
+
+\textbf{Recherchez la fonction PHP addslashes() sur Internet. Comment cela a-t-il changé l'entrée ?}
+
+\code{addslashes()} ajoute un antislash devant les apostrophes, les guillemets doubles, les antislashs et l'octet NUL. Ici, les guillemets de l'appel deviennent \code{\"} ; ces antislashs restent visibles dans le message enregistré. Cette fonction ne supprime pas les balises HTML et ne constitue pas, à elle seule, une protection contre les XSS.
+\page
+
+\subsection{Contournement du filtre du champ Name}
+Le filtre du nom supprime uniquement la chaîne exacte \code{<script>} en minuscules. Une balise avec une casse mélangée peut le traverser.
+
+Le champ \og Name \fg{} est limité à dix caractères par \code{maxlength="10"}. Nous ouvrons les outils de développement avec \og Inspecter \fg{} pour porter cette valeur à \code{100}, comme indiqué dans le sujet.
+\preuve[5.4cm]{figures_tp3_partie2/detail-10}{Ouverture du menu Inspecter dans le champ Name.}{fig:p2-medium-inspect}
+La charge adaptée à saisir dans \og Name \fg{}, avec un message de test, est :
+\begin{lstlisting}[language=HTML]
+<ScRipt>alert("Vous êtes piraté!")</ScRipt>
+\end{lstlisting}
+Le navigateur reconnaît cette balise sans tenir compte de la casse, alors que \code{str_replace()} ne la retire pas. La capture ci-dessus documente l'accès à l'inspecteur ; elle ne montre pas l'alerte issue de ce contournement.
+
+\subsection{Réinitialisation avant le niveau élevé}
+Nous passons par \og Setup / Reset DB \fg{}, puis \og Create / Reset Database \fg{}. La confirmation indique que la table \code{guestbook} a été recréée.
+\preuve[4.2cm]{figures_tp3_partie2/detail-13}{Réinitialisation terminée : Setup successful!}{fig:p2-medium-reset}
+\page
+
+\section{Niveau élevé (High)}
+\subsection{Sélection du niveau et test ordinaire}
+Nous sélectionnons \emph{High}, puis validons avec \og Submit \fg{}. Le message de confirmation indique que le niveau élevé est actif.
+\preuve[6.8cm]{figures_tp3_partie2/detail-15}{Confirmation du passage au niveau High.}{fig:p2-high-selection}
+Dans \og XSS (Stored) \fg{}, nous saisissons \texttt{Test\#1} dans \og Name \fg{} et \code{Stored XSS Test} dans \og Message \fg{}.
+\preuve[5.4cm]{figures_tp3_partie2/detail-16}{Préparation du test ordinaire au niveau élevé.}{fig:p2-high-test}
+L'entrée enregistrée est visible sur la capture de l'étape suivante.
+\page
+
+\subsection{Essai du script dans Message}
+Nous conservons le nom \texttt{Test\#1} et saisissons dans \og Message \fg{} :
+\begin{lstlisting}[language=HTML]
+<ScRipt>alert("Vous êtes piraté!")</ScRipt>
+\end{lstlisting}
+\preuve[5.3cm]{figures_tp3_partie2/detail-17}{Préparation du script avec une casse mélangée dans Message.}{fig:p2-high-message-input}
+Après validation, les balises ont disparu et seul le texte de l'appel à \code{alert} est affiché.
+\preuve[5.3cm]{figures_tp3_partie2/detail-18}{Résultat du filtrage du message au niveau High.}{fig:p2-high-message-result}
+Le champ \og Message \fg{} utilise les mêmes fonctions de nettoyage qu'au niveau Medium : \code{addslashes()}, \code{strip_tags()} et \code{htmlspecialchars()}, avec l'échappement SQL pour le stockage. Changer la casse des balises ne contourne pas ce traitement.
+\page
+
+\subsection{Filtre du nom et modification de maxlength}
+Dans le fichier local \code{vulnerabilities/xss_s/source/high.php}, le filtre du champ \og Name \fg{} est :
+\begin{lstlisting}[language=PHP]
+$name = preg_replace(
+    '/<(.*)s(.*)c(.*)r(.*)i(.*)p(.*)t/i', '', $name
+);
+\end{lstlisting}
+Le modificateur \code{i} rend le motif insensible à la casse. Pour contourner ce filtre, nous utilisons une balise \code{svg}. Dans l'inspecteur, la limite de longueur du nom est éditée pour pouvoir saisir toute la charge.
+\preuve[3.6cm]{figures_tp3_partie2/detail-20}{Édition de l'attribut maxlength du champ Name.}{fig:p2-high-maxlength}
+
+\subsection{Contournement avec une balise SVG}
+La charge est placée dans \og Name \fg{}, avec \code{Test} dans \og Message \fg{}.
+\begin{lstlisting}[language=HTML]
+<svg onload=alert("You_are_hacked!")>
+\end{lstlisting}
+\preuve[4.6cm]{figures_tp3_partie2/detail-21}{Préparation de la charge SVG dans le champ Name.}{fig:p2-high-svg-input}
+\preuve[2.1cm]{figures_tp3_partie2/detail-22}{Alerte You\_are\_hacked! après soumission.}{fig:p2-high-svg-alert}
+La balise \code{svg} ne correspond pas au motif recherché. Lors de son chargement, son événement \code{onload} déclenche l'alerte. Le contournement du filtre High est ainsi confirmé.
+\page
+
+\section{Injection d'une iframe stockée}
+\subsection{Insertion de la page externe au niveau Low}
+Pour cet essai, le TP demande de revenir au niveau \emph{Low}. Le livre d'or est reparti de son entrée de test initiale. Nous saisissons \code{iframe} dans \og Name \fg{} et la charge suivante dans \og Message \fg{} :
+\begin{lstlisting}[language=HTML]
+<iframe src="http://h4cker.org"></iframe>
+\end{lstlisting}
+\preuve[5.8cm]{figures_tp3_partie2/detail-23}{Préparation de l'iframe dans le champ Message.}{fig:p2-iframe-input}
+Après validation, un cadre apparaît sous l'entrée \code{iframe}. Une capture ultérieure montre le contenu externe effectivement chargé.
+\preuve[6.8cm]{figures_tp3_partie2/detail-25}{Contenu du site externe affiché dans le livre d'or.}{fig:p2-iframe-loaded}
+\page
+
+\subsection{Interprétation et nettoyage}
+Le navigateur interprète la balise enregistrée et charge l'adresse de son attribut \code{src} dans un cadre intégré à DVWA. Cette manipulation démontre l'injection persistante d'un élément HTML capable d'afficher un contenu externe.
+
+L'iframe ne redirige pas automatiquement toute la page DVWA : le site distant apparaît à l'intérieur du cadre. Le risque illustré est qu'un contenu choisi par un tiers puisse être présenté aux visiteurs du livre d'or.
+
+Avant le test des cookies, nous ouvrons \og Setup / Reset DB \fg{} et recréons la base.
+\preuve[7.2cm]{figures_tp3_partie2/detail-27}{Réinitialisation réussie après l'essai de l'iframe.}{fig:p2-iframe-reset}
+La confirmation de recréation de la table \code{guestbook} indique que les entrées de la séquence précédente ont été supprimées.
+\page
+
+\section{Lecture des cookies par un script stocké}
+\subsection{Préparation au niveau faible}
+La page \og DVWA Security \fg{} confirme le niveau \emph{Low} avant la dernière série de tests.
+\preuve[5.2cm]{figures_tp3_partie2/detail-28}{Vérification du niveau Low avant le test des cookies.}{fig:p2-cookie-low}
+La charge demandée par le TP, avec \code{cookie} comme nom, est :
+\begin{lstlisting}[language=HTML]
+<script>alert(document.cookie)</script>
+\end{lstlisting}
+\code{document.cookie} lit les cookies accessibles à JavaScript pour la page courante ; \code{alert()} en affiche le contenu. Les captures fournies ne montrent pas la saisie ni l'alerte à ce niveau. Les résultats photographiés après passage à Medium et High sont présentés ci-dessous.
+
+\subsection{Résultat observé au niveau moyen}
+\preuve[4.4cm]{figures_tp3_partie2/detail-29}{Confirmation du passage au niveau Medium.}{fig:p2-cookie-medium-selection}
+\preuve[2.5cm]{figures_tp3_partie2/detail-30}{Alerte affichant PHPSESSID et security=medium.}{fig:p2-cookie-medium-alert}
+L'ouverture du livre d'or déclenche une alerte contenant un identifiant de session \code{PHPSESSID} et la valeur \code{security=medium}.
+\page
+
+\subsection{Résultat observé au niveau élevé}
+Le niveau \emph{High} est ensuite sélectionné et validé.
+\preuve[5.3cm]{figures_tp3_partie2/detail-31}{Confirmation du passage au niveau High.}{fig:p2-cookie-high-selection}
+\preuve[2.7cm]{figures_tp3_partie2/detail-32}{Alerte affichant PHPSESSID et security=high.}{fig:p2-cookie-high-alert}
+L'alerte apparaît à nouveau dans le livre d'or. Elle contient le même identifiant de session, tandis que le cookie de sécurité indique maintenant \code{high}.
+
+\textbf{Que démontrent ces deux résultats ?}
+
+Les captures confirment que du JavaScript exécuté dans la page peut lire les cookies affichés sous les deux configurations. Elles montrent un affichage local dans une boîte d'alerte ; aucun envoi des cookies vers une autre destination n'est documenté.
+
+Elles ne montrent pas de nouvelle soumission du formulaire sous Medium ou High. Une charge enregistrée auparavant en Low peut continuer à s'exécuter après un changement de niveau : les filtres d'entrée s'appliquent aux nouvelles soumissions et ne nettoient pas les anciennes entrées.
+
+Le code local de \code{dvwaGuestbook()} confirme que les valeurs stockées sont restituées sans encodage HTML aux niveaux Low, Medium et High. Un changement de niveau ne suffit donc pas à supprimer une charge déjà persistante.
+\page
+
+\subsection{Adaptation de la charge aux filtres Medium et High}
+Pour tester une \emph{nouvelle injection} à chaque niveau, il faut d'abord vider le livre d'or, puis adapter la charge au filtre du champ \og Name \fg{}. La limite \code{maxlength} doit être portée à \code{100} avant chaque saisie si la page a été rechargée.
+
+\textbf{Au niveau Medium :}
+\begin{lstlisting}[language=HTML]
+<ScRipt>alert(document.cookie)</ScRipt>
+\end{lstlisting}
+Cette charge, placée dans \og Name \fg{} avec un message ordinaire, contourne la suppression de la chaîne exacte \code{<script>} en minuscules.
+
+\textbf{Au niveau High :}
+\begin{lstlisting}[language=HTML]
+<svg onload=alert(document.cookie)>
+\end{lstlisting}
+Le gestionnaire \code{onload} exécute la lecture des cookies sans utiliser de balise \code{script}, ce qui évite le motif de filtrage du nom.
+
+Ces deux variantes découlent des filtres étudiés et du contournement SVG photographié. Les captures de cookies attestent leur lecture sous Medium et High, mais ne permettent pas d'identifier la charge utilisée lors de l'enregistrement.
+
+\vspace{0.4cm}
+\textbf{Bilan général}
+
+Dans la première partie, les alertes montrent qu'une donnée renvoyée dans la réponse HTML peut devenir du JavaScript exécutable. Les contournements par changement de casse ou par un événement HTML montrent les limites des filtres centrés sur la balise \code{script}.
+
+Dans la seconde partie, le livre d'or montre comment une entrée stockée peut être réinterprétée par le navigateur lors de sa consultation. Le filtrage de \og Message \fg{} bloque les scripts testés aux niveaux Medium et High, mais le champ \og Name \fg{} conserve des possibilités de contournement. L'alerte SVG, l'iframe chargée et les alertes de cookies illustrent les effets de cette restitution de contenu actif.
+
+\textbf{Sources utilisées}
+
+\begin{itemize}
+\item Sujet fourni : \emph{TP3 -- Attaques XSS}, parties 1 et 2, pages 1 à 7.
+\item Code DVWA local : fichiers \code{low.php}, \code{medium.php} et \code{high.php} des modules \code{xss_r/source/} et \code{xss_s/source/}, ainsi que \code{dvwaGuestbook()} dans \code{dvwaPage.inc.php}.
+\item Manuel PHP officiel : fonctions \code{addslashes()}, \code{strip_tags()} et \code{htmlspecialchars()}.
+\end{itemize}
+\end{document}

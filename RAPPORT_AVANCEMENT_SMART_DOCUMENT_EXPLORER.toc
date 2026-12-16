@@ -1,0 +1,18 @@
+\babel@toc {french}{}\relax 
+\contentsline {section}{\numberline {1}Synthèse de direction}{1}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Faits saillants}{1}{subsection.1.1}%
+\contentsline {section}{\numberline {2}Objectif et périmètre du projet}{1}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Produit visé}{1}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Livrables scientifiques et techniques attendus}{1}{subsection.2.2}%
+\contentsline {section}{\numberline {3}Bilan synthétique de l’avancement}{2}{section.3}%
+\contentsline {section}{\numberline {4}Travaux réalisés et éléments probants}{2}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Cadrage et organisation}{2}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Corpus : source, contenu et qualité des données}{3}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Recherche bibliographique : démarche multi-source}{3}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}Les 20 articles de la première sélection}{3}{subsection.4.4}%
+\contentsline {subsection}{\numberline {4.5}Enseignements préliminaires de la littérature}{5}{subsection.4.5}%
+\contentsline {section}{\numberline {5}Architecture cible et statut d’implémentation}{5}{section.5}%
+\contentsline {section}{\numberline {6}Points de vigilance et décisions à prendre}{6}{section.6}%
+\contentsline {section}{\numberline {7}Plan de travail priorisé}{6}{section.7}%
+\contentsline {section}{\numberline {8}Conclusion}{7}{section.8}%
+\contentsline {section}{Documents de référence du projet}{7}{section.8}%

@@ -1,0 +1,191 @@
+{
+  "dataset": "JusteLeo/French-emotion",
+  "revision": "0ec6942f2d25b2986ca640c805cfa4cfd58ce9bb",
+  "source_csv_sha256": {
+    "train": "66d981bb4b7ad3d5fbe0bb7fe287814b3c856820c13a7f6b5c1a72931c86e7b8",
+    "validation": "125930c159d4b31d1f60802990408c281c467b51a5a7be9f39bdaa90fbe8ff34",
+    "test": "6b6c67a873ffae604648e987f9c3da7cac97450ea258b555158486c52464ac52"
+  },
+  "local_text_label_pairs_matched": 14000,
+  "quality_checks": {
+    "missing_or_invalid_labels": 0,
+    "blank_texts": 0,
+    "utf8_decode_errors": 0
+  },
+  "before": {
+    "total": 14000,
+    "counts": {
+      "train": {
+        "colere": 1400,
+        "degout": 1400,
+        "joie": 1400,
+        "neutre": 1400,
+        "peur": 1400,
+        "surprise": 1400,
+        "tristesse": 1400
+      },
+      "validation": {
+        "colere": 300,
+        "degout": 300,
+        "joie": 300,
+        "neutre": 300,
+        "peur": 300,
+        "surprise": 300,
+        "tristesse": 300
+      },
+      "test": {
+        "colere": 300,
+        "degout": 300,
+        "joie": 300,
+        "neutre": 300,
+        "peur": 300,
+        "surprise": 300,
+        "tristesse": 300
+      }
+    },
+    "text_length_characters": {
+      "min": 3,
+      "median": 65.0,
+      "max": 131
+    }
+  },
+  "after": {
+    "total": 13995,
+    "counts": {
+      "train": {
+        "colere": 1400,
+        "degout": 1400,
+        "joie": 1400,
+        "neutre": 1399,
+        "peur": 1399,
+        "surprise": 1400,
+        "tristesse": 1400
+      },
+      "validation": {
+        "colere": 299,
+        "degout": 300,
+        "joie": 300,
+        "neutre": 299,
+        "peur": 300,
+        "surprise": 300,
+        "tristesse": 300
+      },
+      "test": {
+        "colere": 300,
+        "degout": 300,
+        "joie": 300,
+        "neutre": 299,
+        "peur": 300,
+        "surprise": 300,
+        "tristesse": 300
+      }
+    },
+    "text_length_characters": {
+      "min": 3,
+      "median": 65,
+      "max": 131
+    }
+  },
+  "exact_groups_before": {
+    "duplicate_groups": 4,
+    "cross_split_groups": 3,
+    "label_conflict_groups": 1
+  },
+  "normalized_groups_before": {
+    "duplicate_groups": 4,
+    "cross_split_groups": 3,
+    "label_conflict_groups": 1
+  },
+  "normalized_groups_after": {
+    "duplicate_groups": 0,
+    "cross_split_groups": 0,
+    "label_conflict_groups": 0
+  },
+  "excluded_rows_by_reason": {
+    "same_label_duplicate": 3,
+    "conflicting_labels": 2
+  },
+  "decisions": [
+    {
+      "group_sha256": "e08b081175b48deefa0602070904be17a18423172809643631162c786c8ac74e",
+      "reason": "same_label_duplicate",
+      "members": [
+        {
+          "id": "fe-validation-00347",
+          "split": "validation",
+          "label": "neutre"
+        },
+        {
+          "id": "fe-train-00377",
+          "split": "train",
+          "label": "neutre"
+        }
+      ],
+      "retained_id": "fe-validation-00347",
+      "excluded_ids": [
+        "fe-train-00377"
+      ]
+    },
+    {
+      "group_sha256": "36a254f1d3784a0ae2007d7061a7696fbecd886f0436df9c07d33d10e1c63c92",
+      "reason": "conflicting_labels",
+      "members": [
+        {
+          "id": "fe-validation-01606",
+          "split": "validation",
+          "label": "colere"
+        },
+        {
+          "id": "fe-train-02932",
+          "split": "train",
+          "label": "peur"
+        }
+      ],
+      "retained_id": null,
+      "excluded_ids": [
+        "fe-validation-01606",
+        "fe-train-02932"
+      ]
+    },
+    {
+      "group_sha256": "b982c31b1f934979bc23f51951bb0b31b5ba79d768300e1202dc39f1ac98db50",
+      "reason": "same_label_duplicate",
+      "members": [
+        {
+          "id": "fe-test-00911",
+          "split": "test",
+          "label": "neutre"
+        },
+        {
+          "id": "fe-validation-00068",
+          "split": "validation",
+          "label": "neutre"
+        }
+      ],
+      "retained_id": "fe-test-00911",
+      "excluded_ids": [
+        "fe-validation-00068"
+      ]
+    },
+    {
+      "group_sha256": "835675114c4f08dafc3bbb64926fad4bfe87d12b1455acf343f4c4704fe106f5",
+      "reason": "same_label_duplicate",
+      "members": [
+        {
+          "id": "fe-test-00529",
+          "split": "test",
+          "label": "neutre"
+        },
+        {
+          "id": "fe-test-02062",
+          "split": "test",
+          "label": "neutre"
+        }
+      ],
+      "retained_id": "fe-test-00529",
+      "excluded_ids": [
+        "fe-test-02062"
+      ]
+    }
+  ]
+}

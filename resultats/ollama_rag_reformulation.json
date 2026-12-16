@@ -1,0 +1,58 @@
+{
+  "status": "answered",
+  "reason": "verified_reference_and_excerpt",
+  "points": [
+    {
+      "id": "fe-train-02918",
+      "label_corpus": "joie",
+      "excerpt": "J'ai réussi l'examen de certification professionnelle, ma carrière prend un nouveau tournant.",
+      "observation": "Cet extrait montre la joie liée à la réussite d'un examen professionnel."
+    }
+  ],
+  "search_query": "réussite à un examen",
+  "retrieved": [
+    {
+      "id": "fe-train-03730",
+      "text": "La réussite d'un cadeau commun qui fait vraiment plaisir à la personne est une joie collective.",
+      "label": "joie",
+      "cosine": 0.280985071842744
+    },
+    {
+      "id": "fe-train-07839",
+      "text": "La réussite du lancement de notre produit à l'international est un motif de joie intense.",
+      "label": "joie",
+      "cosine": 0.2777412994025094
+    },
+    {
+      "id": "fe-train-03635",
+      "text": "La réussite de la première fête d'anniversaire de notre enfant était un moment de pure joie.",
+      "label": "joie",
+      "cosine": 0.24533302754738015
+    },
+    {
+      "id": "fe-train-03525",
+      "text": "Avoir mené à bien la restructuration du département dans un climat serein est une grande réussite.",
+      "label": "joie",
+      "cosine": 0.24411909897563083
+    },
+    {
+      "id": "fe-train-02918",
+      "text": "J'ai réussi l'examen de certification professionnelle, ma carrière prend un nouveau tournant.",
+      "label": "joie",
+      "cosine": 0.2436422530670008
+    }
+  ],
+  "ollama": {
+    "raw": "{\n  \"status\": \"answered\",\n  \"points\": [\n    {\n      \"ref\": \"D5\",\n      \"excerpt\": \"J'ai réussi l'examen de certification professionnelle, ma carrière prend un nouveau tournant.\",\n      \"observation\": \"Cet extrait montre la joie liée à la réussite d'un examen professionnel.\"\n    }\n  ]\n}",
+    "wall_seconds": 104.179,
+    "done_reason": "stop",
+    "prompt_tokens": 451,
+    "generated_tokens": 81,
+    "load_seconds": 0.00297196
+  },
+  "wall_seconds": 104.188,
+  "query": "Quels textes parlent de la joie liée à la réussite à un examen ?",
+  "emotion": "joie",
+  "expected": "answered",
+  "model": "qwen2.5:7b-instruct-q4_K_M"
+}

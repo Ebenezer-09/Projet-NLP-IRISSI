@@ -1,0 +1,345 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,margin=2.1cm,top=2.25cm,bottom=2.15cm,headheight=25pt]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{caption}
+\usepackage{hyperref}
+\usepackage{xurl}
+\usepackage{needspace}
+
+\definecolor{brun}{HTML}{8A3D1C}
+\definecolor{terre}{HTML}{B35325}
+\definecolor{ocre}{HTML}{C85B2A}
+\definecolor{fond}{HTML}{F7F4F1}
+\definecolor{gris}{HTML}{555555}
+\definecolor{vert}{HTML}{477A5A}
+\definecolor{bleu}{HTML}{396B8C}
+\definecolor{orange}{HTML}{B77722}
+
+\hypersetup{
+ colorlinks=true,linkcolor=brun,urlcolor=terre,citecolor=brun,
+ pdftitle={Rapport d’avancement — Smart Document Explorer},
+ pdfauthor={BAKOUAN Eben-Ezer et OUEDRAOGO Freddy},
+ pdfsubject={Projet de fin de module NLP et Web Analytics — IRISI 3}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{brun}IRISI 3 -- NLP \& Web Analytics}
+\fancyhead[R]{\small\color{brun}Smart Document Explorer}
+\fancyfoot[L]{\small\color{gris}État au 15 décembre 2026}
+\fancyfoot[R]{\small\color{brun}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{brun}\leaders\hrule height 0.4pt\hfill}}
+
+\titleformat{\section}{\Large\bfseries\color{brun}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{terre}}{\thesubsection.}{0.6em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{terre}}{\thesubsubsection.}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.1em}{0.55em}
+\titlespacing*{\subsection}{0pt}{0.8em}{0.4em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\setlength{\emergencystretch}{2em}
+\setlist{itemsep=0.2em,topsep=0.25em,leftmargin=1.45em}
+\renewcommand{\arraystretch}{1.2}
+\captionsetup{font=small,labelfont={bf,color=brun},textfont=it,skip=5pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\setlength{\LTcapwidth}{\textwidth}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\etat}[2]{\textbf{\color{#1}#2}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\scriptsize DOI: #1}}
+
+\begin{document}
+
+% Couverture inspirée du rapport LaTeX de l’équipe, sans dépendance à une image externe.
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+ \fill[brun] ([xshift=-0.75cm]current page.north east) rectangle (current page.south east);
+ \fill[terre] ([xshift=-0.75cm,yshift=-5.5cm]current page.north east) rectangle ([yshift=-10.5cm]current page.north east);
+ \fill[fond] (current page.north west) rectangle ([yshift=-0.18cm]current page.north east);
+\end{tikzpicture}
+\centering
+\vspace*{0.5cm}
+{\Large\bfseries\color{brun}Université Cadi Ayyad\par}
+\vspace{0.18cm}
+{\large\color{brun}Filière IRISI 3\par}
+\vspace{0.18cm}
+{\large NLP \& Web Analytics -- Année académique 2026--2027\par}
+\vspace{1.65cm}
+{\bfseries\color{brun}RAPPORT D’AVANCEMENT DU PROJET\par}
+\vspace{0.45cm}
+{\color{ocre}\rule{2.7cm}{0.8pt}\par}
+\vspace{0.8cm}
+{\fontsize{29}{35}\selectfont\bfseries\color{brun}SMART DOCUMENT\par EXPLORER\par}
+\vspace{0.45cm}
+{\Large\color{terre}Exploration documentaire par thème et émotion\par}
+\vspace{0.22cm}
+{\large Classification textuelle, agent LLM et Web Analytics\par}
+\vspace{1.0cm}
+{\color{brun}\rule{11.8cm}{0.45pt}\par}
+\vspace{0.55cm}
+{\large\bfseries\color{brun}Réalisé par\par}
+\vspace{0.25cm}
+{\large BAKOUAN Eben-Ezer\par OUEDRAOGO Freddy\par}
+\vspace{0.9cm}
+\begin{minipage}{0.78\textwidth}
+\centering
+\color{gris}\small
+Document de synthèse présentant les travaux effectivement documentés, les résultats de la première recherche bibliographique et les étapes restant à conduire.\par
+\end{minipage}
+\vfill
+{\bfseries\color{brun}Version 1.0 -- état au 15 décembre 2026\par}
+\vspace{0.4cm}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+\section{Synthèse de direction}
+
+Le projet \textbf{Smart Document Explorer} vise un prototype permettant de rechercher des textes par thème, de les explorer selon sept catégories émotionnelles et d’obtenir une synthèse appuyée sur les documents retrouvés. La feuille de route prévoit aussi une comparaison de méthodes NLP et Text Mining, un agent LLM utilisant les outils du projet, une application Web instrumentée par des événements anonymisés et un article scientifique.
+
+À la date du présent rapport, l’équipe a produit un cadrage technique de bout en bout, vérifié la provenance et la structure du jeu de données, documenté les anomalies de partitions repérées et préparé une première sélection bibliographique de 20 articles. Le classeur d’extraction, le journal multi-source et une synthèse préliminaire de l’état de l’art sont disponibles dans le dépôt du projet.
+
+\begin{center}
+\fcolorbox{brun!30}{fond}{\begin{minipage}{0.92\textwidth}
+\textbf{État général.} Le projet se trouve au stade de cadrage, de sécurisation des données et de préparation de l’état de l’art. Le nettoyage final du corpus, les expériences de classification et de clustering, l’agent, l’application et les évaluations ne sont pas encore documentés comme réalisés. Aucun pourcentage global n’est avancé, car les phases n’ont pas toutes le même poids et plusieurs dépendances scientifiques restent à traiter.
+\end{minipage}}
+\end{center}
+
+\subsection{Faits saillants}
+
+\begin{itemize}
+ \item Le corpus local comprend \textbf{14\,000 phrases françaises}, équilibrées entre sept émotions, soit 2\,000 exemples par classe.
+ \item La correspondance entre les textes-étiquettes locaux et les partitions officielles de Hugging Face a été contrôlée à la révision \code{0ec6942f2d25b2986ca640c805cfa4cfd58ce9bb}.
+ \item L’audit a révélé \textbf{trois cas de doublons inter-partitions}, dont un texte associé à deux étiquettes. La règle de traitement et la séparation finale sans fuite restent à arrêter et à appliquer.
+ \item La première passe bibliographique comporte \textbf{20 candidats d’articles de revue de 2022 à 2025}, avec DOI recoupés et quartiles SJR consignés. La lecture intégrale et la validation des candidats par les deux membres restent à faire.
+ \item Le plan de A à Z et les documents de recherche sont préparés ; aucun notebook d’expérience, prototype Web ou agent n’est encore recensé dans les livrables actuels.
+\end{itemize}
+
+\section{Objectif et périmètre du projet}
+
+\subsection{Produit visé}
+
+L’application doit offrir un parcours de recherche thématique, retrouver des textes similaires, filtrer ou ordonner les résultats selon une émotion et afficher clairement la différence entre l’étiquette fournie par le corpus et une prédiction de modèle. Un agent doit pouvoir appeler plusieurs outils du projet, retrouver les textes sources et générer une fiche de synthèse traçable. Un tableau de bord séparé doit décrire l’usage de l’application à partir d’événements minimaux et anonymisés.
+
+Le système classe les textes du jeu de données. Il ne diagnostique pas l’état psychologique réel d’une personne. Cette distinction doit rester visible dans l’application et dans les conclusions de l’article.
+
+\subsection{Livrables scientifiques et techniques attendus}
+
+Le travail final comprend notamment : un corpus propre avec séparation sans fuite, des notebooks de prétraitement et de représentation, des expériences BoW/TF-IDF/Word2Vec, similarité, Naïve Bayes et KNN, des études CAH et K-means, une évaluation d’un modèle Ollama et d’un agent multi-outils, une application Web, des événements Analytics et KPI, un article de 6 à 12 pages, une présentation et une démonstration reproductibles.
+
+\section{Bilan synthétique de l’avancement}
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabularx}{\textwidth}{p{3.0cm} p{2.7cm} Y Y}
+\toprule
+\textbf{Axe} & \textbf{Statut} & \textbf{Éléments établis} & \textbf{Travail restant principal}\\
+\midrule
+Cadrage et feuille de route & \etat{vert}{Documenté} & Objectif produit, phases A--L, risques, critères et calendrier indicatif dans le plan complet. & Valider les questions de recherche, parcours prioritaires et critères de réussite avec les deux membres.\\
+Corpus et provenance & \etat{vert}{Audit initial réalisé} & Source Hugging Face, structure, distribution des classes, partitions officielles et anomalie des doublons décrites. & Reconstituer la partition exploitable, traiter les trois cas et produire le fichier propre avec identifiants et partitions.\\
+État de l’art & \etat{orange}{Première passe préparée} & 20 candidats, journal multi-source, DOI, quartiles SJR, grille d’extraction et synthèse préliminaire. & Lire les textes intégraux, compléter les champs partiels, faire valider les choix, vérifier les accès institutionnels et gérer les références dans Zotero.\\
+Pipeline NLP & \etat{gris}{À réaliser} & Choix méthodologiques décrits dans le plan. & Prétraitement, BoW/TF-IDF/Word2Vec, similarité, NB/KNN, métriques et analyse des erreurs.\\
+Text Mining & \etat{gris}{À réaliser} & CAH et K-means prévus avec protocole d’interprétation. & Exécuter les modèles, sélectionner les paramètres et documenter les clusters.\\
+LLM, RAG et agent & \etat{gris}{À réaliser} & Architecture cible et outils minimaux spécifiés. & Choisir/versionner le modèle local, construire l’agent, tester au moins 10 scénarios et mesurer fidélité, réussite et temps.\\
+Application et Analytics & \etat{gris}{À réaliser} & Écrans, événements et KPI proposés dans le plan. & Développer le prototype, relier les résultats à leurs sources et construire le tableau de bord anonymisé.\\
+Article et soutenance & \etat{gris}{À réaliser} & Structure de l’article et séquence de démonstration définies. & Produire les résultats, rédiger, vérifier la cohérence des chiffres et répéter la démonstration.\\
+\bottomrule
+\end{tabularx}
+\caption{Avancement par axe, d’après les fichiers et artefacts présents dans le projet au 15 décembre 2026.}
+\end{table}
+
+\section{Travaux réalisés et éléments probants}
+
+\subsection{Cadrage et organisation}
+
+La feuille de route \code{PLAN_COMPLET_PROJET.md} décrit les objectifs du système, les phases de réalisation, les protocoles envisagés, les risques, les livrables, le calendrier indicatif de cinq semaines et les contrôles de fin de projet. Elle organise le travail autour des dépendances importantes : sécuriser le corpus et les partitions avant d’entraîner des modèles, puis réutiliser les mêmes sources de résultats dans l’application, l’article et la présentation.
+
+Les documents de suivi rappellent que les décisions scientifiques importantes, la sélection finale des articles et l’interprétation des résultats sont à relire conjointement par BAKOUAN Eben-Ezer et OUEDRAOGO Freddy.
+
+\subsection{Corpus : source, contenu et qualité des données}
+
+Le jeu de données utilisé est \href{https://huggingface.co/datasets/JusteLeo/French-emotion}{\textit{JusteLeo/French-emotion}}. La fiche le décrit comme un corpus synthétique de phrases françaises créé avec Google Gemini 2.5 Pro puis curé/raffiné avec une assistance de LLM. Il contient sept classes : colère, dégoût, joie, neutre, peur, surprise et tristesse. La copie locale répartit 2\,000 exemples dans chacune des classes, pour un total de 14\,000 paires texte-étiquette. La fiche annonce une licence MIT, à relire avant toute redistribution du corpus.
+
+Les partitions officielles totalisent 9\,800 textes d’entraînement, 2\,100 de validation et 2\,100 de test, soit respectivement 1\,400, 300 et 300 exemples par émotion. La vérification effectuée montre que les enregistrements locaux correspondent aux trois partitions réunies, mais la copie classée par émotion ne conserve pas directement l’affectation d’origine.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabularx}{0.92\textwidth}{p{4.0cm} Y}
+\toprule
+\textbf{Constat d’audit} & \textbf{Conséquence pour la méthode}\\
+\midrule
+Deux doublons texte-étiquette traversent les partitions officielles. & Un même exemple ne doit pas être présent dans plusieurs partitions de l’évaluation.\\
+Un texte apparaît dans deux partitions avec les étiquettes \textit{peur} et \textit{colère}. & Ne pas arbitrer l’étiquette arbitrairement : documenter l’ambiguïté et exclure le cas de l’évaluation supervisée, sauf justification scientifique approuvée.\\
+Les trois partitions sont réunies dans la copie locale organisée par classe. & Restaurer l’affectation officielle, puis dédupliquer/grouper par texte normalisé avant tout entraînement et toute mesure sur test.\\
+Les textes sont synthétiques et les labels viennent de la carte du jeu. & Limiter les conclusions à ce corpus et ne pas présenter les scores comme une validation sur des textes humains spontanés.\\
+\bottomrule
+\end{tabularx}
+\caption{Constats établis et décisions de traitement encore attendues.}
+\end{table}
+
+\subsection{Recherche bibliographique : démarche multi-source}
+
+La recherche a été élargie à des plateformes et ressources autres que Google Scholar. Les pages éditeurs ont servi à repérer et vérifier les articles ; Crossref a servi au contrôle des métadonnées des DOI, et SCImago Journal \& Country Rank à la vérification du quartile de la revue pour l’année retenue.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabularx}{\textwidth}{p{4.6cm} p{2.4cm} Y}
+\toprule
+\textbf{Canal} & \textbf{Candidats conservés} & \textbf{Usage et réserve}\\
+\midrule
+ScienceDirect & 6 & Articles Elsevier retenus ; total global des résultats du moteur non communiqué.\\
+SpringerLink / Springer Nature & 7 & Inclut des articles Springer, EPJ Data Science et Humanities and Social Sciences Communications.\\
+IEEE Xplore & 2 & Deux articles de revue conservés.\\
+MDPI et Frontiers & 4 & Articles repérés et vérifiés sur les pages des éditeurs.\\
+Dépôt institutionnel / copies auteur & 1 candidat unique (A18) & Trois autres copies ont servi à compléter la consultation d’articles déjà comptés sous leur source éditoriale.\\
+ACM Digital Library & 0 & Passe exploratoire ; aucun candidat de revue assez pertinent n’a été conservé.\\
+Crossref & 20 DOI contrôlés & Vérification des titres, auteurs, revue, année et DOI ; Crossref ne valide pas la qualité scientifique ni le quartile.\\
+SCImago (SJR) & 20 contrôles, 16 revues & Vérification par année et catégorie ; le quartile qualifie la revue, pas l’article.\\
+\bottomrule
+\end{tabularx}
+\caption{Sources mobilisées pendant la première passe bibliographique.}
+\end{table}
+
+Six requêtes Google Scholar reproductibles sont préparées dans le classeur, mais l’interface n’a pas été interrogée directement pendant cette passe. Les compteurs sont donc indiqués comme non mesurés. L’accès institutionnel à Scopus et Web of Science n’est pas confirmé et ces bases ne sont pas déclarées comme recherchées. La page de la bibliothèque de la FLSH de l’Université Cadi Ayyad mentionne un accès campus à Scopus et ScienceDirect pour cette faculté ; elle ne confirme pas l’accès de la FST de Marrakech.
+
+\subsection{Les 20 articles de la première sélection}
+
+Les 20 références suivantes sont des \textbf{candidats préselectionnés} pour la grille, publiés entre 2022 et 2025. Les années et quartiles correspondent aux entrées du classeur. Les détails du corpus, des modèles, des métriques, des limites et des profils SJR sont conservés dans \code{Recherche_bibliographique/Grille_extraction_20_articles.xlsx}. Les DOI sont cliquables dans le tableau.
+
+\begingroup
+\fontsize{8.5}{10}\selectfont
+\setlength{\parskip}{0pt}
+\setlength{\tabcolsep}{1.7pt}
+\setlength{\LTpre}{0.5em}
+\setlength{\LTpost}{0.4em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.68cm}>{\centering\arraybackslash}p{0.75cm}>{\centering\arraybackslash}p{0.48cm}>{\raggedright\arraybackslash}p{7.85cm}>{\raggedright\arraybackslash}p{6.35cm}@{}}
+\caption{Première sélection bibliographique : 20 articles Q1--Q3 selon le contrôle SJR consigné.}\\
+\rowcolor{fond}
+\toprule
+\textbf{ID} & \textbf{An.} & \textbf{Q} & \textbf{Référence} & \textbf{Apport pour le projet}\\
+\midrule
+\endfirsthead
+\rowcolor{fond}
+\toprule
+\textbf{ID} & \textbf{An.} & \textbf{Q} & \textbf{Référence} & \textbf{Apport pour le projet}\\
+\midrule
+\endhead
+\midrule
+\multicolumn{5}{r}{\small\itshape Suite du tableau à la page suivante.}\\
+\endfoot
+\bottomrule
+\endlastfoot
+A01 & 2024 & Q1 & Chutia \,\& Baruah, \href{https://doi.org/10.1007/s10462-024-10831-1}{\textit{A review on emotion detection by using deep learning techniques}}, \textit{Artificial Intelligence Review}. & Synthèse de 330 travaux sur méthodes, corpus, mesures et limites.\\
+A02 & 2025 & Q1 & Pereira et al., \href{https://doi.org/10.1007/s10462-024-11010-y}{\textit{Deep emotion recognition in textual conversations: a survey}}, \textit{Artificial Intelligence Review}. & Revue des émotions en dialogue et du rôle du contexte.\\
+A03 & 2025 & Q1 & Koufakou \,\& Nieves, \href{https://doi.org/10.1007/s10579-025-09828-1}{\textit{Review of recent emotion-annotated text corpora and resources}}, \textit{Language Resources and Evaluation}. & Compare 30 corpus récents, leurs langues, sources et annotations.\\
+A04 & 2022 & Q2 & Genest et al., \href{https://doi.org/10.1016/j.datak.2022.102099}{\textit{French translation of a dialogue dataset and text-based emotion detection}}, \textit{Data \& Knowledge Engineering}. & Corpus français de dialogues et classification contextuelle CamemBERT.\\
+A05 & 2023 & Q1 & Aroyehun et al., \href{https://doi.org/10.1140/epjds/s13688-023-00427-0}{\textit{LEIA: Linguistic Embeddings for the Identification of Affect}}, \textit{EPJ Data Science}. & Représentations affectives évaluées sur textes auto-étiquetés et corpus externes.\\
+A06 & 2023 & Q1 & Liu et al., \href{https://doi.org/10.1057/s41599-023-01816-6}{\textit{Emotion classification for short texts: an improved multi-label method}}, \textit{Humanities and Social Sciences Communications}. & Étudie des améliorations de ML-kNN pour des textes courts multi-label.\\
+A07 & 2022 & Q1 & Kumar \,\& Raman, \href{https://doi.org/10.1016/j.neunet.2022.03.017}{\textit{A BERT based dual-channel explainable text emotion recognition system}}, \textit{Neural Networks}. & Combine BERT, CNN/BiLSTM et analyse explicative des classes.\\
+A08 & 2023 & Q1 & Ameer et al., \href{https://doi.org/10.1016/j.eswa.2022.118534}{\textit{Multi-label emotion classification in texts using transfer learning}}, \textit{Expert Systems with Applications}. & Transfert de modèles sur des benchmarks anglais et chinois.\\
+A09 & 2023 & Q2 & Tahir et al., \href{https://doi.org/10.1007/s44196-023-00234-5}{\textit{On the Effect of Emotion Identification from Limited Translated Text Samples Using Computational Intelligence}}, \textit{International Journal of Computational Intelligence Systems}. & Compare des textes émotionnels traduits ; utile pour discuter taille et transfert.\\
+A10 & 2022 & Q1 & Lin et al., \href{https://doi.org/10.1016/j.ipm.2022.103097}{\textit{Multi-label emotion classification based on adversarial multi-task learning}}, \textit{Information Processing \& Management}. & Apprentissage multi-tâche sur corpus chinois, anglais et indonésien.\\
+A11 & 2025 & Q1 & Maazallahi et al., \href{https://doi.org/10.1016/j.ipm.2024.103974}{\textit{Advancing emotion recognition in social media: A novel integration of heterogeneous neural networks with fine-tuned language models}}, \textit{Information Processing \& Management}. & HNN et modèles de langue ajustés pour réduire les désaccords de labels.\\
+A12 & 2024 & Q1 & Malik et al., \href{https://doi.org/10.1109/ACCESS.2024.3354705}{\textit{Pseudo-Labeling With Large Language Models for Multi-Label Emotion Classification of French Tweets}}, \textit{IEEE Access}. & Tweets français, annotations humaines et pseudo-labels ChatGPT.\\
+A13 & 2024 & Q2 & Bashynska et al., \href{https://doi.org/10.3390/app14051952}{\textit{Research and Development of a Modern Deep Learning Model for Emotional Analysis Management of Text Data}}, \textit{Applied Sciences}. & Classification multi-label de GoEmotions et discussion du déséquilibre.\\
+A14 & 2024 & Q1 & Nfaoui \,\& Elfaik, \href{https://doi.org/10.3390/jtaer19020058}{\textit{Evaluating Arabic Emotion Recognition Task Using ChatGPT Models}}, \textit{Journal of Theoretical and Applied Electronic Commerce Research}. & Compare prompting, apprentissage en contexte et fine-tuning ChatGPT.\\
+A15 & 2024 & Q2 & Ni \,\& Ni, \href{https://doi.org/10.3389/fpsyg.2024.1490796}{\textit{A multi-label text sentiment analysis model based on sentiment correlation modeling}}, \textit{Frontiers in Psychology}. & Modélise les corrélations entre étiquettes émotionnelles.\\
+A16 & 2024 & Q2 & Kastrati et al., \href{https://doi.org/10.1007/s10844-024-00845-0}{\textit{Leveraging distant supervision and deep learning for twitter sentiment and emotion classification}}, \textit{Journal of Intelligent Information Systems}. & Grande collection de tweets annotés par supervision distante/émoticônes.\\
+A17 & 2024 & Q1 & Cao et al., \href{https://doi.org/10.1016/j.neunet.2024.106582}{\textit{Textual emotion classification using MPNet and cascading broad learning}}, \textit{Neural Networks}. & MPNet et apprentissage en cascade sur deux benchmarks.\\
+A18 & 2023 & Q3 & Chiorrini et al., \href{https://doi.org/10.1504/IJCAT.2023.134757}{\textit{An emotion-aware search engine for multimedia content based on deep learning algorithms}}, \textit{International Journal of Computer Applications in Technology}. & Référence la plus proche du moteur de recherche émotionnel visé.\\
+A19 & 2025 & Q2 & Castro et al., \href{https://doi.org/10.3390/math13233768}{\textit{Emotion and Intention Detection in a Large Language Model}}, \textit{Mathematics}. & Étudie émotions, intentions et indices contextuels dans des dialogues via LLM.\\
+A20 & 2023 & Q1 & Ameer et al., \href{https://doi.org/10.1109/ACCESS.2023.3281544}{\textit{Emotion Classification in Texts Over Graph Neural Networks: Semantic Representation is Better Than Syntactic}}, \textit{IEEE Access}. & Compare graphes sémantiques et syntaxiques pour la classification.\\
+\end{longtable}
+\endgroup
+
+\textbf{Réserves sur la sélection.} Les 20 lignes représentent une préselection assistée par IA à la demande de Freddy, et non une validation finale de l’équipe. La référence et le DOI ont été recoupés, mais la grille marque la lecture intégrale \textit{Partiel} pour les 20 articles. Les résultats chiffrés absents des résumés accessibles et les détails expérimentaux devront être relevés dans les textes complets. Les quartiles sont vérifiés dans SJR, dans la catégorie indiquée dans la grille ; si le cours impose JCR, un contrôle JCR séparé sera nécessaire.
+
+\subsection{Enseignements préliminaires de la littérature}
+
+La sélection montre une forte diversité de corpus, de langues, de taxonomies et de procédures d’annotation. Elle réunit des textes auto-étiquetés, des données annotées par des personnes, des étiquettes issues d’émoticônes et des pseudo-labels générés par LLM. Les scores ne peuvent donc pas être comparés directement sans aligner langue, classes, mono-label/multi-label, split et métrique.
+
+Les articles couvrent des méthodes classiques multi-label, des architectures BERT, RoBERTa, XLNet et MPNet, des modèles de graphes et plusieurs usages de LLM. Les travaux sur des données françaises sont minoritaires. Un seul article de la sélection porte directement sur un moteur de recherche sensible aux émotions ; la plupart mesurent la classification plutôt que la pertinence d’un classement documentaire. Le projet devra ainsi séparer l’évaluation du classifieur de celle du moteur de recherche et de celle de l’agent.
+
+\section{Architecture cible et statut d’implémentation}
+
+L’architecture définie dans le plan complet reste une \textbf{architecture de référence}, pas une implémentation déjà livrée. Elle se décompose en cinq blocs :
+
+\begin{enumerate}
+ \item \textbf{Données :} corpus propre, identifiants stables, labels et partition sans fuite.
+ \item \textbf{NLP et Text Mining :} prétraitement français, vectorisation BoW/TF-IDF/Word2Vec, recherche cosinus, classifieurs NB/KNN et clustering CAH/K-means.
+ \item \textbf{Service de recherche :} recherche de textes similaires, filtre d’émotion, classement et affichage des sources.
+ \item \textbf{Agent :} outils proposés \code{search_documents}, \code{predict_emotion} et \code{summarize_documents}; journalisation du plan, des appels et des résultats.
+ \item \textbf{Application et mesure :} interface Streamlit envisagée, événements minimaux stockés dans SQLite et KPI visualisés séparément des statistiques du corpus.
+\end{enumerate}
+
+La dépendance critique est le traitement des doublons et le gel des partitions. Les vectoriseurs et les modèles doivent être ajustés exclusivement sur l’entraînement. Les métriques de classification recommandées sont macro-F1, F1 pondérée, précision/rappel par classe et matrice de confusion. La recherche documentaire devra être évaluée séparément avec des requêtes et des jugements de pertinence définis, par exemple Precision@k ou nDCG@k.
+
+\section{Points de vigilance et décisions à prendre}
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabularx}{\textwidth}{p{3.5cm} Y Y}
+\toprule
+\textbf{Point de vigilance} & \textbf{Effet possible} & \textbf{Mesure de maîtrise proposée}\\
+\midrule
+Textes synthétiques et curés par LLM & Scores élevés sur le jeu ne garantissent pas la généralisation à des textes naturels. & Limiter explicitement la portée des conclusions ; rechercher une validation externe si temps et données le permettent.\\
+Doublons inter-partitions & Fuite d’exemples et estimation artificiellement optimiste des performances. & Regrouper les textes identiques avant split ; retirer de l’évaluation le cas à label contradictoire selon une règle documentée.\\
+Taxonomies et métriques hétérogènes dans la littérature & Comparaisons directes trompeuses. & Reporter le contexte de chaque chiffre et ne comparer que les tâches suffisamment proches.\\
+Lecture partielle des 20 articles & Synthèse ou chiffres insuffisamment étayés. & Lire et annoter la source originale avant l’article final ; compléter les champs « Partiel ».\\
+Accès institutionnel non confirmé & Couverture bibliographique potentiellement incomplète. & Tester les ressources avec la bibliothèque ou les comptes institutionnels ; conserver les limites d’accès dans le journal.\\
+Agent LLM et hallucination de sources & Réponses non appuyées sur les textes retrouvés. & Fonder les réponses sur les identifiants retournés par les outils et vérifier la fidélité sur des scénarios définis.\\
+\bottomrule
+\end{tabularx}
+\caption{Principaux risques identifiés et réponses prévues.}
+\end{table}
+
+La préselection et la pré-extraction bibliographiques ont été réalisées avec l’accord explicite de Freddy. L’équipe doit déclarer l’assistance IA conformément aux règles du module et garder la responsabilité de la validation scientifique, des décisions de données et de la rédaction finale.
+
+\section{Plan de travail priorisé}
+
+\begin{enumerate}
+ \item \textbf{Sécuriser les données.} Reconstituer les splits officiels, rendre reproductible l’audit, dédupliquer les deux répétitions à label identique, documenter et exclure ou traiter le conflit peur/colère, puis enregistrer le fichier propre et sa graine de séparation. \textit{Critère de sortie : aucun texte normalisé partagé entre train, validation et test.}
+ \item \textbf{Finaliser la bibliographie.} Faire valider les 20 candidats par les deux membres, lire les textes intégraux, compléter les chiffres et références, vérifier les quartiles exigés par le cours et créer la bibliothèque Zotero. \textit{Critère de sortie : grille complète et décisions du groupe enregistrées.}
+ \item \textbf{Fixer le protocole expérimental.} Choisir les métriques, séparer l’entraînement, la validation et le test, et consigner les paramètres. \textit{Critère de sortie : protocole gelé avant calcul des résultats finaux.}
+ \item \textbf{Construire les baselines NLP et Text Mining.} Implémenter prétraitement, BoW/TF-IDF/Word2Vec, similarité, NB/KNN et CAH/K-means ; analyser les erreurs et clusters. \textit{Critère de sortie : notebooks exécutables et tableau comparatif reproductible.}
+ \item \textbf{Évaluer LLM et agent.} Versionner le modèle Ollama et les prompts, intégrer les outils de recherche/prédiction/synthèse, puis exécuter au moins dix scénarios avec un baseline. \textit{Critère de sortie : traces, résultats, limites et temps consignés.}
+ \item \textbf{Développer l’application et l’Analytics.} Relier interface, recherche et agent ; journaliser uniquement les événements nécessaires et anonymisés ; construire le tableau de bord. \textit{Critère de sortie : parcours de démonstration fonctionnels et KPI interprétables.}
+ \item \textbf{Assembler le rendu final.} Rédiger l’article, générer les tableaux depuis les résultats source, faire une revue croisée par les deux membres et répéter la démonstration avec solution de secours. \textit{Critère de sortie : chiffres cohérents dans notebooks, application, article et présentation.}
+\end{enumerate}
+
+\section{Conclusion}
+
+Les fondations documentaires du projet sont en place : feuille de route de A à Z, source et limites du corpus caractérisées, anomalies entre partitions identifiées, première recherche bibliographique multi-source préparée, 20 références décrites dans le classeur et synthèse préliminaire produite. Le travail a aussi dégagé un enjeu scientifique important : mesurer séparément la classification émotionnelle, la pertinence de la recherche et la fidélité de l’agent.
+
+La phase suivante doit commencer par la sécurisation des données et la validation de la sélection bibliographique. Les modèles, l’agent, l’application, les KPI, l’article final et la présentation restent à réaliser. Le présent rapport est un état des lieux daté ; il ne présente pas les résultats prévus comme des résultats déjà obtenus.
+
+\section*{Documents de référence du projet}
+\addcontentsline{toc}{section}{Documents de référence du projet}
+
+\begin{itemize}
+ \item Feuille de route : \url{PLAN_COMPLET_PROJET.md}.
+ \item Suivi : \url{SUIVI_PROJET.md}.
+ \item Requêtes : \url{Recherche_bibliographique/01_mots_cles_et_requetes.md}.
+ \item Résultats bibliographiques : \url{Recherche_bibliographique/02_resultats_recherche_bibliographique.md}.
+ \item Synthèse préliminaire : \url{Recherche_bibliographique/03_synthese_preliminaire_etat_art.md}.
+ \item Grille d’extraction : \url{Recherche_bibliographique/Grille_extraction_20_articles.xlsx}.
+ \item Jeu de données : \href{https://huggingface.co/datasets/JusteLeo/French-emotion}{Hugging Face -- JusteLeo/French-emotion}.
+\end{itemize}
+
+\end{document}

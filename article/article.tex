@@ -1,0 +1,257 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=23mm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,booktabs,tabularx,longtable,array,graphicx,xcolor}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage[unicode,colorlinks,linkcolor=teal!60!black,citecolor=teal!60!black,urlcolor=teal!60!black]{hyperref}
+\usepackage{doi}
+
+\hypersetup{pdftitle={Smart Document Explorer: Emotion Classification and Retrieval for French Text},
+  pdfauthor={BAKOUAN Eben-Ezer and OUEDRAOGO Freddy}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\setlength{\headheight}{14pt}
+\renewcommand{\abstractname}{Abstract}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Smart Document Explorer}
+\fancyhead[R]{\small NLP \& Web Analytics}
+\fancyfoot[C]{\thepage}
+\setlength{\extrarowheight}{2pt}
+\raggedbottom
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\textfraction}{0.12}
+
+\begin{document}
+
+\begin{center}
+{\small\textsc{NLP \& Web Analytics \enspace / \enspace Final Module Project}}\par
+\vspace{5pt}
+{\LARGE\bfseries Smart Document Explorer\par}
+\vspace{3pt}
+{\Large Emotion Classification and Retrieval for French Text\par}
+\vspace{10pt}
+{\large BAKOUAN Eben-Ezer \quad and \quad OUEDRAOGO Freddy\par}
+{\small IRSI 3 \enspace $\cdot$ \enspace Faculté des Sciences et Techniques, Marrakech \enspace $\cdot$ \enspace 2026--2027}
+\end{center}
+
+\begin{abstract}
+We develop a local web application for classifying and exploring short French texts by emotion. We audit 14,000 synthetic statements from French-emotion and remove five rows to eliminate duplicates under a documented normalization rule. On 2,099 held-out statements, multinomial Naïve Bayes with unigram TF-IDF reaches 77.20\% macro-F1, compared with 73.48\% for cosine $k$-nearest neighbours. On five exploratory retrieval queries, mean precision at five is 20\% with TF-IDF and 12\% with averaged Word2Vec. The largest adjusted Rand index across six clustering configurations is 0.0376, indicating little agreement with the original emotion labels. A local Qwen2.5 model generates retrieval-grounded responses and plans calls to classification, search and extractive summarization tools. A revised agent passes 11 of 11 comparable development scenarios, following revisions informed by the same scenarios. A React and FastAPI prototype exposes these functions and reports local usage events through a SQLite dashboard. The held-out classification results establish an in-domain baseline for synthetic French. Retrieval quality, agent reliability and transfer to naturally occurring French require independent evaluation.
+\end{abstract}
+
+\textbf{Keywords.} French NLP, emotion classification, TF-IDF, information retrieval, Ollama, web analytics
+
+\section{Introduction}
+
+An emotion-aware text explorer must answer distinct questions. Given an isolated passage, which label best matches the expressed tone? Given a search request, which documents address its topic and match the requested emotion? When an assistant presents the result, can the reader trace each excerpt to the index? Confusing these objectives makes it difficult to diagnose errors. A correctly classified document can still be irrelevant to a query, and an exact quotation can still be interpreted incorrectly.
+
+We investigate whether a reproducible lexical baseline can support these tasks on a French corpus and where a local language model adds value. Our prototype uses a classifier trained on corpus labels, a search index with an optional emotion filter, and a tool-calling assistant. The experimental study asks three questions. First, how well do two supervised classifiers generalize to the held-out synthetic statements? Second, how well do sparse and dense representations support topical retrieval, and how closely do unsupervised groups match the emotion labels? Third, what do small development pilots reveal about Qwen-based classification, grounded responses and tool orchestration? The web interface exposes source identifiers and separates recorded local use from simulated dashboard activity.
+
+\section{State of the Art}
+
+\subsection{Scope and selection}
+
+We selected 20 journal articles published between 2022 and 2025 for their relevance to text emotion classification, French or multilingual corpora, annotation, semantic representations, or emotion-aware retrieval. The search used publisher platforms and accessible repositories, and bibliographic identifiers were cross-checked with Crossref. The extraction workbook records the screening rationale and SCImago journal quartile by category and year (13 Q1, six Q2 and one Q3). Our synthesis draws on accessible abstracts, methods and result sections. It is a focused review. Table~\ref{tab:literature} summarizes what each study contributes to the design. The reported numerical examples use different datasets, labels and scoring rules and have no common leaderboard interpretation.
+
+\subsection{Corpus, supervision and representations}
+
+Chutia and Baruah survey neural methods for text emotion classification, while Pereira et al. emphasize conversational history, speaker information and annotation variation \cite{A01,A02}. Koufakou and Nieves identify substantial differences in the label sets and annotation procedures of 30 recent corpora \cite{A03}. Genest et al. align corresponding French and English dialogue from \emph{Friends}, and Tahir et al. examine multilingual classification using translations \cite{A04,A09}. Malik et al. study manually annotated French tweets and use GPT-3.5-generated pseudo-labels on additional tweets. Their CamemBERT-Large few-shot condition scores 0.6662 F1 versus 0.6538 with fully supervised learning in their evaluation \cite{A12}. Pseudo-labeling naturally occurring tweets and generating both the text and its target emotion place different constraints on evaluation. We therefore document how our dataset was created and evaluate the model against its supplied labels. Most of the selected work evaluates classification. Evidence on the combined behaviour of topic search, emotion filters and source-based assistance is thinner in this selection, so we measure those functions separately.
+
+Neighbour-based methods remain relevant as a reference, including the multi-label extension examined by Liu et al. \cite{A06}. Larger learned representations bring different capabilities. LEIA transfers linguistic representations from large affect-labelled social-media data \cite{A05}. Other approaches combine pretrained vectors with CNN and BiLSTM channels, class-specific attention, adversarial training, heterogeneous networks or broad learning \cite{A07,A08,A10,A11,A17}. Bashynska et al. obtain different results for fine-grained emotions and coarser sentiment on related data \cite{A13}. Ni and Ni model correlations between emotions, Kastrati et al. examine distant supervision at scale, and Ameer et al. compare syntactic and semantic text graphs \cite{A15,A16,A20}. These studies inform the choice of future comparators. A sparse baseline provides a point of reference on the specific data available here.
+
+\subsection{Local language models and retrieval}
+
+Nfaoui and Elfaik study GPT-3.5 on multi-label Arabic data, including weight adaptation. Castro et al. investigate dialogue context and dialogue acts in zero-shot prompting \cite{A14,A19}. Both motivate reporting the information given to the model and how the model is adapted. Our Qwen experiments control prompts and decoding settings, with the pretrained model weights kept fixed. Chiorrini et al. incorporate emotion into a multimedia search system \cite{A18}. Their text-classification score describes the classification component. Our experiments separately inspect topical relevance, classification accuracy, and source traceability in a single-language text explorer.
+
+\small
+\begin{longtable}{@{}P{0.205\textwidth}P{0.31\textwidth}P{0.415\textwidth}@{}}
+\caption{Comparison of the 20 journal articles. Selected findings are specific to the tasks and corpora described.}\label{tab:literature}\\
+\toprule
+Study & Data or setting & Method and finding relevant to this project \\
+\midrule
+\endfirsthead
+\toprule
+Study & Data or setting & Method and finding relevant to this project \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Chutia \& Baruah \cite{A01} & Review of 330 studies & Surveys neural models, datasets and measures for text emotion detection. \\
+Pereira et al. \cite{A02} & Conversational emotion recognition & Reviews the role of speaker identity, dialogue history and dataset design. \\
+Koufakou \& Nieves \cite{A03} & 30 emotion-annotated text corpora & Compares provenance, annotation schemes, languages and availability. \\
+Genest et al. \cite{A04} & French-aligned EmotionLines dialogues & Applies CamemBERT and examines the contribution of conversation history. \\
+Aroyehun et al. \cite{A05} & Vent posts and external datasets & LEIA yields about 0.73 macro-F1 in-domain, with varying performance across external datasets. \\
+Liu et al. \cite{A06} & Short texts with multiple labels & Extends ML-kNN and reports recall up to 0.8019 in its protocol. \\
+Kumar \& Raman \cite{A07} & ISEAR, Aman, AffectiveText, EmotionLines & Combines BERT embeddings with CNN and BiLSTM channels and analyses their predictions. \\
+Ameer et al. \cite{A08} & English SemEval and Chinese Ren-CECps & Multi-attention transfer models report 62.4\% and 45.6\% multi-label accuracy, respectively. \\
+Tahir et al. \cite{A09} & Small, translated multilingual dataset & PCA and discriminant analysis report 99.04\% accuracy on the translated French data. \\
+Lin et al. \cite{A10} & Chinese, English and Indonesian text & Adversarial multi-task learning for multi-label classification across datasets. \\
+Maazallahi et al. \cite{A11} & Three emotion benchmarks & Combines fine-tuned pretrained models with heterogeneous neural networks. \\
+Malik et al. \cite{A12} & EmoDIFT French multi-label tweets & Few-shot pseudo-labeling and CamemBERT-Large yield 0.6662 F1. \\
+Bashynska et al. \cite{A13} & GoEmotions & Separates fine-grained emotion detection from coarser sentiment prediction. \\
+Nfaoui \& Elfaik \cite{A14} & Arabic tweets, multi-label SemEval task & Prompting and fine-tuning of GPT-3.5 demonstrate different adaptation strategies. \\
+Ni \& Ni \cite{A15} & NLPCC2014 and GoEmotions & ECO-SAM models correlations between emotion labels. \\
+Kastrati et al. \cite{A16} & Distantly supervised tweets & Studies corpus scaling with a BiLSTM, FastText and attention model. \\
+Cao et al. \cite{A17} & SMP2020-EWECT and SemEval-2019 & Combines MPNet sentence embeddings with cascading broad learning. \\
+Chiorrini et al. \cite{A18} & Emotion-aware multimedia search & Integrates emotion signals into retrieval and reports component-level classification results. \\
+Castro et al. \cite{A19} & IEMOCAP and MELD dialogue & Tests context and dialogue acts in zero-shot emotion and intention classification. \\
+Ameer et al. \cite{A20} & SemEval and GoEmotions & Compares semantic and syntactic graph representations for emotion classification. \\
+\end{longtable}
+\normalsize
+
+\section{Experimental Study}
+
+\subsection{Corpus and duplicate control}
+
+We used the French-emotion snapshot \texttt{0ec6942f} distributed by JusteLeo on Hugging Face \cite{FrenchEmotion}. The original release contains 2,000 examples for each of seven labels: anger, disgust, joy, neutral, fear, surprise and sadness. Its data card describes generation and curation using Gemini 2.5 Pro. Our input consists of short sentences or utterances, with a median of 65 characters. The labels were supplied with the dataset. The local copy contained the same multiset of text--label pairs as the three official CSV files.
+
+We grouped identical texts after Unicode NFC normalization, case folding, apostrophe normalization and whitespace reduction. Three groups spanned official partitions, and one group was repeated within the test partition. For a consistent label we kept one row, with priority test, validation, then training. Ties within a partition followed source order. We excluded both occurrences of the conflicting anger/fear text. The resulting partitions contain no repeated normalized text (Table~\ref{tab:splits}). This audit covers exact matches under the normalization rule. The protocol leaves possible semantic near-duplicates and corpus-wide generation patterns unmeasured.
+
+\begin{table}[htbp]
+\centering
+\caption{Official split sizes before and after duplicate handling.}
+\label{tab:splits}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Partition & Official & Excluded & Retained \\
+\midrule
+Training & 9,800 & 2 & 9,798 \\
+Validation & 2,100 & 2 & 2,098 \\
+Test & 2,100 & 1 & 2,099 \\
+\midrule
+Total & 14,000 & 5 & 13,995 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Text representations and supervised models}
+
+We normalized NFC and apostrophes and lowercased model inputs. Unigram tokenization preserves accents and includes the punctuation marks \texttt{!} and \texttt{?}. The experiments retain surface forms. We fitted every vocabulary, vector weighting scheme and model on training texts. Bag of Words (BoW) uses counts. TF-IDF multiplies a term count by $\log((1+N)/(1+\mathrm{df}))+1$ and applies L2 normalization. Word2Vec uses skip-gram with 100 dimensions, a window of five, minimum count two, 25 epochs, seed 42 and one worker. Its document vector averages the in-vocabulary tokens.
+
+On the validation set, we compared the training majority class with multinomial Naïve Bayes using BoW or TF-IDF and smoothing $\alpha=1$. We also compared cosine KNN with $k\in\{3,7,15\}$ on all three representations. The two best models within the respective families were fixed before the first test calculation: TF-IDF with multinomial Naïve Bayes and TF-IDF with uniformly weighted cosine KNN at $k=15$. Macro-F1, the unweighted mean of the seven per-class F1 scores, was the primary metric. Accuracy and weighted F1 provide complementary views.
+
+\subsection{Retrieval and clustering}
+
+We indexed the 9,798 training texts. The search ranks by cosine similarity, keeps positive scores and allows an optional filter on the original corpus label. For five thematic queries, we used a binary relevance list assembled from pooled TF-IDF and Word2Vec hits to depth five. Relevance judgements were prepared with AI assistance. Mean precision at five counts relevant items among the first five positions and assigns zero to empty positions. The queries and relevance decisions support inspection of the prototype on a small set.
+
+For clustering, we fitted a truncated SVD with 50 components on the training TF-IDF matrix and L2-normalized the reduced vectors. We sampled 2,100 training statements without replacement with seed 42. Euclidean K-means with ten initializations and Ward agglomerative clustering were each tested at five, seven and nine clusters. We used the silhouette coefficient for separation and computed adjusted Rand index (ARI) and normalized mutual information (NMI) against the original labels after fitting.
+
+\subsection{Local LLM, grounded generation and agent}
+
+The local runtime was Ollama 0.40.21 with a quantized Qwen2.5 7B Instruct model (Q4\_K\_M) on CPU. We evaluated a direct and a guided classification prompt at temperatures 0 and 0.5 on a fixed validation subset of 14 statements, two per class. The hybrid pilot used Naïve Bayes when its largest class posterior reached 0.65 and otherwise used the guided Qwen output at temperature zero. The hybrid was evaluated from already recorded predictions and its probability threshold was uncalibrated.
+
+For retrieval-augmented generation (RAG), Qwen received up to five TF-IDF hits. The program checks whether each submitted quote is an exact substring of a retrieved text and maps its temporary reference to the permanent corpus identifier. We recorded answer or abstention status for five scenarios and inspected whether observations were supported by the cited passages.
+
+The multi-tool agent uses Qwen to propose a structured plan. A validator checks the route, query, emotion filter and the source text intended for classification. Classification and retrieval run through the fitted Naïve Bayes model and TF-IDF index. For extractive summaries, Qwen selects at most two retrieved identifiers and the application renders the original text. The revised agent isolates explicitly quoted classification input from its search plan and expands some plural search words with forms present in the TF-IDF vocabulary. Eleven development requests compare the initial and revised agents with a fixed pipeline using the original request as the retrieval query. A twelfth scenario injects a failure in summarization and checks whether previously retrieved texts are still returned. The rubric specifies route, status, tool calls, and other checks where applicable. In search scenarios with relevance judgements, passing requires a specified relevant source in the first three results.
+
+\subsection{Web application and event collection}
+
+The French-language React client calls a FastAPI backend. The backend exposes search, per-document source information, standalone emotion classification and the local assistant. It records selected application events in SQLite and serves aggregated metrics to a dashboard. Search events record an operation identifier and processing time, with separate events for empty results and filter use. Interaction events track result clicks, assistant outcomes, tool calls and optional feedback. The dashboard can use a sandboxed demonstration cohort of simulated events or events from local use. Session identifiers are pseudonymous and the analytics store omits raw queries and chat content. We exercised the instrumentation in the prototype. We collected no independent user cohort or usability outcomes.
+
+\section{Results and Discussion}
+
+\subsection{Held-out emotion classification}
+
+Validation macro-F1 was 3.56\% for the majority baseline, 77.33\% for BoW with Naïve Bayes and 77.59\% for TF-IDF with Naïve Bayes. The best observed KNN macro-F1 within each representation was 61.42\% for BoW, 64.86\% for Word2Vec and 75.03\% for TF-IDF. On the held-out test, the TF-IDF Naïve Bayes model led cosine KNN by 3.72 macro-F1 percentage points (Table~\ref{tab:test}). Joy obtained the highest F1 under both models (Table~\ref{tab:classes}). Naïve Bayes labelled 27 disgust examples as anger and 21 sadness examples as fear. KNN labelled 33 sadness examples as fear. These are observed confusions between corpus labels, which can share vocabulary even when their reference categories differ.
+
+\begin{table}[htbp]
+\centering
+\caption{Final classification results on 2,099 held-out examples. Both models use the same TF-IDF features.}
+\label{tab:test}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Model & Correct & Accuracy & Macro-F1 & Weighted F1 \\
+\midrule
+Multinomial Naïve Bayes & \textbf{1,621} & \textbf{77.23\%} & \textbf{77.20\%} & \textbf{77.20\%} \\
+Cosine KNN, $k=15$ & 1,543 & 73.51\% & 73.48\% & 73.48\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Per-class F1 on the held-out classification test.}
+\label{tab:classes}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Emotion & Support & Naïve Bayes & Cosine KNN \\
+\midrule
+Anger & 300 & 78.09\% & 74.00\% \\
+Disgust & 300 & 78.93\% & 78.28\% \\
+Joy & 300 & 83.44\% & 80.20\% \\
+Neutral & 299 & 78.18\% & 74.75\% \\
+Fear & 300 & 73.99\% & 68.16\% \\
+Surprise & 300 & 73.99\% & 70.31\% \\
+Sadness & 300 & 73.82\% & 68.69\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Topical search and unsupervised structure}
+
+Mean precision at five was 0.20 for TF-IDF and 0.12 for averaged Word2Vec across the five queries. A separate out-of-vocabulary control query returned no results under either representation. We retained TF-IDF for the prototype, based on its result on these queries and the ability to inspect term overlap. The relevance pool covers only the leading results of the two systems, so recall over the entire corpus remains unknown. More extensive testing would require new queries and independently judged relevance.
+
+K-means with nine clusters gave the largest silhouette (0.0642) and NMI (0.0678). The largest ARI was 0.0376 for K-means with seven clusters. The Ward seven-cluster partition placed 956 of 2,100 statements in one cluster. Inspection of central texts revealed shared sentence forms among statements with different emotion labels. Low agreement indicates that grouping by similarity in this representation only weakly reproduces the supplied labels. The 50-dimensional SVD captured 14.80\% of training TF-IDF variance, which limits the scope of this comparison. Figure~\ref{fig:clusters} visualizes the seven-cluster partitions.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../resultats/clustering_k7.png}
+\caption{K-means and Ward clustering at seven groups. The shared two-dimensional PCA projection represents 9.73\% of the variance in the clustering space. Silhouette and agreement scores were calculated from the 50-dimensional representation and the assigned groups.}
+\label{fig:clusters}
+\end{figure}
+
+\subsection{Classification pilot, grounded responses and agent behaviour}
+
+On the 14 validation statements, Naïve Bayes scored 77.62\% macro-F1 (11 correct), the best Qwen prompt scored 69.05\% (10 correct), and the simulated hybrid scored 68.57\% (10 correct). The hybrid deferred 12 of 14 items to Qwen. The difference between the best configurations represents one correctly classified sentence on this small sample.
+
+RAG met the expected response or abstention status in four of five scenarios. One response supplied two exact excerpts but added the idea of an isolated location to a text that only described being alone at home. The exam-related question led to an abstention when unsuitable texts were retrieved. A second run with a targeted keyword query recovered a relevant source. The five-scenario result uses the original first run. These observations show why the citation validity check and the assessment of semantic support serve distinct purposes.
+
+The revised agent passed all 11 comparable development scenarios and preserved five documents in the injected-failure scenario. All 20 displayed quotations in the revised run matched the originals. Table~\ref{tab:agent} also shows perfect quotation matching for the fixed pipeline, which passed fewer tasks. Development feedback informed the agent revision, so its pass count measures performance on a known suite. Observed latency includes local inference and reflects the workload and runtime during those runs.
+
+\begin{table}[htbp]
+\centering
+\caption{Agent development scenarios. The injected-failure case is outside the 11 comparable requests. Times are medians for the observed runs with the index and classifier loaded.}
+\label{tab:agent}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+System & Passed & Exact quotations & Time (s) \\
+\midrule
+Fixed TF-IDF pipeline & 5/11 & 35/35 & 0.009 \\
+Initial agent & 7/11 & 19/19 & 11.965 \\
+Revised agent & 11/11 & 20/20 & 26.868 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Analytics instrumentation}
+
+We checked aggregation using a freshly initialized SQLite database and the built-in simulated cohort. The dashboard counted 42 searches from nine sessions, including six empty-result searches (14.3\%) and 24 searches followed by a result click (57.1\%). It counted seven completed operations among 11 assistant runs (63.6\%). The local cohort in the same database contained zero searches and zero assistant runs. These counts verify the demo fixtures and cohort isolation. They provide no estimate of real search behaviour or satisfaction.
+
+\section{Conclusion and Perspectives}
+
+Smart Document Explorer brings emotion classification, source-based search, and a locally hosted assistant into a single French-language application. On the cleaned, held-out French-emotion test, the TF-IDF Naïve Bayes classifier reached 77.20\% macro-F1 and was selected for the prototype. The retrieval and clustering experiments show limited topical precision and weak recovery of the seven emotion labels without supervision. Qwen supported structured orchestration and citation selection in development, while the pilot exposed sensitivity to query phrasing and an interpretation that exceeded the evidence in a source.
+
+The main limitation is the shared synthetic origin of training, validation and test. Measuring transfer requires a naturally occurring French corpus, including a documented annotation protocol and an analysis of semantic overlap. Independent topical queries, relevance ratings from multiple judges and held-out agent scenarios would strengthen the evaluation of retrieval and tool use. Controlled repetitions would help characterize latency, and a consenting user cohort would allow interpretation of dashboard metrics as measures of actual usage.
+
+\section*{Data and reproducibility}
+
+The referenced Hugging Face snapshot and the repository's corpus audit define the experimental data. The repository contains the exclusions, evaluation scripts, result files, notebooks and versioned prompts. The producer of the primary results is \texttt{scripts/evaluer\_classification\_finale.py}. It exports the per-document predictions and confusion matrices. The result files for retrieval, clustering, Ollama and the agent are documented under \texttt{resultats/}. The extraction workbook contains the article identifiers, quartile checks and source coverage used in the literature review.
+
+\begingroup
+\footnotesize
+\let\standardbibliography\thebibliography
+\renewcommand{\thebibliography}[1]{%
+  \standardbibliography{#1}%
+  \setlength{\itemsep}{1.5pt}%
+  \setlength{\parsep}{0pt}%
+}
+\bibliographystyle{unsrt}
+\bibliography{references}
+\endgroup
+\end{document}
