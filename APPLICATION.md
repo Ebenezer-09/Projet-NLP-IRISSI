@@ -25,6 +25,10 @@ python -m uvicorn webapp.api:app --host 127.0.0.1 --port 8000
 
 Ouvrir [l’application locale](http://127.0.0.1:8000/). Le serveur FastAPI dessert le bundle React et les routes `/api` sur le même port. En développement, `npm --prefix frontend run dev` ouvre Vite sur le port 5173 et transmet les appels API au port 8000. [Guide Vite](https://vite.dev/guide/)
 
+## Version Nebius
+
+Le prototype peut aussi être utilisé sur la VM avec le modèle Ollama exécuté sur le GPU. Le lien HTTPS demande un identifiant et un mot de passe. Les services sont lancés par systemd au démarrage de la VM. [Guide du déploiement Nebius](deploy/nebius/README.md)
+
 ## Démonstration
 
 1. Dans **Explorer**, chercher `bruit la nuit` avec le filtre **Peur**. Ouvrir un résultat pour afficher sa phrase complète, son identifiant, son étiquette du corpus et son score cosinus.

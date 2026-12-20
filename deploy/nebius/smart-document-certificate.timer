@@ -1,0 +1,10 @@
+[Unit]
+Description=Check the Smart Document Explorer TLS certificate after boot and twice daily
+
+[Timer]
+OnBootSec=30s
+OnCalendar=*-*-* 00,12:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

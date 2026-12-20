@@ -1,0 +1,25 @@
+[Unit]
+Description=Smart Document Explorer
+After=network.target ollama.service
+Wants=ollama.service
+
+[Service]
+Type=simple
+User=smart-document
+Group=smart-document
+WorkingDirectory=/opt/smart-document-explorer/app
+Environment=SMART_DOCUMENT_DB=/var/lib/smart-document-explorer/analytics.sqlite3
+Environment=PYTHONDONTWRITEBYTECODE=1
+StateDirectory=smart-document-explorer
+StateDirectoryMode=0700
+ExecStart=/opt/smart-document-explorer/.venv/bin/python -m uvicorn webapp.api:app --host 127.0.0.1 --port 8000 --no-server-header
+Restart=on-failure
+RestartSec=3
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

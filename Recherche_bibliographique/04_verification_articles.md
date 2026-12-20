@@ -12,4 +12,6 @@ L’article cite les 20 publications de revue retenues entre 2022 et 2025. Le cl
 | A18 — Chiorrini et al. | Les résultats numériques de cette étude repris dans la grille concernent la classification à partir du texte. [Postprint institutionnel](https://iris.univpm.it/handle/11566/324932) |
 | A20 — Ameer et al. | Les tableaux 3 et 4 séparent les résultats par corpus. UCCA-GAT atteint un Jaccard moyen de 61,2 % sur SemEval et de 71,2 % sur GoEmotions. Dep-GAT atteint 59,7 % et 68,7 %. [PDF IEEE archivé à Stirling](https://dspace.stir.ac.uk/retrieve/cda5d2f0-b3e7-4050-af04-b7288ccdc4c0/Emotion_Classification_in_Texts_Over_Graph_Neural_Networks_Semantic_Representation_is_Better_Than_Syntactic.pdf) |
 
+Un nouveau contrôle par DOI et par titre a confirmé les notices éditeur et les index des références A04, A07, A11 et A17. Les tableaux chiffrés de ces quatre publications restent inaccessibles dans les sources consultées. L’article s’appuie pour ces références sur les méthodes décrites dans les extraits accessibles.
+
 L’état « Partiel » dans la grille indique une consultation ciblée du résumé, du protocole ou des résultats accessibles. Les compteurs Google Scholar et l’accès institutionnel à Scopus et Web of Science restent non confirmés. L’état de l’art s’appuie sur les éléments documentés dans le classeur.

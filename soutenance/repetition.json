@@ -1,0 +1,26 @@
+{
+  "search_sources": [
+    "fe-train-07579",
+    "fe-train-06068",
+    "fe-train-09367"
+  ],
+  "emotion": "colere",
+  "agent_status": "combined",
+  "agent_sources": [
+    "fe-train-08624",
+    "fe-train-02918"
+  ],
+  "agent_wall_seconds": 12.872,
+  "local_counts": {
+    "searches": 2,
+    "empty_searches": 1,
+    "searches_with_click": 1,
+    "agent_runs": 1,
+    "positive_feedback": 1
+  },
+  "demo_counts": {
+    "searches": 42,
+    "agent_runs": 11
+  },
+  "javascript_errors": []
+}

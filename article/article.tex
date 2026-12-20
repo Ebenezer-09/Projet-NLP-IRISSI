@@ -132,9 +132,11 @@ Total & 14,000 & 5 & 13,995 \\
 
 \subsection{Text representations and supervised models}
 
-We normalized NFC and apostrophes and lowercased model inputs. Unigram tokenization preserves accents and includes the punctuation marks \texttt{!} and \texttt{?}. The experiments retain surface forms. We fitted every vocabulary, vector weighting scheme and model on training texts. Bag of Words (BoW) uses counts. TF-IDF multiplies a term count by $\log((1+N)/(1+\mathrm{df}))+1$ and applies L2 normalization. Word2Vec uses skip-gram with 100 dimensions, a window of five, minimum count two, 25 epochs, seed 42 and one worker. Its document vector averages the in-vocabulary tokens.
+We normalized NFC and apostrophes and lowercased model inputs. Unigram tokenization preserves accents and includes the punctuation marks \texttt{!} and \texttt{?}. The initial experiments retain surface forms. We fitted every vocabulary, vector weighting scheme and model on training texts. Bag of Words (BoW) uses counts. TF-IDF multiplies a term count by $\log((1+N)/(1+\mathrm{df}))+1$ and applies L2 normalization. Word2Vec uses skip-gram with 100 dimensions, a window of five, minimum count two, 25 epochs, seed 42 and one worker. Its document vector averages the in-vocabulary tokens.
 
 On the validation set, we compared the training majority class with multinomial Naïve Bayes using BoW or TF-IDF and smoothing $\alpha=1$. We also compared cosine KNN with $k\in\{3,7,15\}$ on all three representations. The two best models within the respective families were fixed before the first test calculation: TF-IDF with multinomial Naïve Bayes and TF-IDF with uniformly weighted cosine KNN at $k=15$. Macro-F1, the unweighted mean of the seven per-class F1 scores, was the primary metric. Accuracy and weighted F1 provide complementary views.
+
+We also ran a validation-only comparison of surface forms and lemmas with the same TF-IDF and Naïve Bayes settings. The French spaCy model \href{https://github.com/explosion/spacy-models/blob/master/meta/fr_core_news_sm-3.8.0.json}{\texttt{fr\_core\_news\_sm}} (v3.8.0) supplied lemmas. A surface-form condition used the same spaCy tokenization as the lemma condition. The project's original preprocessing was retained as a separate baseline. This experiment followed the original held-out evaluation and therefore used training and validation data.
 
 \subsection{Retrieval and clustering}
 
@@ -193,6 +195,8 @@ Sadness & 300 & 73.82\% & 68.69\% \\
 \end{tabular}
 \end{table}
 
+With identical spaCy tokenization, lemmatization increased validation macro-F1 from 77.60\% to 77.82\% and reduced the training vocabulary from 11,571 to 8,731 terms (24.5\%). It yielded four additional correct classifications out of 2,098 compared with the matched surface-form condition. The original preprocessing gave 77.59\% macro-F1. The observed gain is small. The prototype uses the original classifier, whose held-out results are reported above.
+
 \subsection{Topical search and unsupervised structure}
 
 Mean precision at five was 0.20 for TF-IDF and 0.12 for averaged Word2Vec across the five queries. A separate out-of-vocabulary control query returned no results under either representation. We retained TF-IDF for the prototype, based on its result on these queries and the ability to inspect term overlap. The relevance pool covers only the leading results of the two systems, so recall over the entire corpus remains unknown. More extensive testing would require new queries and independently judged relevance.
@@ -241,7 +245,7 @@ The main limitation is the shared synthetic origin of training, validation and t
 
 \section*{Data and reproducibility}
 
-The referenced Hugging Face snapshot and the repository's corpus audit define the experimental data. The repository contains the exclusions, evaluation scripts, result files, notebooks and versioned prompts. The producer of the primary results is \texttt{scripts/evaluer\_classification\_finale.py}. It exports the per-document predictions and confusion matrices. The result files for retrieval, clustering, Ollama and the agent are documented under \texttt{resultats/}. The extraction workbook contains the article identifiers, quartile checks and source coverage used in the literature review.
+The referenced Hugging Face snapshot and the repository's corpus audit define the experimental data. The repository contains the exclusions, evaluation scripts, result files, notebooks and versioned prompts. The producer of the primary results is \texttt{scripts/evaluer\_classification\_finale.py}. It exports the per-document predictions and confusion matrices. The result files for lemmatization, retrieval, clustering, Ollama and the agent are documented under \texttt{resultats/}. The extraction workbook contains the article identifiers, quartile checks and source coverage used in the literature review.
 
 \begingroup
 \footnotesize

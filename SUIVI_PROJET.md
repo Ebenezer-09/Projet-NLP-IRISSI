@@ -2,7 +2,7 @@
 
 Ce fichier suit les actions et les livrables à partir de la feuille de route [`PLAN_COMPLET_PROJET.md`](PLAN_COMPLET_PROJET.md).
 
-## Étape en cours — Article scientifique et préparation de la remise
+## Étape en cours — Relecture avant remise et soutenance
 
 Le corpus expérimental est prêt. L’audit a confirmé trois groupes de doublons entre partitions et relevé un groupe supplémentaire dans le jeu de test. Le nettoyage conserve 13 995 textes, dont 9 798 pour l’entraînement, 2 098 pour la validation et 2 099 pour le test. La règle de sélection, les exclusions et les effectifs par classe figurent dans le [dossier d’audit](donnees/french_emotion/README.md).
 
@@ -17,6 +17,8 @@ L’agent enchaîne classification, recherche et synthèse extractive. Après un
 L’application React propose la recherche filtrée, les fiches sources, la classification, l’assistant Ollama et les résultats des expériences. FastAPI dessert l’interface et les routes locales. SQLite fournit des indicateurs en distinguant l’activité locale de la démonstration simulée. [Guide de lancement et de démonstration](APPLICATION.md)
 
 L’article scientifique en anglais est rédigé et cite les 20 articles retenus. Les deux classifieurs ont été relancés à partir du corpus figé. Les prédictions et métriques exportées reproduisent les fichiers de référence à l’identique. [Article scientifique](article/article.pdf) · [Grille bibliographique](Recherche_bibliographique/Grille_extraction_20_articles.xlsx)
+
+L’essai de lemmatisation apporte 0,22 point de F1 macro sur la validation à tokenisation identique, avec 24,5 % de termes en moins dans le vocabulaire. Le résultat figure dans l’article. Les diapositives sont prêtes et le parcours a été répété dans Chrome, de la recherche filtrée jusqu’à la synthèse sourcée et au tableau de bord. [Lemmatisation](resultats/LEMMATISATION.md) · [Diaporama](soutenance/Smart_Document_Explorer_Soutenance.pptx) · [Déroulé de la démonstration](soutenance/DEMONSTRATION.md)
 
 ### Accès institutionnels : statut
 
@@ -37,6 +39,8 @@ L’article scientifique en anglais est rédigé et cite les 20 articles retenus
 - [ ] Tester séparément l’accès institutionnel d’Eben-Ezer et Freddy à Scopus/Web of Science/ScienceDirect ou au portail IMIST.
 - [ ] Si l’accès est disponible, exécuter Google Scholar, Scopus/Web of Science depuis l’établissement et consigner les compteurs observés.
 - [x] Rédiger l’article scientifique et compléter les informations accessibles pour l’état de l’art. [Sources vérifiées et limites d’accès](Recherche_bibliographique/04_verification_articles.md)
+- [x] Mesurer la lemmatisation sur la validation et intégrer le résultat à l’article. [Protocole et résultats](resultats/LEMMATISATION.md)
+- [x] Préparer le diaporama et vérifier le parcours de bout en bout. [Compte rendu de répétition](soutenance/DEMONSTRATION.md)
 - [ ] Consigner la relecture et la validation des deux auteurs avant remise.
 - [x] Nettoyer les quatre groupes de textes répétés et figer les partitions officielles nettoyées. L’audit final compte zéro doublon selon la clé de normalisation, y compris entre partitions.
 - [x] Mesurer la classe majoritaire, BoW et TF-IDF avec Naïve Bayes sur la validation. [Notebook de classification](notebooks/02_classification_baseline.ipynb)
@@ -67,7 +71,7 @@ L’article scientifique en anglais est rédigé et cite les 20 articles retenus
 | Événements, KPI et tableau de bord | Implémentés dans le prototype | [Collecte SQLite et indicateurs](APPLICATION.md#données-et-indicateurs) |
 | Article scientifique | Rédigé et compilé en anglais | [PDF](article/article.pdf) · [Source LaTeX](article/article.tex) · [Bibliographie](article/references.bib) |
 | Tableau comparatif final des performances | Classification supervisée sur test disponible | [Résultats finaux de classification](resultats/EVALUATION_FINALE.md). Comparaisons avec Qwen et l’hybride issues du pilote de validation |
-| Présentation et démonstration | À faire | Construire après stabilisation des résultats et de l’application |
+| Présentation et démonstration | Diaporama préparé, parcours répété dans Chrome | [PowerPoint](soutenance/Smart_Document_Explorer_Soutenance.pptx) · [PDF](soutenance/Smart_Document_Explorer_Soutenance.pdf) · [Déroulé](soutenance/DEMONSTRATION.md) |
 
 ## Règles de suivi
 
