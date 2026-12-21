@@ -6,18 +6,18 @@
 
 | Intervenant | Séquence |
 |---|---|
-| BAKOUAN Eben-Ezer | Diapositives 1 à 6. Introduire le besoin, expliquer le corpus synthétique et le contrôle des doublons, présenter le test final et l’expérience de lemmatisation. |
-| OUEDRAOGO Freddy | Diapositives 7 à 11. Discuter la recherche et le clustering, expliquer le rôle de Qwen, montrer le prototype et terminer sur la portée des résultats. |
-| Les deux | Répondre aux questions. La diapositive 8 montre la réponse obtenue avec l’agent pendant la répétition. |
+| BAKOUAN Eben-Ezer | Diapositives 1 à 7. Introduire le besoin, expliquer le corpus synthétique et le contrôle des doublons, présenter le test final et l’expérience de lemmatisation. |
+| OUEDRAOGO Freddy | Diapositives 8 à 12. Discuter la recherche et le clustering, expliquer le rôle de Qwen, montrer le prototype et terminer sur la portée des résultats. |
+| Les deux | Répondre aux questions. La diapositive 9 montre la réponse obtenue avec l’agent pendant la répétition. |
 
 ## Déroulé à l’écran
 
 1. Ouvrir [l’application locale](http://127.0.0.1:8000/). Après un redémarrage, depuis le dossier du projet, exécuter `bash lancer_application.sh` et vérifier qu’Ollama dispose de `qwen2.5:7b-instruct-q4_K_M`.
 2. Dans **Explorer**, saisir `bruit la nuit`, sélectionner **Peur** et **3 résultats**, puis ouvrir la première fiche. Faire lire l’identifiant `fe-train-07579`, le texte de la source et son étiquette d’origine.
-3. Dans **Assistant**, sélectionner **Demande à l’agent** et soumettre la demande ci-dessous. Laisser cet onglet ouvert. Pendant l’inférence, expliquer le plan et les trois outils sur la diapositive 8, ou montrer la recherche dans un autre onglet.
+3. Dans **Assistant**, sélectionner **Demande à l’agent** et soumettre la demande ci-dessous. Laisser cet onglet ouvert. Pendant l’inférence, expliquer le plan et les trois outils sur la diapositive 9, ou montrer la recherche dans un autre onglet.
 4. À l’affichage de la réponse, montrer **Colère** pour le passage à classer, puis les extraits sur la réussite à un examen. Déplier **Outils appelés** et montrer l’enchaînement prédiction, recherche et sélection des sources. Cliquer sur **Utile** pour générer un événement d’avis.
 5. Dans **Tableau de bord**, montrer **Activité locale**, puis **Démonstration simulée**. Commenter le dénominateur du taux de recherches avec clic. Le jeu simulé contient 42 recherches et 11 demandes à l’agent.
-6. Si l’inférence prend trop de temps pour le créneau imparti, revenir à la diapositive 8 avec les deux citations observées et la trace des outils.
+6. Si l’inférence prend trop de temps pour le créneau imparti, revenir à la diapositive 9 avec les deux citations observées et la trace des outils.
 
 > Classe ce texte : « Je suis dans une colère glaciale, une fureur d'iceberg. » Puis synthétise les textes exprimant la joie de réussir un examen.
 
